@@ -4,6 +4,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'services/store_prompts.dart';
 import 'app.dart';
 import 'data/database.dart';
 import 'services/background.dart';
@@ -19,6 +20,7 @@ Future<void> main() async {
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   final prefs = await SharedPreferences.getInstance();
+  await StorePrompts.init(prefs);
   final settings = SettingsController(prefs);
   final db = await AppDatabase.open();
   final state = AppState(db, settings);

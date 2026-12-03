@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
+import '../services/store_prompts.dart';
 import '../core/arabic.dart';
 import '../core/theme.dart';
 import '../data/models.dart';
@@ -214,6 +215,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
         );
       },
     );
+    // a finished category is a good moment to ask for a store review
+    await StorePrompts.maybeAskReview();
   }
 
   @override
