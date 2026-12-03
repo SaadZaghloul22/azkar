@@ -1,0 +1,39 @@
+# سياسة الخصوصية — تفسير الأحلام / Privacy Policy — Dream Meanings
+
+آخر تحديث / Last updated: December 2026
+
+## العربية
+
+تطبيق «تفسير الأحلام» (com.tafsir.ahlam) مجاني ولا يحتاج إلى تسجيل أو حساب.
+
+**البيانات المحفوظة على جهازك فقط:** الأحلام التي تكتبها وقراءاتها («أحلامي»)، والرموز المفضلة، وعمليات البحث الأخيرة، واختيارك الاختياري (رجل/امرأة، الحالة الاجتماعية)، والإعدادات. لا تُرفع هذه البيانات إلى أي خادم تابع لنا، ويمكنك حذف أي حلم من داخل التطبيق أو مسح بيانات التطبيق كاملة.
+
+**البحث في كتب التفسير:** يعمل بالكامل على جهازك وبدون إنترنت.
+
+**القراءة بالذكاء الاصطناعي:** عند الضغط على «فسّر الحلم» أو «Explain in English» فقط، يُرسل نص الحلم (واختيارك الاختياري للجنس والحالة) ومقتطفات من كتب التفسير إلى خدمة Pollinations.ai لكتابة القراءة وإرجاعها. لا يُرسل معه أي معرّف للجهاز أو حساب. ننصحك بعدم كتابة أسماء كاملة أو بيانات حساسة في نص الحلم. تخضع المعالجة لدى الخدمة لسياسة الخصوصية الخاصة بها: https://pollinations.ai
+
+**لا يوجد:** إعلانات، أدوات تحليلات أو تتبّع، بيع أو مشاركة للبيانات لأغراض تسويقية.
+
+**الإبلاغ عن محتوى:** يمكنك الإبلاغ عن أي رد غير مناسب من الذكاء الاصطناعي بزر «إبلاغ عن الرد» أسفل القراءة.
+
+**المحتوى:** التفسيرات من كتب تراثية متاحة للعموم، وهي اجتهادات لا يُقطع بها.
+
+**التواصل:** zmezo460@gmail.com
+
+## English
+
+"Dream Meanings" (com.tafsir.ahlam) is free and needs no sign-up or account.
+
+**Stored on your device only:** the dreams you write and their readings ("Journal"), favourite symbols, recent searches, your optional profile (man/woman, marital status) and settings. They are not uploaded to any server of ours; you can delete any dream in the app or clear the app's data.
+
+**Searching the books:** works entirely on your device, offline.
+
+**AI reading:** only when you tap "Interpret" or "Explain in English", the dream text (with your optional gender and status) and excerpts from the classical books are sent to Pollinations.ai to write and return the reading. No device identifier or account is sent with it. Please avoid writing full names or sensitive details in your dream. Processing by that service is subject to its own privacy policy: https://pollinations.ai
+
+**There is no** advertising, analytics or tracking, and no sale or sharing of data for marketing.
+
+**Reporting content:** you can report any inappropriate AI answer with the "Report this answer" button under the reading.
+
+**Content:** interpretations come from public-domain classical books and are scholarly opinions, not certainty.
+
+**Contact:** zmezo460@gmail.com
