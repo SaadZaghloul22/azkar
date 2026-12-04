@@ -1,0 +1,176 @@
+Resolving dependencies...
+Downloading packages...
+  code_assets 1.2.1 (2.2.0 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dbus 0.7.15 (0.8.1 available)
+  flutter_local_notifications 22.3.3 (23.0.4 available)
+  flutter_local_notifications_linux 8.0.2 (9.0.0 available)
+  flutter_local_notifications_platform_interface 12.2.0 (13.0.0 available)
+  flutter_local_notifications_web 1.0.0 (2.0.0 available)
+  flutter_local_notifications_windows 3.1.1 (4.0.1 available)
+  geolocator_apple 2.4.3 (2.4.4 available)
+  gsettings 0.2.8 (0.2.9 available)
+  hooks 2.0.2 (2.2.0 available)
+  in_app_update 4.2.5 (5.0.0 available)
+  jni 1.1.2 (1.2.1 available)
+  jni_flutter 1.0.4+1 (1.1.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  objective_c 9.5.0 (9.6.4 available)
+  petitparser 7.0.2 (7.2.0 available)
+  record_use 0.6.0 (1.1.1 available)
+  shared_preferences_android 2.5.4 (2.5.5 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  sqflite 2.4.5 (2.4.6 available)
+  sqflite_android 2.4.5 (2.4.6 available)
+  sqflite_common 2.5.14 (2.5.17 available)
+  sqflite_darwin 2.4.4+1 (2.4.6 available)
+  sqflite_platform_interface 2.4.3 (2.4.4 available)
+  sync_http 0.3.1 (0.3.2 available)
+  synchronized 3.5.0 (3.6.1+1 available)
+  test_api 0.7.12 (0.7.15 available)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  vector_math 2.4.0 (2.4.4 available)
+  xml 7.0.1 (7.2.0 available)
+Got dependencies!
+33 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): in_app_review, in_app_update, workmanager_android
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Running Gradle task 'assembleDebug'...                             27.7s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          648ms
+D/FlutterRenderer( 7791): Width is zero. 0,0
+D/CompatibilityChangeReporter( 7791): Compat change id reported: 237531167; UID 10194; state: DISABLED
+W/OpenGLRenderer( 7791): Unknown dataspace 0
+I/Choreographer( 7791): Skipped 85 frames!  The application may be doing too much work on its main thread.
+D/FlutterRenderer( 7791): Width is zero. 0,0
+W/OpenGLRenderer( 7791): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+D/FlutterJNI( 7791): Sending viewport metrics to the engine.
+I/Gralloc4( 7791): mapper 4.x is not supported
+D/FlutterGeolocator( 7791): Creating service.
+D/FlutterGeolocator( 7791): Binding to location service.
+I/Choreographer( 7791): Skipped 69 frames!  The application may be doing too much work on its main thread.
+D/FlutterGeolocator( 7791): Geolocator foreground service connected
+D/FlutterGeolocator( 7791): Initializing Geolocator services
+D/FlutterGeolocator( 7791): Flutter engine connected. Connected engine count 1
+D/FlutterJNI( 7791): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:45553/DR_GQwwvFXk=/
+VMServiceFlutterDriver: Isolate found with number: 6352950390541207
+VMServiceFlutterDriver: Isolate 6352950390541207 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 7791): 00:00 +0: floating azkar demo
+VMServiceFlutterDriver: Connected to Flutter application.
+I/Choreographer( 7791): Skipped 43 frames!  The application may be doing too much work on its main thread.
+D/FlutterJNI( 7791): Sending viewport metrics to the engine.
+D/FlutterJNI( 7791): Sending viewport metrics to the engine.
+D/FlutterJNI( 7791): Sending viewport metrics to the engine.
+D/ProfileInstaller( 7791): Installing profile for com.azk.azkarak
+D/FlutterJNI( 7791): Sending viewport metrics to the engine.
+D/EGL_emulation( 7791): app_time_stats: avg=249.63ms min=14.02ms max=1121.01ms count=7
+D/EGL_emulation( 7791): app_time_stats: avg=1134.97ms min=423.14ms max=1846.80ms count=2
+D/CompatibilityChangeReporter( 7791): Compat change id reported: 194532703; UID 10194; state: ENABLED
+D/CompatibilityChangeReporter( 7791): Compat change id reported: 253665015; UID 10194; state: ENABLED
+D/WM-SystemJobScheduler( 7791): Scheduling work ID fe9e4fc9-9662-402b-a539-efaea18b6542Job ID 0
+D/EGL_emulation( 7791): app_time_stats: avg=358.62ms min=129.48ms max=615.95ms count=3
+D/WM-GreedyScheduler( 7791): Starting work for fe9e4fc9-9662-402b-a539-efaea18b6542
+D/WM-SystemJobService( 7791): onStartJob for WorkGenerationalId(workSpecId=fe9e4fc9-9662-402b-a539-efaea18b6542, generation=0)
+D/WM-Processor( 7791): Processor: processing WorkGenerationalId(workSpecId=fe9e4fc9-9662-402b-a539-efaea18b6542, generation=0)
+I/com.azk.azkarak( 7791): Background concurrent copying GC freed 64198(3750KB) AllocSpace objects, 26(1308KB) LOS objects, 49% free, 3752KB/7504KB, paused 6.681ms,56us total 596.839ms
+D/WM-Processor( 7791): Work WorkGenerationalId(workSpecId=fe9e4fc9-9662-402b-a539-efaea18b6542, generation=0) is already enqueued for processing
+D/CompatibilityChangeReporter( 7791): Compat change id reported: 263076149; UID 10194; state: ENABLED
+D/WM-WorkerWrapper( 7791): Starting work for dev.fluttercommunity.workmanager.BackgroundWorker
+I/flutter ( 7791): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+D/WM-PackageManagerHelper( 7791): androidx.work.impl.background.systemalarm.RescheduleReceiver enabled
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+D/FlutterGeolocator( 7791): Geolocator foreground service connected
+D/FlutterGeolocator( 7791): Initializing Geolocator services
+D/FlutterGeolocator( 7791): Flutter engine connected. Connected engine count 2
+D/EGL_emulation( 7791): app_time_stats: avg=503.08ms min=122.26ms max=1239.28ms count=4
+I/PlayCore( 7791): UID: [10194]  PID: [7791] AppUpdateService : requestUpdateInfo(com.azk.azkarak)
+I/PlayCore( 7791): UID: [10194]  PID: [7791] AppUpdateService : Initiate binding to the service.
+I/PlayCore( 7791): UID: [10194]  PID: [7791] AppUpdateService : Failed to bind to the service.
+D/EGL_emulation( 7791): app_time_stats: avg=221.31ms min=129.76ms max=481.71ms count=5
+D/FlutterGeolocator( 7791): Flutter engine disconnected. Connected engine count 1
+I/WM-WorkerWrapper( 7791): Worker result SUCCESS for Work [ id=fe9e4fc9-9662-402b-a539-efaea18b6542, tags={ dev.fluttercommunity.workmanager.BackgroundWorker } ]
+D/FlutterGeolocator( 7791): Disposing Geolocator services
+E/FlutterGeolocator( 7791): Geolocator position updates stopped
+E/FlutterGeolocator( 7791): There is still another flutter engine connected, not stopping location service
+D/WM-Processor( 7791): Processor fe9e4fc9-9662-402b-a539-efaea18b6542 executed; reschedule = false
+D/WM-SystemJobService( 7791): fe9e4fc9-9662-402b-a539-efaea18b6542 executed on JobScheduler
+D/WM-GreedyScheduler( 7791): Cancelling work ID fe9e4fc9-9662-402b-a539-efaea18b6542
+D/WM-SystemJobScheduler( 7791): Scheduling work ID fe9e4fc9-9662-402b-a539-efaea18b6542Job ID 0
+D/EGL_emulation( 7791): app_time_stats: avg=125.94ms min=114.25ms max=156.55ms count=8
+D/EGL_emulation( 7791): app_time_stats: avg=117.60ms min=108.80ms max=126.50ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=116.32ms min=104.02ms max=135.39ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=142.27ms min=28.71ms max=355.57ms count=7
+D/EGL_emulation( 7791): app_time_stats: avg=112.11ms min=83.41ms max=130.65ms count=10
+D/EGL_emulation( 7791): app_time_stats: avg=119.03ms min=76.05ms max=167.99ms count=9
+W/WindowOnBackDispatcher( 7791): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 7791): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 7791): app_time_stats: avg=226.00ms min=90.27ms max=508.71ms count=5
+D/EGL_emulation( 7791): app_time_stats: avg=118.86ms min=107.71ms max=132.15ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=117.47ms min=104.56ms max=129.03ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=119.41ms min=97.56ms max=134.91ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=221.72ms min=65.64ms max=413.43ms count=5
+D/EGL_emulation( 7791): app_time_stats: avg=120.60ms min=87.15ms max=161.66ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=117.32ms min=109.12ms max=130.23ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=115.93ms min=106.56ms max=130.91ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=119.07ms min=105.36ms max=143.70ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=93.52ms min=29.25ms max=222.25ms count=11
+D/EGL_emulation( 7791): app_time_stats: avg=118.63ms min=111.17ms max=123.59ms count=9
+I/com.azk.azkarak( 7791): Background young concurrent copying GC freed 47620(2787KB) AllocSpace objects, 10(540KB) LOS objects, 47% free, 3916KB/7504KB, paused 13.360ms,75us total 36.128ms
+D/CompatibilityChangeReporter( 7791): Compat change id reported: 210923482; UID 10194; state: ENABLED
+I/Choreographer( 7791): Skipped 33 frames!  The application may be doing too much work on its main thread.
+D/EGL_emulation( 7791): app_time_stats: avg=249.73ms min=108.70ms max=738.45ms count=5
+I/OpenGLRenderer( 7791): Davey! duration=750ms; Flags=1, FrameTimelineVsyncId=47631, IntendedVsync=818050693424, Vsync=818050693424, InputEventId=0, HandleInputStart=818061534057, AnimationStart=818061538656, PerformTraversalsStart=818061754559, DrawStart=818271807388, FrameDeadline=818067360090, FrameInterval=818061502749, FrameStartTime=16666666, SyncQueued=818278160566, SyncStart=818279429723, IssueDrawCommandsStart=818279470840, SwapBuffers=818730962857, FrameCompleted=818802677096, DequeueBufferDuration=2735, QueueBufferDuration=170037, GpuCompleted=818802677096, SwapBuffersCompleted=818800115762, DisplayPresentTime=0, CommandSubmissionCompleted=818730962857, 
+D/EGL_emulation( 7791): app_time_stats: avg=99.85ms min=34.12ms max=147.94ms count=10
+D/EGL_emulation( 7791): app_time_stats: avg=117.04ms min=102.81ms max=132.19ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=116.51ms min=101.11ms max=125.79ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=118.44ms min=108.56ms max=131.50ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=115.99ms min=110.00ms max=125.12ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=116.80ms min=92.76ms max=140.30ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=116.34ms min=104.42ms max=127.61ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=131.00ms min=110.87ms max=193.54ms count=8
+W/WindowOnBackDispatcher( 7791): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@e6c2493
+D/EGL_emulation( 7791): app_time_stats: avg=131.55ms min=104.25ms max=204.62ms count=8
+D/EGL_emulation( 7791): app_time_stats: avg=116.12ms min=52.99ms max=208.78ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=116.27ms min=101.27ms max=126.65ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=116.06ms min=110.13ms max=121.87ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=116.73ms min=107.84ms max=124.48ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=139.54ms min=94.51ms max=314.62ms count=7
+D/EGL_emulation( 7791): app_time_stats: avg=117.90ms min=92.36ms max=128.13ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=117.38ms min=93.46ms max=146.02ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=120.89ms min=108.25ms max=158.64ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=117.40ms min=106.34ms max=125.55ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=117.71ms min=101.78ms max=139.42ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=117.98ms min=91.20ms max=139.04ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=123.74ms min=98.36ms max=168.28ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=185.70ms min=54.41ms max=341.20ms count=6
+D/EGL_emulation( 7791): app_time_stats: avg=143.33ms min=36.05ms max=252.10ms count=7
+D/EGL_emulation( 7791): app_time_stats: avg=114.72ms min=57.85ms max=193.98ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=114.65ms min=100.47ms max=124.66ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=116.66ms min=111.85ms max=120.36ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=116.57ms min=112.43ms max=123.16ms count=9
+W/WindowOnBackDispatcher( 7791): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@b8c32a6
+D/EGL_emulation( 7791): app_time_stats: avg=200.99ms min=115.15ms max=438.12ms count=6
+D/EGL_emulation( 7791): app_time_stats: avg=114.09ms min=93.51ms max=136.70ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=116.43ms min=106.61ms max=123.42ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=118.00ms min=112.40ms max=123.34ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=115.75ms min=103.01ms max=124.90ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=114.39ms min=94.71ms max=120.96ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=116.37ms min=108.30ms max=124.39ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=116.44ms min=109.31ms max=120.63ms count=9
+D/EGL_emulation( 7791): app_time_stats: avg=116.60ms min=110.80ms max=127.35ms count=9
+I/flutter ( 7791): 01:06 +1: (tearDownAll)
+I/flutter ( 7791): 01:06 +2: All tests passed!
+All tests passed.

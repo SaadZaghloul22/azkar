@@ -1,0 +1,245 @@
+Resolving dependencies...
+Downloading packages...
+  code_assets 1.2.1 (2.2.0 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dbus 0.7.15 (0.8.1 available)
+  flutter_local_notifications 22.3.3 (23.0.4 available)
+  flutter_local_notifications_linux 8.0.2 (9.0.0 available)
+  flutter_local_notifications_platform_interface 12.2.0 (13.0.0 available)
+  flutter_local_notifications_web 1.0.0 (2.0.0 available)
+  flutter_local_notifications_windows 3.1.1 (4.0.1 available)
+  geolocator_apple 2.4.3 (2.4.4 available)
+  gsettings 0.2.8 (0.2.9 available)
+  hooks 2.0.2 (2.2.0 available)
+  in_app_update 4.2.5 (5.0.0 available)
+  jni 1.1.2 (1.2.1 available)
+  jni_flutter 1.0.4+1 (1.1.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  objective_c 9.5.0 (9.6.4 available)
+  petitparser 7.0.2 (7.2.0 available)
+  record_use 0.6.0 (1.1.1 available)
+  shared_preferences_android 2.5.4 (2.5.5 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  sqflite 2.4.5 (2.4.6 available)
+  sqflite_android 2.4.5 (2.4.6 available)
+  sqflite_common 2.5.14 (2.5.17 available)
+  sqflite_darwin 2.4.4+1 (2.4.6 available)
+  sqflite_platform_interface 2.4.3 (2.4.4 available)
+  sync_http 0.3.1 (0.3.2 available)
+  synchronized 3.5.0 (3.6.1+1 available)
+  test_api 0.7.12 (0.7.15 available)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  vector_math 2.4.0 (2.4.4 available)
+  xml 7.0.1 (7.2.0 available)
+Got dependencies!
+33 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): in_app_review, in_app_update, workmanager_android
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Running Gradle task 'assembleDebug'...                             29.7s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          611ms
+D/FlutterGeolocator( 6814): Creating service.
+D/FlutterGeolocator( 6814): Binding to location service.
+I/Choreographer( 6814): Skipped 60 frames!  The application may be doing too much work on its main thread.
+D/FlutterGeolocator( 6814): Geolocator foreground service connected
+D/FlutterGeolocator( 6814): Initializing Geolocator services
+D/FlutterGeolocator( 6814): Flutter engine connected. Connected engine count 1
+D/FlutterJNI( 6814): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:33877/6H-oORKs9d0=/
+VMServiceFlutterDriver: Isolate found with number: 5020476471037535
+VMServiceFlutterDriver: Isolate 5020476471037535 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 6814): 00:00 +0: floating zekr window can be shown
+VMServiceFlutterDriver: Connected to Flutter application.
+D/FlutterJNI( 6814): Sending viewport metrics to the engine.
+D/FlutterJNI( 6814): Sending viewport metrics to the engine.
+D/FlutterJNI( 6814): Sending viewport metrics to the engine.
+D/ProfileInstaller( 6814): Installing profile for com.azk.azkarak
+D/FlutterJNI( 6814): Sending viewport metrics to the engine.
+D/EGL_emulation( 6814): app_time_stats: avg=363.02ms min=101.36ms max=1104.92ms count=4
+D/CompatibilityChangeReporter( 6814): Compat change id reported: 194532703; UID 10193; state: ENABLED
+D/CompatibilityChangeReporter( 6814): Compat change id reported: 253665015; UID 10193; state: ENABLED
+D/WM-SystemJobScheduler( 6814): Scheduling work ID 2220fab2-82e5-4ebd-8f1e-f5538db5a851Job ID 0
+D/WM-GreedyScheduler( 6814): Starting work for 2220fab2-82e5-4ebd-8f1e-f5538db5a851
+D/WM-Processor( 6814): Processor: processing WorkGenerationalId(workSpecId=2220fab2-82e5-4ebd-8f1e-f5538db5a851, generation=0)
+D/WM-SystemJobService( 6814): onStartJob for WorkGenerationalId(workSpecId=2220fab2-82e5-4ebd-8f1e-f5538db5a851, generation=0)
+D/CompatibilityChangeReporter( 6814): Compat change id reported: 263076149; UID 10193; state: ENABLED
+D/WM-Processor( 6814): Work WorkGenerationalId(workSpecId=2220fab2-82e5-4ebd-8f1e-f5538db5a851, generation=0) is already enqueued for processing
+D/WM-PackageManagerHelper( 6814): androidx.work.impl.background.systemalarm.RescheduleReceiver enabled
+D/WM-WorkerWrapper( 6814): Starting work for dev.fluttercommunity.workmanager.BackgroundWorker
+I/flutter ( 6814): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+D/FlutterGeolocator( 6814): Geolocator foreground service connected
+D/FlutterGeolocator( 6814): Initializing Geolocator services
+D/FlutterGeolocator( 6814): Flutter engine connected. Connected engine count 2
+D/EGL_emulation( 6814): app_time_stats: avg=286.02ms min=81.29ms max=475.60ms count=5
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+D/EGL_emulation( 6814): app_time_stats: avg=1255.51ms min=1255.51ms max=1255.51ms count=1
+I/PlayCore( 6814): UID: [10193]  PID: [6814] AppUpdateService : requestUpdateInfo(com.azk.azkarak)
+I/PlayCore( 6814): UID: [10193]  PID: [6814] AppUpdateService : Initiate binding to the service.
+I/PlayCore( 6814): UID: [10193]  PID: [6814] AppUpdateService : Failed to bind to the service.
+I/WM-WorkerWrapper( 6814): Worker result SUCCESS for Work [ id=2220fab2-82e5-4ebd-8f1e-f5538db5a851, tags={ dev.fluttercommunity.workmanager.BackgroundWorker } ]
+D/FlutterGeolocator( 6814): Flutter engine disconnected. Connected engine count 1
+D/FlutterGeolocator( 6814): Disposing Geolocator services
+E/FlutterGeolocator( 6814): Geolocator position updates stopped
+E/FlutterGeolocator( 6814): There is still another flutter engine connected, not stopping location service
+D/EGL_emulation( 6814): app_time_stats: avg=219.83ms min=95.66ms max=617.24ms count=5
+D/WM-Processor( 6814): Processor 2220fab2-82e5-4ebd-8f1e-f5538db5a851 executed; reschedule = false
+D/WM-SystemJobService( 6814): 2220fab2-82e5-4ebd-8f1e-f5538db5a851 executed on JobScheduler
+D/WM-GreedyScheduler( 6814): Cancelling work ID 2220fab2-82e5-4ebd-8f1e-f5538db5a851
+D/WM-SystemJobScheduler( 6814): Scheduling work ID 2220fab2-82e5-4ebd-8f1e-f5538db5a851Job ID 0
+D/EGL_emulation( 6814): app_time_stats: avg=114.39ms min=100.75ms max=121.56ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.40ms min=112.06ms max=122.53ms count=9
+D/CompatibilityChangeReporter( 6814): Compat change id reported: 210923482; UID 10193; state: ENABLED
+D/EGL_emulation( 6814): app_time_stats: avg=186.97ms min=108.31ms max=604.07ms count=7
+D/EGL_emulation( 6814): app_time_stats: avg=111.74ms min=95.14ms max=125.63ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=117.05ms min=107.76ms max=126.24ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=117.21ms min=112.03ms max=125.23ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=115.69ms min=110.41ms max=122.38ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.85ms min=110.27ms max=124.81ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.63ms min=110.14ms max=127.13ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.67ms min=104.46ms max=122.03ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.74ms min=110.04ms max=124.04ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.98ms min=112.16ms max=124.30ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.54ms min=108.41ms max=126.97ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.25ms min=112.29ms max=125.37ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=118.48ms min=96.96ms max=150.50ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.62ms min=107.27ms max=128.24ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.53ms min=107.31ms max=133.66ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.79ms min=111.28ms max=120.48ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.46ms min=111.28ms max=123.39ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.94ms min=108.10ms max=123.92ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.54ms min=110.41ms max=121.81ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=117.10ms min=113.90ms max=123.61ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.80ms min=109.62ms max=123.30ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.21ms min=108.95ms max=123.19ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.26ms min=108.69ms max=122.82ms count=9
+W/WindowOnBackDispatcher( 6814): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@61557b
+D/EGL_emulation( 6814): app_time_stats: avg=135.23ms min=85.59ms max=307.36ms count=8
+D/EGL_emulation( 6814): app_time_stats: avg=116.55ms min=110.40ms max=123.49ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.48ms min=92.32ms max=145.52ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.68ms min=114.07ms max=121.81ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=118.65ms min=102.00ms max=153.08ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.54ms min=101.98ms max=127.41ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.57ms min=108.32ms max=121.88ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.67ms min=111.73ms max=122.82ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.96ms min=107.61ms max=127.74ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.34ms min=113.75ms max=121.16ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=117.91ms min=110.77ms max=122.48ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=117.20ms min=93.03ms max=152.10ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.59ms min=110.74ms max=121.71ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=123.05ms min=99.91ms max=161.88ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.79ms min=109.42ms max=127.01ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.46ms min=111.85ms max=122.73ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.16ms min=111.26ms max=120.26ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.87ms min=110.43ms max=124.06ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.16ms min=102.03ms max=125.08ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=117.77ms min=112.97ms max=124.29ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=115.54ms min=107.18ms max=123.89ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.54ms min=105.94ms max=124.69ms count=9
+W/WindowOnBackDispatcher( 6814): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@c86029
+D/EGL_emulation( 6814): app_time_stats: avg=129.33ms min=88.76ms max=245.14ms count=8
+D/EGL_emulation( 6814): app_time_stats: avg=116.55ms min=111.45ms max=122.74ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.86ms min=109.74ms max=123.01ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.34ms min=112.89ms max=125.02ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.69ms min=108.51ms max=126.36ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.95ms min=100.59ms max=133.87ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.64ms min=109.99ms max=125.70ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=117.60ms min=108.61ms max=126.56ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=115.90ms min=107.45ms max=120.89ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=115.97ms min=106.80ms max=126.19ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.71ms min=111.72ms max=130.48ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.94ms min=106.60ms max=125.39ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.92ms min=112.05ms max=121.38ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.92ms min=113.74ms max=123.49ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.33ms min=112.08ms max=122.91ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.77ms min=112.05ms max=125.75ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.37ms min=106.93ms max=128.35ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.39ms min=110.35ms max=121.59ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=117.37ms min=114.47ms max=122.97ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=115.84ms min=110.55ms max=124.17ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.64ms min=108.81ms max=124.29ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.82ms min=113.35ms max=121.15ms count=9
+W/WindowOnBackDispatcher( 6814): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@248f512
+D/EGL_emulation( 6814): app_time_stats: avg=129.00ms min=110.01ms max=210.15ms count=8
+D/EGL_emulation( 6814): app_time_stats: avg=114.77ms min=104.64ms max=131.03ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.58ms min=110.16ms max=121.14ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.85ms min=111.02ms max=122.03ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.67ms min=102.71ms max=129.95ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.48ms min=102.13ms max=140.24ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=117.52ms min=111.73ms max=122.16ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.53ms min=107.63ms max=124.94ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=115.83ms min=106.50ms max=125.70ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=117.43ms min=108.68ms max=132.64ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=117.17ms min=108.41ms max=127.37ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=115.77ms min=104.91ms max=121.89ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.83ms min=111.22ms max=122.21ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.47ms min=112.14ms max=123.70ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.56ms min=111.49ms max=122.96ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.32ms min=111.95ms max=126.14ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.59ms min=109.63ms max=123.10ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=118.69ms min=109.88ms max=131.77ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=114.60ms min=102.90ms max=123.96ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.76ms min=113.25ms max=120.86ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.37ms min=110.12ms max=124.18ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.67ms min=110.35ms max=123.02ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.63ms min=104.14ms max=128.01ms count=9
+W/WindowOnBackDispatcher( 6814): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@a2d0d36
+D/EGL_emulation( 6814): app_time_stats: avg=131.84ms min=75.72ms max=249.74ms count=8
+D/EGL_emulation( 6814): app_time_stats: avg=116.40ms min=99.44ms max=128.10ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=117.10ms min=110.85ms max=122.60ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=115.89ms min=111.20ms max=124.03ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=117.21ms min=111.20ms max=124.68ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.51ms min=112.16ms max=121.61ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.16ms min=113.29ms max=118.61ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=117.24ms min=110.54ms max=123.80ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.60ms min=107.76ms max=125.75ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.58ms min=112.04ms max=120.17ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=118.98ms min=107.43ms max=137.66ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=114.06ms min=95.96ms max=121.80ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.33ms min=109.97ms max=119.72ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.55ms min=111.47ms max=125.39ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.85ms min=110.09ms max=123.88ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=118.03ms min=114.74ms max=126.10ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=115.17ms min=102.96ms max=123.48ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.58ms min=107.57ms max=124.79ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=117.33ms min=113.25ms max=124.24ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=115.61ms min=107.49ms max=134.83ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.88ms min=113.04ms max=122.46ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.46ms min=112.01ms max=121.63ms count=9
+W/WindowOnBackDispatcher( 6814): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@886c1a
+D/EGL_emulation( 6814): app_time_stats: avg=137.15ms min=90.87ms max=306.19ms count=8
+D/EGL_emulation( 6814): app_time_stats: avg=113.20ms min=86.31ms max=121.85ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=117.04ms min=112.35ms max=124.20ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=115.97ms min=110.67ms max=122.41ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=117.18ms min=111.65ms max=124.15ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.87ms min=97.26ms max=127.01ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.68ms min=106.29ms max=123.00ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=115.95ms min=106.94ms max=126.79ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.83ms min=95.81ms max=127.38ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.49ms min=108.68ms max=121.47ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.63ms min=105.33ms max=134.68ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.51ms min=112.42ms max=124.24ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.61ms min=109.96ms max=127.61ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.62ms min=88.30ms max=150.80ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.78ms min=112.00ms max=123.84ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=117.03ms min=113.62ms max=122.34ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.61ms min=112.65ms max=122.89ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.25ms min=111.00ms max=121.07ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.56ms min=112.52ms max=123.46ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.56ms min=113.41ms max=122.23ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.87ms min=108.69ms max=126.29ms count=9
+D/EGL_emulation( 6814): app_time_stats: avg=116.52ms min=102.23ms max=132.05ms count=9
+I/flutter ( 6814): 02:30 +1: (tearDownAll)
+I/flutter ( 6814): 02:30 +2: All tests passed!
+All tests passed.
