@@ -1,161 +1,1281 @@
 {
-  "version": 1,
-  "updated": "2026-12-03",
-  "regions": [
+ "version": 2,
+ "updated": "2026-12-04",
+ "regions": [
+  {
+   "id": "eg",
+   "flag": "🇪🇬",
+   "name_ar": "مصر",
+   "name_en": "Egypt",
+   "currency_ar": "جنيه",
+   "currency_en": "EGP",
+   "provider_ar": "جهاز تنظيم مرفق الكهرباء وحماية المستهلك",
+   "provider_en": "EgyptERA (Electricity regulator)",
+   "vat": 0,
+   "tariffs": [
     {
-      "id": "eg", "flag": "🇪🇬", "name_ar": "مصر", "name_en": "Egypt", "currency_ar": "جنيه", "currency_en": "EGP",
-      "provider_ar": "جهاز تنظيم مرفق الكهرباء وحماية المستهلك", "provider_en": "EgyptERA (Electricity regulator)",
-      "vat": 0,
-      "tariffs": [
+     "id": "eg-2026-08",
+     "from": "2026-08-01",
+     "label_ar": "تعريفة المنازل من أغسطس 2026",
+     "label_en": "Household tariff from Aug 2026",
+     "source": "https://egyptera.org/ar/Images/TN2026.pdf",
+     "note_ar": "الشرائح المجمّعة تُحسب من الصفر كما في التعريفة الرسمية. لا تشمل رسوم خدمة العملاء أو رسوم النظافة.",
+     "note_en": "Grouped brackets are charged from zero as in the official tariff. Excludes customer-service and cleaning fees.",
+     "profiles": [
+      {
+       "id": "home",
+       "name_ar": "استخدام منزلي",
+       "name_en": "Household",
+       "groups": [
         {
-          "id": "eg-2026-08", "from": "2026-08-01",
-          "label_ar": "تعريفة المنازل من أغسطس 2026", "label_en": "Household tariff from Aug 2026",
-          "source": "https://egyptera.org/ar/Images/TN2026.pdf",
-          "note_ar": "الشرائح المجمّعة تُحسب من الصفر كما في التعريفة الرسمية. لا تشمل رسوم خدمة العملاء أو رسوم النظافة.",
-          "note_en": "Grouped brackets are charged from zero as in the official tariff. Excludes customer-service and cleaning fees.",
-          "profiles": [{
-            "id": "home", "name_ar": "استخدام منزلي", "name_en": "Household",
-            "groups": [
-              {"max": 50, "slabs": [{"to": 50, "rate": 0.68}]},
-              {"max": 100, "slabs": [{"to": 50, "rate": 0.68}, {"to": 100, "rate": 0.98}]},
-              {"max": 650, "slabs": [{"to": 200, "rate": 1.15}, {"to": 350, "rate": 1.73}, {"to": 650, "rate": 2.14}]},
-              {"max": 1000, "slabs": [{"to": null, "rate": 2.41}]},
-              {"max": null, "slabs": [{"to": null, "rate": 2.74}]}
-            ]
-          }]
+         "max": 50,
+         "slabs": [
+          {
+           "to": 50,
+           "rate": 0.68
+          }
+         ]
         },
         {
-          "id": "eg-2026-04", "from": "2026-04-01", "until": "2026-07-31",
-          "label_ar": "التعريفة السابقة (أبريل – يوليو 2026)", "label_en": "Previous tariff (Apr – Jul 2026)",
-          "source": "https://egyptera.org/ar/Images/TN2026.pdf",
-          "profiles": [{
-            "id": "home", "name_ar": "استخدام منزلي", "name_en": "Household",
-            "groups": [
-              {"max": 50, "slabs": [{"to": 50, "rate": 0.68}]},
-              {"max": 100, "slabs": [{"to": 50, "rate": 0.68}, {"to": 100, "rate": 0.78}]},
-              {"max": 650, "slabs": [{"to": 200, "rate": 0.95}, {"to": 350, "rate": 1.55}, {"to": 650, "rate": 1.95}]},
-              {"max": 1000, "slabs": [{"to": null, "rate": 2.10}]},
-              {"max": null, "slabs": [{"to": null, "rate": 2.58}]}
-            ]
-          }]
-        }
-      ]
-    },
-    {
-      "id": "sa", "flag": "🇸🇦", "name_ar": "السعودية", "name_en": "Saudi Arabia", "currency_ar": "ريال", "currency_en": "SAR",
-      "provider_ar": "الشركة السعودية للطاقة", "provider_en": "Saudi Energy (SEC)",
-      "vat": 15,
-      "tariffs": [
-        {
-          "id": "sa-2027-01", "from": "2027-01-01",
-          "label_ar": "التعريفة الجديدة من 1 يناير 2027", "label_en": "New tariff from 1 Jan 2027",
-          "source": "https://www.se.com.sa/ar-SA/ourservices/columnc/bills-and-consumption/consumptiontariffs/ct2/ct2",
-          "note_ar": "تضاف ضريبة القيمة المضافة 15%. التعريفة الثابتة تُحسب بالتناسب إذا اختلفت أيام الفاتورة عن 30 يوماً.",
-          "note_en": "15% VAT is added. The fixed charge is prorated when the bill is not 30 days.",
-          "fixed_label_ar": "سعة القاطع", "fixed_label_en": "Breaker capacity", "fixed_prorate": true,
-          "fixed": [
-            {"id": "a20", "name_ar": "من 20 إلى أقل من 100 أمبير", "name_en": "20 to <100 A", "amount": 70},
-            {"id": "a100", "name_ar": "من 100 إلى أقل من 200 أمبير", "name_en": "100 to <200 A", "amount": 80},
-            {"id": "a200", "name_ar": "من 200 إلى أقل من 300 أمبير", "name_en": "200 to <300 A", "amount": 90},
-            {"id": "a300", "name_ar": "300 أمبير فأكثر", "name_en": "300 A and above", "amount": 100}
-          ],
-          "profiles": [{
-            "id": "res", "name_ar": "سكني", "name_en": "Residential",
-            "groups": [{"max": null, "slabs": [{"to": 6000, "rate": 0.21}, {"to": null, "rate": 0.33}]}]
-          }]
+         "max": 100,
+         "slabs": [
+          {
+           "to": 50,
+           "rate": 0.68
+          },
+          {
+           "to": 100,
+           "rate": 0.98
+          }
+         ]
         },
         {
-          "id": "sa-2018", "from": "2018-01-01", "until": "2026-12-31",
-          "label_ar": "التعريفة الحالية (حتى 31 ديسمبر 2026)", "label_en": "Current tariff (until 31 Dec 2026)",
-          "source": "https://www.se.com.sa/ar-SA/ourservices/columnc/bills-and-consumption/consumptiontariffs/ct2/ct2",
-          "note_ar": "تضاف ضريبة القيمة المضافة 15% ورسوم العداد الموضحة في فاتورتك.",
-          "note_en": "15% VAT and the meter fee shown on your bill are added.",
-          "fixed_label_ar": "رسوم العداد (من فاتورتك)", "fixed_label_en": "Meter fee (from your bill)", "fixed_custom": true,
-          "profiles": [{
-            "id": "res", "name_ar": "سكني", "name_en": "Residential",
-            "groups": [{"max": null, "slabs": [{"to": 6000, "rate": 0.18}, {"to": null, "rate": 0.30}]}]
-          }]
+         "max": 650,
+         "slabs": [
+          {
+           "to": 200,
+           "rate": 1.15
+          },
+          {
+           "to": 350,
+           "rate": 1.73
+          },
+          {
+           "to": 650,
+           "rate": 2.14
+          }
+         ]
+        },
+        {
+         "max": 1000,
+         "slabs": [
+          {
+           "to": null,
+           "rate": 2.41
+          }
+         ]
+        },
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": null,
+           "rate": 2.74
+          }
+         ]
         }
-      ]
+       ]
+      }
+     ],
+     "utility": "power",
+     "unit": "kwh"
     },
     {
-      "id": "ae-dxb", "flag": "🇦🇪", "name_ar": "دبي", "name_en": "Dubai", "currency_ar": "درهم", "currency_en": "AED",
-      "provider_ar": "هيئة كهرباء ومياه دبي (ديوا)", "provider_en": "DEWA",
-      "vat": 5,
-      "tariffs": [{
-        "id": "dxb-2022", "from": "2022-01-01",
-        "label_ar": "تعريفة الشرائح السكنية", "label_en": "Residential slab tariff",
-        "source": "https://dewa.gov.ae/en/consumer/billing/slab-tariff",
-        "note_ar": "رسم الوقود يتغيّر شهرياً حسب ديوا، عدّله من فاتورتك. لا يشمل رسوم البلدية والسكن والصرف الصحي.",
-        "note_en": "The fuel surcharge changes monthly; edit it from your bill. Excludes municipality, housing and sewerage fees.",
-        "surcharges": [{"id": "fuel", "name_ar": "رسم الوقود", "name_en": "Fuel surcharge", "rate": 0.06, "editable": true}],
-        "fixed_label_ar": "رسم خدمة العداد", "fixed_label_en": "Meter service charge",
-        "fixed": [
-          {"id": "t1", "name_ar": "عداد نوع 1", "name_en": "Meter type 1", "amount": 5},
-          {"id": "t2", "name_ar": "عداد نوع 2", "name_en": "Meter type 2", "amount": 6},
-          {"id": "t3", "name_ar": "عداد نوع 3", "name_en": "Meter type 3", "amount": 35}
-        ],
-        "profiles": [{
-          "id": "res", "name_ar": "سكني", "name_en": "Residential",
-          "groups": [{"max": null, "slabs": [{"to": 2000, "rate": 0.23}, {"to": 4000, "rate": 0.28}, {"to": 6000, "rate": 0.32}, {"to": null, "rate": 0.38}]}]
-        }]
-      }]
-    },
-    {
-      "id": "ae-shj", "flag": "🇦🇪", "name_ar": "الشارقة", "name_en": "Sharjah", "currency_ar": "درهم", "currency_en": "AED",
-      "provider_ar": "هيئة كهرباء ومياه وغاز الشارقة (سيوا)", "provider_en": "SEWA",
-      "vat": 5,
-      "tariffs": [{
-        "id": "shj-res", "from": "2022-01-01",
-        "label_ar": "تعريفة الشرائح السكنية (الوافدين)", "label_en": "Residential slab tariff (expatriates)",
-        "source": "https://www.sewa.gov.ae",
-        "note_ar": "حسب حاسبة الطاقة في موقع سيوا. رسم الوقود قابل للتعديل من فاتورتك.",
-        "note_en": "Per SEWA's energy calculator. The fuel surcharge can be edited from your bill.",
-        "surcharges": [{"id": "fuel", "name_ar": "رسم الوقود", "name_en": "Fuel surcharge", "rate": 0.06, "editable": true}],
-        "profiles": [{
-          "id": "res", "name_ar": "سكني", "name_en": "Residential",
-          "groups": [{"max": null, "slabs": [{"to": 2000, "rate": 0.23}, {"to": 4000, "rate": 0.28}, {"to": 6000, "rate": 0.32}, {"to": null, "rate": 0.38}]}]
-        }]
-      }]
-    },
-    {
-      "id": "ae-north", "flag": "🇦🇪", "name_ar": "عجمان ورأس الخيمة وأم القيوين والفجيرة", "name_en": "Ajman, RAK, UAQ & Fujairah",
-      "currency_ar": "درهم", "currency_en": "AED",
-      "provider_ar": "الاتحاد للماء والكهرباء", "provider_en": "Etihad Water & Electricity",
-      "vat": 5,
-      "tariffs": [{
-        "id": "ewe-res", "from": "2022-01-01",
-        "label_ar": "تعريفة الشرائح السكنية", "label_en": "Residential slab tariff",
-        "source": "https://www.etihadwe.ae",
-        "surcharges": [{"id": "fuel", "name_ar": "رسم الوقود", "name_en": "Fuel surcharge", "rate": 0.05, "editable": true}],
-        "profiles": [{
-          "id": "res", "name_ar": "سكني", "name_en": "Residential",
-          "groups": [{"max": null, "slabs": [{"to": 2000, "rate": 0.23}, {"to": 4000, "rate": 0.28}, {"to": 6000, "rate": 0.32}, {"to": null, "rate": 0.38}]}]
-        }]
-      }]
-    },
-    {
-      "id": "ae-auh", "flag": "🇦🇪", "name_ar": "أبوظبي والعين والظفرة", "name_en": "Abu Dhabi, Al Ain & Al Dhafra",
-      "currency_ar": "درهم", "currency_en": "AED",
-      "provider_ar": "طاقة للتوزيع", "provider_en": "TAQA Distribution",
-      "vat": 5,
-      "tariffs": [{
-        "id": "auh-2025", "from": "2025-01-01",
-        "label_ar": "التعريفة السكنية (حصة يومية)", "label_en": "Residential tariff (daily allowance)",
-        "source": "https://www.addc.ae/en-US/residential/Pages/HowToConnect.aspx",
-        "note_ar": "الشريحة الخضراء حتى الحصة اليومية × عدد أيام الفاتورة، وما زاد بالشريحة الحمراء.",
-        "note_en": "Green band up to the daily allowance × bill days; the rest at the red band.",
-        "profiles": [
-          {"id": "exp-flat", "name_ar": "وافد – شقة", "name_en": "Expat – flat",
-           "groups": [{"max": null, "slabs": [{"to": 20, "per_day": true, "rate": 0.268}, {"to": null, "rate": 0.305}]}]},
-          {"id": "exp-villa", "name_ar": "وافد – فيلا", "name_en": "Expat – villa",
-           "groups": [{"max": null, "slabs": [{"to": 200, "per_day": true, "rate": 0.268}, {"to": null, "rate": 0.305}]}]},
-          {"id": "nat-flat", "name_ar": "مواطن – شقة", "name_en": "UAE national – flat",
-           "groups": [{"max": null, "slabs": [{"to": 30, "per_day": true, "rate": 0.067}, {"to": null, "rate": 0.075}]}]},
-          {"id": "nat-villa", "name_ar": "مواطن – فيلا", "name_en": "UAE national – villa",
-           "groups": [{"max": null, "slabs": [{"to": 400, "per_day": true, "rate": 0.067}, {"to": null, "rate": 0.075}]}]}
-        ]
-      }]
+     "id": "eg-2026-04",
+     "from": "2026-04-01",
+     "until": "2026-07-31",
+     "label_ar": "التعريفة السابقة (أبريل – يوليو 2026)",
+     "label_en": "Previous tariff (Apr – Jul 2026)",
+     "source": "https://egyptera.org/ar/Images/TN2026.pdf",
+     "profiles": [
+      {
+       "id": "home",
+       "name_ar": "استخدام منزلي",
+       "name_en": "Household",
+       "groups": [
+        {
+         "max": 50,
+         "slabs": [
+          {
+           "to": 50,
+           "rate": 0.68
+          }
+         ]
+        },
+        {
+         "max": 100,
+         "slabs": [
+          {
+           "to": 50,
+           "rate": 0.68
+          },
+          {
+           "to": 100,
+           "rate": 0.78
+          }
+         ]
+        },
+        {
+         "max": 650,
+         "slabs": [
+          {
+           "to": 200,
+           "rate": 0.95
+          },
+          {
+           "to": 350,
+           "rate": 1.55
+          },
+          {
+           "to": 650,
+           "rate": 1.95
+          }
+         ]
+        },
+        {
+         "max": 1000,
+         "slabs": [
+          {
+           "to": null,
+           "rate": 2.1
+          }
+         ]
+        },
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": null,
+           "rate": 2.58
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "utility": "power",
+     "unit": "kwh"
     }
-  ]
+   ],
+   "decimals": 2
+  },
+  {
+   "id": "sa",
+   "flag": "🇸🇦",
+   "name_ar": "السعودية",
+   "name_en": "Saudi Arabia",
+   "currency_ar": "ريال",
+   "currency_en": "SAR",
+   "provider_ar": "الشركة السعودية للطاقة",
+   "provider_en": "Saudi Energy (SEC)",
+   "vat": 15,
+   "tariffs": [
+    {
+     "id": "sa-2027-01",
+     "from": "2027-01-01",
+     "label_ar": "التعريفة الجديدة من 1 يناير 2027",
+     "label_en": "New tariff from 1 Jan 2027",
+     "source": "https://www.se.com.sa/ar-SA/ourservices/columnc/bills-and-consumption/consumptiontariffs/ct2/ct2",
+     "note_ar": "تضاف ضريبة القيمة المضافة 15%. التعريفة الثابتة تُحسب بالتناسب إذا اختلفت أيام الفاتورة عن 30 يوماً.",
+     "note_en": "15% VAT is added. The fixed charge is prorated when the bill is not 30 days.",
+     "fixed_label_ar": "سعة القاطع",
+     "fixed_label_en": "Breaker capacity",
+     "fixed_prorate": true,
+     "fixed": [
+      {
+       "id": "a20",
+       "name_ar": "من 20 إلى أقل من 100 أمبير",
+       "name_en": "20 to <100 A",
+       "amount": 70
+      },
+      {
+       "id": "a100",
+       "name_ar": "من 100 إلى أقل من 200 أمبير",
+       "name_en": "100 to <200 A",
+       "amount": 80
+      },
+      {
+       "id": "a200",
+       "name_ar": "من 200 إلى أقل من 300 أمبير",
+       "name_en": "200 to <300 A",
+       "amount": 90
+      },
+      {
+       "id": "a300",
+       "name_ar": "300 أمبير فأكثر",
+       "name_en": "300 A and above",
+       "amount": 100
+      }
+     ],
+     "profiles": [
+      {
+       "id": "res",
+       "name_ar": "سكني",
+       "name_en": "Residential",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 6000,
+           "rate": 0.21
+          },
+          {
+           "to": null,
+           "rate": 0.33
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "utility": "power",
+     "unit": "kwh"
+    },
+    {
+     "id": "sa-2018",
+     "from": "2018-01-01",
+     "until": "2026-12-31",
+     "label_ar": "التعريفة الحالية (حتى 31 ديسمبر 2026)",
+     "label_en": "Current tariff (until 31 Dec 2026)",
+     "source": "https://www.se.com.sa/ar-SA/ourservices/columnc/bills-and-consumption/consumptiontariffs/ct2/ct2",
+     "note_ar": "تضاف ضريبة القيمة المضافة 15% ورسوم العداد الموضحة في فاتورتك.",
+     "note_en": "15% VAT and the meter fee shown on your bill are added.",
+     "fixed_label_ar": "رسوم العداد (من فاتورتك)",
+     "fixed_label_en": "Meter fee (from your bill)",
+     "fixed_custom": true,
+     "profiles": [
+      {
+       "id": "res",
+       "name_ar": "سكني",
+       "name_en": "Residential",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 6000,
+           "rate": 0.18
+          },
+          {
+           "to": null,
+           "rate": 0.3
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "utility": "power",
+     "unit": "kwh"
+    },
+    {
+     "id": "sa-w-2027",
+     "utility": "water",
+     "unit": "m3",
+     "from": "2027-01-01",
+     "label_ar": "تعريفة المياه من 1 يناير 2027",
+     "label_en": "Water tariff from 1 Jan 2027",
+     "source": "https://www.nwc.com.sa",
+     "note_ar": "الصرف الصحي نصف تعريفة المياه في كل شريحة وفي الرسم الثابت. يضاف 20 ريالاً للمياه و10 للصرف الصحي عن كل وحدة سكنية إضافية يخدمها العداد. تضاف ضريبة 15%.",
+     "note_en": "Sewage is half the water rate in every band and in the fixed charge. Add SAR 20 (water) and 10 (sewage) for each extra home on the meter. 15% VAT is added.",
+     "fixed_label_ar": "قطر عداد المياه",
+     "fixed_label_en": "Water meter size",
+     "fixed_prorate": true,
+     "fixed": [
+      {
+       "id": "d20",
+       "name_ar": "حتى 20 ملم",
+       "name_en": "Up to 20 mm",
+       "amount": 20
+      },
+      {
+       "id": "d40",
+       "name_ar": "من 21 إلى 40 ملم",
+       "name_en": "21–40 mm",
+       "amount": 40
+      },
+      {
+       "id": "d65",
+       "name_ar": "من 41 إلى 65 ملم",
+       "name_en": "41–65 mm",
+       "amount": 60
+      },
+      {
+       "id": "d100",
+       "name_ar": "من 66 إلى 100 ملم",
+       "name_en": "66–100 mm",
+       "amount": 80
+      },
+      {
+       "id": "d101",
+       "name_ar": "أكثر من 100 ملم",
+       "name_en": "Over 100 mm",
+       "amount": 100
+      }
+     ],
+     "profiles": [
+      {
+       "id": "ws",
+       "name_ar": "مياه وصرف صحي",
+       "name_en": "Water + sewage",
+       "fixed_mult": 1.5,
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 15,
+           "rate": 1.5
+          },
+          {
+           "to": 30,
+           "rate": 3
+          },
+          {
+           "to": 45,
+           "rate": 6
+          },
+          {
+           "to": null,
+           "rate": 9
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "w",
+       "name_ar": "مياه فقط",
+       "name_en": "Water only",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 15,
+           "rate": 1
+          },
+          {
+           "to": 30,
+           "rate": 2
+          },
+          {
+           "to": 45,
+           "rate": 4
+          },
+          {
+           "to": null,
+           "rate": 6
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sa-w-2016",
+     "utility": "water",
+     "unit": "m3",
+     "from": "2016-01-01",
+     "until": "2026-12-31",
+     "label_ar": "تعريفة المياه الحالية (حتى 31 ديسمبر 2026)",
+     "label_en": "Current water tariff (until 31 Dec 2026)",
+     "source": "https://www.nwc.com.sa",
+     "note_ar": "الصرف الصحي نصف تعريفة المياه. أضف رسوم العداد الموضحة في فاتورتك. تضاف ضريبة 15%.",
+     "note_en": "Sewage is half the water rate. Add the meter fee shown on your bill. 15% VAT is added.",
+     "fixed_label_ar": "رسوم العداد (من فاتورتك)",
+     "fixed_label_en": "Meter fee (from your bill)",
+     "fixed_custom": true,
+     "profiles": [
+      {
+       "id": "ws",
+       "name_ar": "مياه وصرف صحي",
+       "name_en": "Water + sewage",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 15,
+           "rate": 0.15
+          },
+          {
+           "to": 30,
+           "rate": 1.5
+          },
+          {
+           "to": 45,
+           "rate": 4.5
+          },
+          {
+           "to": 60,
+           "rate": 6
+          },
+          {
+           "to": null,
+           "rate": 9
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "w",
+       "name_ar": "مياه فقط",
+       "name_en": "Water only",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 15,
+           "rate": 0.1
+          },
+          {
+           "to": 30,
+           "rate": 1
+          },
+          {
+           "to": 45,
+           "rate": 3
+          },
+          {
+           "to": 60,
+           "rate": 4
+          },
+          {
+           "to": null,
+           "rate": 6
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "decimals": 2
+  },
+  {
+   "id": "ae-dxb",
+   "flag": "🇦🇪",
+   "name_ar": "دبي",
+   "name_en": "Dubai",
+   "currency_ar": "درهم",
+   "currency_en": "AED",
+   "provider_ar": "هيئة كهرباء ومياه دبي (ديوا)",
+   "provider_en": "DEWA",
+   "vat": 5,
+   "tariffs": [
+    {
+     "id": "dxb-2022",
+     "from": "2022-01-01",
+     "label_ar": "تعريفة الشرائح السكنية",
+     "label_en": "Residential slab tariff",
+     "source": "https://dewa.gov.ae/en/consumer/billing/slab-tariff",
+     "note_ar": "رسم الوقود يتغيّر شهرياً حسب ديوا، عدّله من فاتورتك. لا يشمل رسوم البلدية والسكن والصرف الصحي.",
+     "note_en": "The fuel surcharge changes monthly; edit it from your bill. Excludes municipality, housing and sewerage fees.",
+     "surcharges": [
+      {
+       "id": "fuel",
+       "name_ar": "رسم الوقود",
+       "name_en": "Fuel surcharge",
+       "rate": 0.06,
+       "editable": true
+      }
+     ],
+     "fixed_label_ar": "رسم خدمة العداد",
+     "fixed_label_en": "Meter service charge",
+     "fixed": [
+      {
+       "id": "t1",
+       "name_ar": "عداد نوع 1",
+       "name_en": "Meter type 1",
+       "amount": 5
+      },
+      {
+       "id": "t2",
+       "name_ar": "عداد نوع 2",
+       "name_en": "Meter type 2",
+       "amount": 6
+      },
+      {
+       "id": "t3",
+       "name_ar": "عداد نوع 3",
+       "name_en": "Meter type 3",
+       "amount": 35
+      }
+     ],
+     "profiles": [
+      {
+       "id": "res",
+       "name_ar": "سكني",
+       "name_en": "Residential",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 2000,
+           "rate": 0.23
+          },
+          {
+           "to": 4000,
+           "rate": 0.28
+          },
+          {
+           "to": 6000,
+           "rate": 0.32
+          },
+          {
+           "to": null,
+           "rate": 0.38
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "utility": "power",
+     "unit": "kwh"
+    },
+    {
+     "id": "dxb-w",
+     "utility": "water",
+     "unit": "m3",
+     "from": "2022-01-01",
+     "label_ar": "تعريفة المياه السكنية",
+     "label_en": "Residential water tariff",
+     "source": "https://www.dewa.gov.ae/ar-AE/consumer/billing/slab-tariff",
+     "note_ar": "لا تشمل رسوم البلدية والصرف الصحي.",
+     "note_en": "Excludes municipality and sewerage fees.",
+     "profiles": [
+      {
+       "id": "res",
+       "name_ar": "سكني",
+       "name_en": "Residential",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 27,
+           "rate": 7.7
+          },
+          {
+           "to": 54,
+           "rate": 8.8
+          },
+          {
+           "to": null,
+           "rate": 10.12
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "decimals": 2
+  },
+  {
+   "id": "ae-shj",
+   "flag": "🇦🇪",
+   "name_ar": "الشارقة",
+   "name_en": "Sharjah",
+   "currency_ar": "درهم",
+   "currency_en": "AED",
+   "provider_ar": "هيئة كهرباء ومياه وغاز الشارقة (سيوا)",
+   "provider_en": "SEWA",
+   "vat": 5,
+   "tariffs": [
+    {
+     "id": "shj-res",
+     "from": "2022-01-01",
+     "label_ar": "تعريفة الشرائح السكنية (الوافدين)",
+     "label_en": "Residential slab tariff (expatriates)",
+     "source": "https://www.sewa.gov.ae",
+     "note_ar": "حسب حاسبة الطاقة في موقع سيوا. رسم الوقود قابل للتعديل من فاتورتك.",
+     "note_en": "Per SEWA's energy calculator. The fuel surcharge can be edited from your bill.",
+     "surcharges": [
+      {
+       "id": "fuel",
+       "name_ar": "رسم الوقود",
+       "name_en": "Fuel surcharge",
+       "rate": 0.06,
+       "editable": true
+      }
+     ],
+     "profiles": [
+      {
+       "id": "res",
+       "name_ar": "سكني",
+       "name_en": "Residential",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 2000,
+           "rate": 0.23
+          },
+          {
+           "to": 4000,
+           "rate": 0.28
+          },
+          {
+           "to": 6000,
+           "rate": 0.32
+          },
+          {
+           "to": null,
+           "rate": 0.38
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "utility": "power",
+     "unit": "kwh"
+    },
+    {
+     "id": "shj-w",
+     "utility": "water",
+     "unit": "gal",
+     "from": "2025-04-01",
+     "label_ar": "تعريفة المياه السكنية",
+     "label_en": "Residential water tariff",
+     "source": "https://www.sewa.gov.ae",
+     "note_ar": "رسم إضافي 0.5 فلس لكل جالون، ورسم صرف صحي 1.5 فلس لكل جالون على سكن غير المواطنين منذ أبريل 2025.",
+     "note_en": "A 0.5 fils/gallon surcharge, plus a 1.5 fils/gallon sewerage fee for non-citizen homes since April 2025.",
+     "surcharges": [
+      {
+       "id": "wfuel",
+       "name_ar": "رسم إضافي للمياه",
+       "name_en": "Water surcharge",
+       "rate": 0.005,
+       "editable": true
+      }
+     ],
+     "profiles": [
+      {
+       "id": "exp",
+       "name_ar": "سكني (غير المواطنين)",
+       "name_en": "Residential (non-citizens)",
+       "surcharges": [
+        {
+         "id": "sewer",
+         "name_ar": "رسم الصرف الصحي",
+         "name_en": "Sewerage fee",
+         "rate": 0.015
+        }
+       ],
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 6000,
+           "rate": 0.035
+          },
+          {
+           "to": 12000,
+           "rate": 0.04
+          },
+          {
+           "to": null,
+           "rate": 0.046
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "nat",
+       "name_ar": "سكني (مواطنون)",
+       "name_en": "Residential (UAE nationals)",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 6000,
+           "rate": 0.035
+          },
+          {
+           "to": 12000,
+           "rate": 0.04
+          },
+          {
+           "to": null,
+           "rate": 0.046
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "decimals": 2
+  },
+  {
+   "id": "ae-north",
+   "flag": "🇦🇪",
+   "name_ar": "عجمان ورأس الخيمة وأم القيوين والفجيرة",
+   "name_en": "Ajman, RAK, UAQ & Fujairah",
+   "currency_ar": "درهم",
+   "currency_en": "AED",
+   "provider_ar": "الاتحاد للماء والكهرباء",
+   "provider_en": "Etihad Water & Electricity",
+   "vat": 5,
+   "tariffs": [
+    {
+     "id": "ewe-res",
+     "from": "2022-01-01",
+     "label_ar": "تعريفة الشرائح السكنية",
+     "label_en": "Residential slab tariff",
+     "source": "https://etihadwe.ae/en/About/Pages/Tariff.aspx",
+     "profiles": [
+      {
+       "id": "res",
+       "name_ar": "سكني (غير المواطنين)",
+       "name_en": "Residential (non-citizens)",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 2000,
+           "rate": 0.23
+          },
+          {
+           "to": 4000,
+           "rate": 0.28
+          },
+          {
+           "to": 6000,
+           "rate": 0.32
+          },
+          {
+           "to": null,
+           "rate": 0.38
+          }
+         ]
+        }
+       ],
+       "surcharges": [
+        {
+         "id": "fuel",
+         "name_ar": "رسم الوقود",
+         "name_en": "Fuel surcharge",
+         "rate": 0.05,
+         "editable": true
+        }
+       ]
+      },
+      {
+       "id": "nat",
+       "name_ar": "سكني (مواطنون)",
+       "name_en": "Residential (UAE nationals)",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": null,
+           "rate": 0.075
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "utility": "power",
+     "unit": "kwh",
+     "note_ar": "رسم إضافي 5 فلس لكل ك.و.س على سكن غير المواطنين، قابل للتعديل من فاتورتك.",
+     "note_en": "A 5 fils/kWh surcharge applies to non-citizen homes; edit it from your bill."
+    },
+    {
+     "id": "ewe-w",
+     "utility": "water",
+     "unit": "m3",
+     "from": "2022-01-01",
+     "label_ar": "تعريفة المياه السكنية",
+     "label_en": "Residential water tariff",
+     "source": "https://etihadwe.ae/en/About/Pages/Tariff.aspx",
+     "profiles": [
+      {
+       "id": "res",
+       "name_ar": "سكني (غير المواطنين)",
+       "name_en": "Residential (non-citizens)",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 27,
+           "rate": 7.7
+          },
+          {
+           "to": 55,
+           "rate": 8.8
+          },
+          {
+           "to": null,
+           "rate": 10.12
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "nat",
+       "name_ar": "سكني (مواطنون)",
+       "name_en": "Residential (UAE nationals)",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": null,
+           "rate": 3.3
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "decimals": 2
+  },
+  {
+   "id": "ae-auh",
+   "flag": "🇦🇪",
+   "name_ar": "أبوظبي والعين والظفرة",
+   "name_en": "Abu Dhabi, Al Ain & Al Dhafra",
+   "currency_ar": "درهم",
+   "currency_en": "AED",
+   "provider_ar": "طاقة للتوزيع",
+   "provider_en": "TAQA Distribution",
+   "vat": 5,
+   "tariffs": [
+    {
+     "id": "auh-2025",
+     "from": "2025-01-01",
+     "label_ar": "التعريفة السكنية (حصة يومية)",
+     "label_en": "Residential tariff (daily allowance)",
+     "source": "https://www.addc.ae/en-US/residential/Pages/HowToConnect.aspx",
+     "note_ar": "الشريحة الخضراء حتى الحصة اليومية × عدد أيام الفاتورة، وما زاد بالشريحة الحمراء.",
+     "note_en": "Green band up to the daily allowance × bill days; the rest at the red band.",
+     "profiles": [
+      {
+       "id": "exp-flat",
+       "name_ar": "وافد – شقة",
+       "name_en": "Expat – flat",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 20,
+           "per_day": true,
+           "rate": 0.268
+          },
+          {
+           "to": null,
+           "rate": 0.305
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "exp-villa",
+       "name_ar": "وافد – فيلا",
+       "name_en": "Expat – villa",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 200,
+           "per_day": true,
+           "rate": 0.268
+          },
+          {
+           "to": null,
+           "rate": 0.305
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "nat-flat",
+       "name_ar": "مواطن – شقة",
+       "name_en": "UAE national – flat",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 30,
+           "per_day": true,
+           "rate": 0.067
+          },
+          {
+           "to": null,
+           "rate": 0.075
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "nat-villa",
+       "name_ar": "مواطن – فيلا",
+       "name_en": "UAE national – villa",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 400,
+           "per_day": true,
+           "rate": 0.067
+          },
+          {
+           "to": null,
+           "rate": 0.075
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "utility": "power",
+     "unit": "kwh"
+    }
+   ],
+   "decimals": 2
+  },
+  {
+   "id": "kw",
+   "flag": "🇰🇼",
+   "name_ar": "الكويت",
+   "name_en": "Kuwait",
+   "currency_ar": "دينار",
+   "currency_en": "KWD",
+   "decimals": 3,
+   "provider_ar": "وزارة الكهرباء والماء والطاقة المتجددة",
+   "provider_en": "Ministry of Electricity, Water & Renewable Energy",
+   "vat": 0,
+   "tariffs": [
+    {
+     "id": "kw-p",
+     "utility": "power",
+     "unit": "kwh",
+     "from": "2017-08-22",
+     "label_ar": "تعرفة الكهرباء السكنية",
+     "label_en": "Residential electricity tariff",
+     "source": "https://www.mew.gov.kw",
+     "note_ar": "وفق القانون 20 لسنة 2016. لا تشمل رسوم البلدية.",
+     "note_en": "Per Law 20 of 2016. Excludes municipality fees.",
+     "profiles": [
+      {
+       "id": "private",
+       "name_ar": "سكن خاص",
+       "name_en": "Private housing",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": null,
+           "rate": 0.002
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "invest",
+       "name_ar": "سكن استثماري (شقق)",
+       "name_en": "Investment housing (flats)",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": null,
+           "rate": 0.005
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kw-w",
+     "utility": "water",
+     "unit": "kgal",
+     "from": "2017-08-22",
+     "label_ar": "تعرفة المياه السكنية",
+     "label_en": "Residential water tariff",
+     "source": "https://www.mew.gov.kw",
+     "note_ar": "السعر لكل ألف جالون إمبراطوري.",
+     "note_en": "Price per 1,000 imperial gallons.",
+     "profiles": [
+      {
+       "id": "private",
+       "name_ar": "سكن خاص",
+       "name_en": "Private housing",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": null,
+           "rate": 0.8
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "invest",
+       "name_ar": "سكن استثماري (شقق)",
+       "name_en": "Investment housing (flats)",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": null,
+           "rate": 2.0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bh",
+   "flag": "🇧🇭",
+   "name_ar": "البحرين",
+   "name_en": "Bahrain",
+   "currency_ar": "دينار",
+   "currency_en": "BHD",
+   "decimals": 3,
+   "provider_ar": "هيئة الكهرباء والماء",
+   "provider_en": "Electricity & Water Authority (EWA)",
+   "vat": 0,
+   "tariffs": [
+    {
+     "id": "bh-p-2026",
+     "utility": "power",
+     "unit": "kwh",
+     "from": "2026-01-01",
+     "label_ar": "تعرفة الكهرباء السكنية 2026",
+     "label_en": "Residential electricity 2026",
+     "source": "https://www.ewa.bh/en/tariff",
+     "note_ar": "التعرفة المدعومة للمواطن البحريني على حساب سكني واحد. قد تُضاف ضريبة القيمة المضافة على الحسابات غير المدعومة — فعّلها إن ظهرت في فاتورتك.",
+     "note_en": "The subsidised tariff is for a Bahraini citizen with one home account. VAT may apply to other accounts — switch it on if your bill shows it.",
+     "profiles": [
+      {
+       "id": "citizen",
+       "name_ar": "مواطن – حساب سكني واحد",
+       "name_en": "Citizen – single home account",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 3000,
+           "rate": 0.003
+          },
+          {
+           "to": 5000,
+           "rate": 0.009
+          },
+          {
+           "to": 7000,
+           "rate": 0.016
+          },
+          {
+           "to": null,
+           "rate": 0.032
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "name_ar": "غير البحرينيين والحسابات الأخرى",
+       "name_en": "Non-Bahrainis and other accounts",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": null,
+           "rate": 0.032
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bh-w-2026",
+     "utility": "water",
+     "unit": "m3",
+     "from": "2026-01-01",
+     "label_ar": "تعرفة المياه السكنية 2026",
+     "label_en": "Residential water 2026",
+     "source": "https://www.ewa.bh/en/tariff",
+     "profiles": [
+      {
+       "id": "citizen",
+       "name_ar": "مواطن – حساب سكني واحد",
+       "name_en": "Citizen – single home account",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 60,
+           "rate": 0.025
+          },
+          {
+           "to": 100,
+           "rate": 0.08
+          },
+          {
+           "to": null,
+           "rate": 0.2
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "name_ar": "غير البحرينيين والحسابات الأخرى",
+       "name_en": "Non-Bahrainis and other accounts",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": null,
+           "rate": 0.775
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "optional_vat": 10
+  },
+  {
+   "id": "om",
+   "flag": "🇴🇲",
+   "name_ar": "عُمان",
+   "name_en": "Oman",
+   "currency_ar": "ريال عماني",
+   "currency_en": "OMR",
+   "decimals": 3,
+   "provider_ar": "هيئة تنظيم الخدمات العامة",
+   "provider_en": "Authority for Public Services Regulation (APSR)",
+   "vat": 0,
+   "tariffs": [
+    {
+     "id": "om-p",
+     "utility": "power",
+     "unit": "kwh",
+     "from": "2025-01-01",
+     "label_ar": "تعرفة الكهرباء السكنية",
+     "label_en": "Residential electricity tariff",
+     "source": "https://www.apsr.om",
+     "note_ar": "الحساب الأساسي يحصل على خصم صيفي من مايو إلى أغسطس (حتى 20%) غير محسوب هنا.",
+     "note_en": "Primary accounts get a summer discount from May to August (up to 20%), not included here.",
+     "profiles": [
+      {
+       "id": "primary",
+       "name_ar": "الحساب الأساسي",
+       "name_en": "Primary account",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 4000,
+           "rate": 0.014
+          },
+          {
+           "to": 6000,
+           "rate": 0.018
+          },
+          {
+           "to": null,
+           "rate": 0.032
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "additional",
+       "name_ar": "حساب إضافي / غير أساسي",
+       "name_en": "Additional account",
+       "groups": [
+        {
+         "max": null,
+         "slabs": [
+          {
+           "to": 4000,
+           "rate": 0.022
+          },
+          {
+           "to": 6000,
+           "rate": 0.026
+          },
+          {
+           "to": null,
+           "rate": 0.032
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }
