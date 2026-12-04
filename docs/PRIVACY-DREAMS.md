@@ -4,7 +4,7 @@
 
 ## العربية
 
-تطبيق «تفسير الأحلام» (com.tafsir.ahlam) مجاني ولا يحتاج إلى تسجيل أو حساب.
+تطبيق «تفسير الأحلام» (com.ahlam.tafsir.dreams) مجاني ولا يحتاج إلى تسجيل أو حساب.
 
 **البيانات المحفوظة على جهازك فقط:** الأحلام التي تكتبها وقراءاتها («أحلامي»)، والرموز المفضلة، وعمليات البحث الأخيرة، واختيارك الاختياري (رجل/امرأة، الحالة الاجتماعية)، والإعدادات. لا تُرفع هذه البيانات إلى أي خادم تابع لنا، ويمكنك حذف أي حلم من داخل التطبيق أو مسح بيانات التطبيق كاملة.
 
@@ -22,7 +22,7 @@
 
 ## English
 
-"Dream Meanings" (com.tafsir.ahlam) is free and needs no sign-up or account.
+"Dream Meanings" (com.ahlam.tafsir.dreams) is free and needs no sign-up or account.
 
 **Stored on your device only:** the dreams you write and their readings ("Journal"), favourite symbols, recent searches, your optional profile (man/woman, marital status) and settings. They are not uploaded to any server of ours; you can delete any dream in the app or clear the app's data.
 
