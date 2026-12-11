@@ -187,7 +187,8 @@ class _ReminderTile extends StatelessWidget {
       title: Text(r.label),
       subtitle: InkWell(
         onTap: () async {
-          final picked = await showTimePicker(context: context, initialTime: t);
+          final picked = await showTimePicker(
+              context: context, initialTime: TimeOfDay(hour: r.hour, minute: r.minute));
           if (picked != null) {
             onChanged(r.copyWith(hour: picked.hour, minute: picked.minute, enabled: true));
           }

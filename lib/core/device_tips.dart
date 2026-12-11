@@ -1,3 +1,5 @@
+import '../l10n/lang.dart';
+
 /// Phone-maker specific steps so background reminders and floating azkar keep working.
 String? deviceTip(String manufacturer) {
   final m = manufacturer.toLowerCase();
