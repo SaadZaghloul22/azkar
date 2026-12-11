@@ -3,7 +3,12 @@ import 'dart:convert';
 import 'package:azkarak/app.dart' show navigatorKey;
 import 'package:azkarak/core/arabic.dart';
 import 'package:azkarak/l10n/lang.dart';
+import 'package:azkarak/data/quran.dart';
 import 'package:azkarak/main.dart' as app;
+import 'package:azkarak/screens/adhan_screen.dart';
+import 'package:azkarak/screens/quran/mushaf_reader.dart';
+import 'package:azkarak/screens/ramadan_screen.dart';
+import 'package:azkarak/screens/reminders_screen.dart';
 import 'package:azkarak/state/settings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -113,5 +118,34 @@ void main() {
     await settle(tester, 1500);
     expect(find.text('Türkçe'), findsWidgets);
     await binding.takeScreenshot('${_lang}_07_languages');
+    navigatorKey.currentState!.pop(); // sheet
+    await settle(tester);
+
+    // Extra captures only for reviewing the translation (not for the store).
+    await binding.takeScreenshot('${_lang}_r1_settings');
+    await tester.drag(find.byType(ListView).last, const Offset(0, -900));
+    await settle(tester);
+    await binding.takeScreenshot('${_lang}_r2_settings_end');
+    navigatorKey.currentState!.pop();
+    await settle(tester);
+    Future<void> open(Widget w, String name, [int ms = 2500]) async {
+      navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => w));
+      await settle(tester, ms);
+      await binding.takeScreenshot('${_lang}_$name');
+    }
+
+    await open(const RemindersScreen(), 'r3_reminders');
+    navigatorKey.currentState!.pop();
+    await open(const AdhanScreen(), 'r4_adhan');
+    navigatorKey.currentState!.pop();
+    await open(RamadanScreen(debugNow: DateTime(2027, 2, 20, 15, 30)), 'r5_ramadan');
+    await tester.drag(find.byType(ListView).last, const Offset(0, -1400));
+    await settle(tester, 1500);
+    await binding.takeScreenshot('${_lang}_r6_ramadan_duas');
+    navigatorKey.currentState!.pop();
+    final q = await Quran.load();
+    await open(MushafReader(quran: q, initialPage: 3), 'r7_mushaf', 3500);
+    navigatorKey.currentState!.pop();
+    await settle(tester);
   });
 }
