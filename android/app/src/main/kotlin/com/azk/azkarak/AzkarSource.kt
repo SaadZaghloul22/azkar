@@ -6,7 +6,12 @@ import org.json.JSONObject
 import java.util.Calendar
 import kotlin.math.roundToLong
 
-data class NativeZekr(val title: String, val content: String, val category: String)
+data class NativeZekr(val title: String, val content: String, val category: String, val id: Int = 0) {
+    /** Title in the app language (custom azkar keep the label given to them). */
+    fun displayTitle(context: Context): String =
+        if (category == "custom") L10n.t(context, "my_azkar")
+        else L10n.zekrTitle(context, id) ?: title
+}
 
 /** Reads the same bundled azkar.json the Flutter app uses (single source of truth). */
 object AzkarSource {
@@ -24,7 +29,8 @@ object AzkarSource {
             val items = c.getJSONArray("items")
             for (j in 0 until items.length()) {
                 val z = items.getJSONObject(j)
-                out.add(NativeZekr(z.getString("title"), z.getString("content"), key))
+                // Same id scheme as the Flutter database: category index * 1000 + item index.
+                out.add(NativeZekr(z.getString("title"), z.getString("content"), key, (i + 1) * 1000 + j + 1))
             }
         }
         cache = out
@@ -66,7 +72,7 @@ object AzkarSource {
         val pool = ArrayList<NativeZekr>()
         all(context).filterTo(pool) { it.category in chosen && it.content.length <= 360 }
         val custom = config.optJSONArray("custom") ?: JSONArray()
-        for (i in 0 until custom.length()) pool.add(NativeZekr("من أذكاري", custom.getString(i), "custom"))
+        for (i in 0 until custom.length()) pool.add(NativeZekr("", custom.getString(i), "custom"))
         if (pool.isEmpty()) return null
         if (config.optBoolean("random", true)) return pool.random()
         val prefs = context.getSharedPreferences(Prefs.FILE, Context.MODE_PRIVATE)

@@ -32,6 +32,7 @@ void main() {
   testWidgets('main flows render and work', (tester) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.clear();
+    await prefs.setString('app_lang', 'ar'); // the walkthrough checks Arabic texts
     await prefs.setString(
         'prayer', jsonEncode(const PrayerConfig(lat: 24.7136, lng: 46.6753).toJson()));
     await prefs.setInt('themeMode', ThemeMode.light.index);

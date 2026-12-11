@@ -72,8 +72,8 @@ object UpdateChecker {
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             nm.createNotificationChannel(
-                NotificationChannel(CHANNEL, "تحديثات التطبيق", NotificationManager.IMPORTANCE_DEFAULT).apply {
-                    description = "إشعار عند توفر إصدار جديد من التطبيق"
+                NotificationChannel(CHANNEL, L10n.t(context, "upd_channel"), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                    description = L10n.t(context, "upd_channel_desc")
                 }
             )
         }
@@ -85,8 +85,8 @@ object UpdateChecker {
         val b = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
             Notification.Builder(context, CHANNEL) else Notification.Builder(context)
         val n = b.setSmallIcon(R.drawable.ic_stat_azkar)
-            .setContentTitle("تحديث جديد لأذكار المسلم")
-            .setContentText("اضغط لتحديث التطبيق والحصول على أحدث المميزات")
+            .setContentTitle(L10n.t(context, "upd_title"))
+            .setContentText(L10n.t(context, "upd_text"))
             .setColor(Color.parseColor("#0E6B4E"))
             .setAutoCancel(true)
             .setContentIntent(pi)

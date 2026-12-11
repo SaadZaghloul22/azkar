@@ -15,26 +15,20 @@ import '../state/settings.dart';
 import '../widgets/common.dart';
 import 'quran/quran_screen.dart';
 import 'share_screen.dart';
+import '../l10n/lang.dart';
 
-/// Authenticated Ramadan du'as and virtues (text, source).
+/// Authenticated Ramadan du'as and virtues: (key, Arabic text). Title, source and the
+/// meaning (for non-Arabic readers) come from the translation table: rd_<key>_t/_s/_m.
 const ramadanDuas = [
-  (
-    'دعاء رؤية الهلال',
-    'اللهم أهلّه علينا باليُمن والإيمان، والسلامة والإسلام، ربي وربك الله',
-    'رواه الترمذي (٣٤٥١) وحسّنه'
-  ),
-  ('دعاء الإفطار', 'ذهب الظمأ، وابتلّت العروق، وثبت الأجر إن شاء الله', 'رواه أبو داود (٢٣٥٧) وحسّنه الألباني'),
-  (
-    'إذا أفطر عند قوم',
-    'أفطر عندكم الصائمون، وأكل طعامكم الأبرار، وصلّت عليكم الملائكة',
-    'رواه أبو داود (٣٨٥٤) وصحّحه الألباني'
-  ),
-  ('دعاء ليلة القدر', 'اللهم إنك عفوّ تحب العفو فاعفُ عني', 'رواه الترمذي (٣٥١٣) وصحّحه'),
-  ('إذا سابّه أحد أو قاتله', 'إني صائم، إني صائم', 'رواه البخاري (١٨٩٤) ومسلم (١١٥١)'),
-  ('فضل صيام رمضان', 'من صام رمضان إيمانًا واحتسابًا غُفر له ما تقدّم من ذنبه', 'رواه البخاري (٣٨) ومسلم (٧٦٠)'),
-  ('فضل قيام رمضان', 'من قام رمضان إيمانًا واحتسابًا غُفر له ما تقدّم من ذنبه', 'رواه البخاري (٣٧) ومسلم (٧٥٩)'),
-  ('فضل ليلة القدر', 'من قام ليلة القدر إيمانًا واحتسابًا غُفر له ما تقدّم من ذنبه', 'رواه البخاري (١٩٠١) ومسلم (٧٦٠)'),
-  ('السحور', 'تسحّروا فإن في السحور بركة', 'رواه البخاري (١٩٢٣) ومسلم (١٠٩٥)'),
+  ('hilal', 'اللهم أهلّه علينا باليُمن والإيمان، والسلامة والإسلام، ربي وربك الله'),
+  ('iftar', 'ذهب الظمأ، وابتلّت العروق، وثبت الأجر إن شاء الله'),
+  ('host', 'أفطر عندكم الصائمون، وأكل طعامكم الأبرار، وصلّت عليكم الملائكة'),
+  ('qadr', 'اللهم إنك عفوّ تحب العفو فاعفُ عني'),
+  ('insult', 'إني صائم، إني صائم'),
+  ('fasting', 'من صام رمضان إيمانًا واحتسابًا غُفر له ما تقدّم من ذنبه'),
+  ('qiyam', 'من قام رمضان إيمانًا واحتسابًا غُفر له ما تقدّم من ذنبه'),
+  ('qadrVirtue', 'من قام ليلة القدر إيمانًا واحتسابًا غُفر له ما تقدّم من ذنبه'),
+  ('suhoor', 'تسحّروا فإن في السحور بركة'),
 ];
 
 class RamadanScreen extends StatefulWidget {
@@ -78,7 +72,7 @@ class _RamadanScreenState extends State<RamadanScreen> {
     final cs = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: Text('رمضان ${arNum(info.hYear)} هـ')),
+      appBar: AppBar(title: Text(tr('ramadan_1', [arNum(info.hYear)]))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
@@ -86,29 +80,29 @@ class _RamadanScreenState extends State<RamadanScreen> {
           if (!prayer.hasLocation)
             Card(
               color: cs.secondaryContainer,
-              child: const Padding(
+              child: Padding(
                 padding: EdgeInsets.all(14),
-                child: Text('حدّد موقعك من شاشة المواقيت لتظهر الإمساكية ومواعيد السحور والإفطار.'),
+                child: Text(tr('ramadan_2')),
               ),
             ),
           if (info.inRamadan) ...[
-            const SectionTitle('إنجاز اليوم'),
+            SectionTitle(tr('ramadan_3')),
             _Tracker(info: info),
           ],
-          const SectionTitle('ختمة رمضان'),
+          SectionTitle(tr('ramadan_4')),
           _KhatmaCard(info: info),
           if (prayer.hasLocation) ...[
-            const SectionTitle('الإمساكية'),
+            SectionTitle(tr('ramadan_5')),
             _Imsakiya(info: info, prayer: prayer),
           ],
-          const SectionTitle('زكاة الفطر'),
+          SectionTitle(tr('ramadan_6')),
           Card(
             child: ListTile(
               leading: Icon(Icons.volunteer_activism_rounded, color: cs.primary),
-              title: const Text('حاسبة زكاة الفطر', style: TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: Text('${arNum(r.zakatPeople)} ${r.zakatPeople == 1 ? 'شخص' : 'أشخاص'} • '
-                  '${_kg(r.zakatKg * r.zakatPeople)} كجم'),
-              trailing: const Icon(Icons.chevron_left_rounded),
+              title: Text(tr('ramadan_7'), style: TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: Text('${arNum(r.zakatPeople)} ${r.zakatPeople == 1 ? tr('ramadan_8') : tr('ramadan_9')} • '
+                  '${tr('ramadan_10', [_kg(r.zakatKg * r.zakatPeople)])}'),
+              trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => showModalBottomSheet<void>(
                 context: context,
                 isScrollControlled: true,
@@ -117,16 +111,21 @@ class _RamadanScreenState extends State<RamadanScreen> {
               ),
             ),
           ),
-          const SectionTitle('أدعية وفضائل'),
-          for (final d in ramadanDuas) _DuaCard(title: d.$1, text: d.$2, source: d.$3),
-          const SectionTitle('التذكيرات'),
+          SectionTitle(tr('ramadan_11')),
+          for (final d in ramadanDuas)
+            _DuaCard(
+                title: tr('rd_${d.$1}_t'),
+                text: d.$2,
+                source: tr('rd_${d.$1}_s'),
+                meaning: Lang.isAr ? null : tr('rd_${d.$1}_m')),
+          SectionTitle(tr('more_2')),
           Card(
             child: Column(
               children: [
                 SwitchListTile(
                   secondary: const Icon(Icons.nights_stay_rounded),
-                  title: const Text('تذكير السحور'),
-                  subtitle: Text('قبل الفجر بـ ${arNum(r.suhoorMinutes)} دقيقة'),
+                  title: Text(tr('ramadan_12')),
+                  subtitle: Text(tr('ramadan_13', [arNum(r.suhoorMinutes)])),
                   value: r.suhoor,
                   onChanged: (v) async {
                     await r.update(suhoor: v);
@@ -142,7 +141,7 @@ class _RamadanScreenState extends State<RamadanScreen> {
                       children: [
                         for (final m in const [30, 45, 60, 90])
                           ChoiceChip(
-                            label: Text('${arNum(m)} د'),
+                            label: Text(tr('ramadan_14', [arNum(m)])),
                             selected: r.suhoorMinutes == m,
                             onSelected: (_) async {
                               await r.update(suhoorMinutes: m);
@@ -154,8 +153,8 @@ class _RamadanScreenState extends State<RamadanScreen> {
                   ),
                 SwitchListTile(
                   secondary: const Icon(Icons.restaurant_rounded),
-                  title: const Text('تذكير الإفطار'),
-                  subtitle: const Text('عند أذان المغرب مع دعاء الإفطار'),
+                  title: Text(tr('ramadan_15')),
+                  subtitle: Text(tr('ramadan_16')),
                   value: r.iftar,
                   onChanged: (v) async {
                     await r.update(iftar: v);
@@ -165,8 +164,8 @@ class _RamadanScreenState extends State<RamadanScreen> {
                 ),
                 SwitchListTile(
                   secondary: const Icon(Icons.brightness_3_rounded),
-                  title: const Text('تنبيه أول ليلة من رمضان'),
-                  subtitle: const Text('مع دعاء رؤية الهلال'),
+                  title: Text(tr('ramadan_17')),
+                  subtitle: Text(tr('ramadan_18')),
                   value: r.crescent,
                   onChanged: (v) async {
                     await r.update(crescent: v);
@@ -176,21 +175,21 @@ class _RamadanScreenState extends State<RamadanScreen> {
               ],
             ),
           ),
-          const SectionTitle('بداية الشهر في بلدك'),
+          SectionTitle(tr('ramadan_19')),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text('المواعيد محسوبة بتقويم أم القرى. إن بدأ الصيام في بلدك قبله أو بعده بيوم فعدّلها هنا.',
+                  Text(tr('ramadan_20'),
                       style: TextStyle(height: 1.6)),
                   const SizedBox(height: 10),
                   SegmentedButton<int>(
-                    segments: const [
-                      ButtonSegment(value: -1, label: Text('قبله بيوم')),
-                      ButtonSegment(value: 0, label: Text('أم القرى')),
-                      ButtonSegment(value: 1, label: Text('بعده بيوم')),
+                    segments: [
+                      ButtonSegment(value: -1, label: Text(tr('ramadan_21'))),
+                      ButtonSegment(value: 0, label: Text(tr('ramadan_22'))),
+                      ButtonSegment(value: 1, label: Text(tr('ramadan_23'))),
                     ],
                     selected: {r.offset},
                     onSelectionChanged: (s) async {
@@ -212,8 +211,8 @@ String _kg(double v) => arNum(v == v.roundToDouble() ? v.round() : double.parse(
 
 String _left(Duration d) {
   final h = d.inHours, m = d.inMinutes % 60;
-  if (h == 0) return '${arNum(m)} دقيقة';
-  return '${arNum(h)} س ${arNum(m)} د';
+  if (h == 0) return tr('ramadan_24', [arNum(m)]);
+  return tr('ramadan_25', [arNum(h), arNum(m)]);
 }
 
 class _Hero extends StatelessWidget {
@@ -230,12 +229,12 @@ class _Hero extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(info.daysUntil == 1 ? 'رمضان غدًا' : 'باقي ${arNum(info.daysUntil)} يومًا على رمضان',
+            Text(info.daysUntil == 1 ? tr('home_39') : tr('home_40', [arNum(info.daysUntil)]),
                 style: white.copyWith(fontSize: 24, fontWeight: FontWeight.w800)),
             const SizedBox(height: 6),
-            Text('أول أيام رمضان ${arNum(info.hYear)}: ${gregorianDateText(info.start)}',
+            Text(tr('ramadan_26', [arNum(info.hYear), gregorianDateText(info.start)]),
                 style: white.copyWith(color: Colors.white70)),
-            Text('عدد أيامه ${arNum(info.days)} يومًا حسب تقويم أم القرى • العيد ${gregorianDateText(info.eid)}',
+            Text(tr('ramadan_27', [arNum(info.days), gregorianDateText(info.eid)]),
                 style: white.copyWith(color: Colors.white70, fontSize: 13)),
           ],
         ),
@@ -247,20 +246,20 @@ class _Hero extends StatelessWidget {
     String? countdown;
     if (fajr != null && maghrib != null) {
       if (now.isBefore(fajr)) {
-        countdown = 'باقي على الإمساك ${_left(fajr.difference(now))}';
+        countdown = tr('ramadan_28', [_left(fajr.difference(now))]);
       } else if (now.isBefore(maghrib)) {
-        countdown = 'باقي على الإفطار ${_left(maghrib.difference(now))}';
+        countdown = tr('ramadan_29', [_left(maghrib.difference(now))]);
       } else {
-        countdown = info.oddNightTonight ? 'الليلة من ليالي الوتر في العشر الأواخر' : 'تقبّل الله صيامك';
+        countdown = info.oddNightTonight ? tr('ramadan_30') : tr('ramadan_31');
       }
     }
     return HeroCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('اليوم ${arNum(info.day!)} من رمضان', style: white.copyWith(fontSize: 24, fontWeight: FontWeight.w800)),
+          Text(tr('home_38', [arNum(info.day!)]), style: white.copyWith(fontSize: 24, fontWeight: FontWeight.w800)),
           if (info.lastTen)
-            Text('العشر الأواخر', style: white.copyWith(color: AppColors.goldSoft, fontWeight: FontWeight.w700)),
+            Text(tr('ramadan_32'), style: white.copyWith(color: AppColors.goldSoft, fontWeight: FontWeight.w700)),
           if (countdown != null) ...[
             const SizedBox(height: 6),
             Text(countdown, style: white.copyWith(fontSize: 17, fontWeight: FontWeight.w700)),
@@ -269,10 +268,10 @@ class _Hero extends StatelessWidget {
             const SizedBox(height: 12),
             Row(
               children: [
-                _TimeBox('الإمساك', fajr.subtract(const Duration(minutes: 10))),
-                _TimeBox('الفجر', fajr),
-                _TimeBox('الإفطار', maghrib),
-                _TimeBox('العشاء', t('isha')!),
+                _TimeBox(tr('ramadan_33'), fajr.subtract(const Duration(minutes: 10))),
+                _TimeBox(tr('ramadan_34'), fajr),
+                _TimeBox(tr('ramadan_35'), maghrib),
+                _TimeBox(tr('ramadan_36'), t('isha')!),
               ],
             ),
           ],
@@ -325,7 +324,7 @@ class _Tracker extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-            Text('صمت ${arNum(r.fastedDays(info.hYear))} من ${arNum(info.days)} يومًا',
+            Text(tr('ramadan_37', [arNum(r.fastedDays(info.hYear)), arNum(info.days)]),
                 style: TextStyle(color: cs.onSurface.withValues(alpha: 0.7))),
             const SizedBox(height: 8),
             Wrap(
@@ -371,10 +370,10 @@ class _KhatmaCard extends StatelessWidget {
       return Card(
         child: ListTile(
           leading: Icon(Icons.auto_stories_rounded, color: cs.primary),
-          title: Text(t.done ? 'أتممت ورد اليوم ✓' : 'ورد اليوم: ص ${arNum(t.from)} ← ${arNum(t.to)}',
+          title: Text(t.done ? tr('home_30') : tr('home_31', [arNum(t.from), arNum(t.to)]),
               style: const TextStyle(fontWeight: FontWeight.w700)),
-          subtitle: Text('أنجزت ${arNum((t.khatmaRatio * 100).floor())}٪ من الختمة'),
-          trailing: const Icon(Icons.chevron_left_rounded),
+          subtitle: Text(tr('ramadan_38', [arNum((t.khatmaRatio * 100).floor())])),
+          trailing: const Icon(Icons.chevron_right_rounded),
           onTap: open,
         ),
       );
@@ -388,8 +387,8 @@ class _KhatmaCard extends StatelessWidget {
           children: [
             Text(
               info.inRamadan
-                  ? 'اختم القرآن في ما بقي من رمضان (${arNum(daysLeft)} يومًا)، ونقسّم لك الورد ونذكّرك به.'
-                  : 'تبدأ ختمة رمضان مع أول يوم في الشهر: جزء يوميًا تقريبًا، مع تذكير يومي.',
+                  ? tr('ramadan_39', [arNum(daysLeft)])
+                  : tr('ramadan_40'),
               style: const TextStyle(height: 1.6),
             ),
             const SizedBox(height: 10),
@@ -403,7 +402,7 @@ class _KhatmaCard extends StatelessWidget {
                     }
                   : null,
               icon: const Icon(Icons.play_arrow_rounded),
-              label: Text(info.inRamadan ? 'ابدأ ختمة رمضان' : 'تتاح مع بداية رمضان'),
+              label: Text(info.inRamadan ? tr('ramadan_41') : tr('ramadan_42')),
             ),
           ],
         ),
@@ -427,18 +426,18 @@ class _Imsakiya extends StatelessWidget {
       child: ExpansionTile(
         initiallyExpanded: info.inRamadan,
         leading: Icon(Icons.calendar_month_rounded, color: cs.primary),
-        title: Text('إمساكية رمضان ${arNum(info.hYear)}', style: const TextStyle(fontWeight: FontWeight.w700)),
-        subtitle: const Text('الإمساك قبل الفجر بعشر دقائق'),
+        title: Text(tr('ramadan_43', [arNum(info.hYear)]), style: const TextStyle(fontWeight: FontWeight.w700)),
+        subtitle: Text(tr('ramadan_44')),
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
             child: Row(children: [
-              cell('يوم', style: head, flex: 1),
-              cell('التاريخ', style: head, flex: 3),
-              cell('الإمساك', style: head),
-              cell('الفجر', style: head),
-              cell('المغرب', style: head),
-              cell('العشاء', style: head),
+              cell(tr('ramadan_45'), style: head, flex: 1),
+              cell(tr('ramadan_46'), style: head, flex: 3),
+              cell(tr('ramadan_33'), style: head),
+              cell(tr('ramadan_34'), style: head),
+              cell(tr('ramadan_47'), style: head),
+              cell(tr('ramadan_36'), style: head),
             ]),
           ),
           const Divider(height: 1),
@@ -483,16 +482,16 @@ class _ZakatSheet extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text('زكاة الفطر', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+              Text(tr('ramadan_6'), style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
               const SizedBox(height: 6),
               Text(
-                'صاع من غالب قوت البلد (أرز أو تمر أو قمح…) عن كل فرد تعوله، يُخرج قبل صلاة العيد، ويجوز قبله بيوم أو يومين.',
+                tr('ramadan_48'),
                 style: TextStyle(height: 1.6, color: cs.onSurface.withValues(alpha: 0.8)),
               ),
               const SizedBox(height: 14),
               Row(
                 children: [
-                  const Expanded(child: Text('عدد الأفراد', style: TextStyle(fontWeight: FontWeight.w700))),
+                  Expanded(child: Text(tr('ramadan_49'), style: TextStyle(fontWeight: FontWeight.w700))),
                   IconButton.outlined(
                     onPressed: r.zakatPeople > 1 ? () => r.update(zakatPeople: r.zakatPeople - 1) : null,
                     icon: const Icon(Icons.remove_rounded),
@@ -509,26 +508,26 @@ class _ZakatSheet extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 10),
-              const Text('مقدار الصاع', style: TextStyle(fontWeight: FontWeight.w700)),
+              Text(tr('ramadan_50'), style: TextStyle(fontWeight: FontWeight.w700)),
               const SizedBox(height: 6),
               SegmentedButton<double>(
-                segments: const [
-                  ButtonSegment(value: 3, label: Text('٣ كجم')),
-                  ButtonSegment(value: 2.5, label: Text('٢٫٥ كجم')),
+                segments: [
+                  ButtonSegment(value: 3, label: Text(tr('ramadan_51'))),
+                  ButtonSegment(value: 2.5, label: Text(tr('ramadan_52'))),
                 ],
                 selected: {r.zakatKg},
                 onSelectionChanged: (s) => r.update(zakatKg: s.first),
               ),
               const SizedBox(height: 4),
-              Text('٣ كجم تقريبًا تقدير اللجنة الدائمة للإفتاء بالسعودية، و٢٫٥ كجم تقدير شائع عند جهات فتوى أخرى.',
+              Text(tr('ramadan_53'),
                   style: TextStyle(fontSize: 12, color: cs.onSurface.withValues(alpha: 0.65))),
               const SizedBox(height: 14),
               TextFormField(
                 initialValue: r.zakatPricePerKg > 0 ? r.zakatPricePerKg.toString() : '',
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: const InputDecoration(
-                  labelText: 'سعر الكيلو (اختياري)',
-                  helperText: 'لمعرفة التكلفة التقريبية فقط',
+                decoration: InputDecoration(
+                  labelText: tr('ramadan_54'),
+                  helperText: tr('ramadan_55'),
                 ),
                 onChanged: (v) {
                   final n = double.tryParse(v.trim().replaceAllMapped(
@@ -545,16 +544,16 @@ class _ZakatSheet extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    Text('${_kg(kg)} كجم', style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800)),
-                    Text('عن ${arNum(r.zakatPeople)} ${r.zakatPeople == 1 ? 'شخص' : 'أشخاص'}'),
+                    Text(tr('ramadan_10', [_kg(kg)]), style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800)),
+                    Text(tr('ramadan_56', [arNum(r.zakatPeople), r.zakatPeople == 1 ? tr('ramadan_8') : tr('ramadan_9')])),
                     if (r.zakatPricePerKg > 0)
-                      Text('التكلفة التقريبية: ${arNum((kg * r.zakatPricePerKg).round())}',
+                      Text(tr('ramadan_57', [arNum((kg * r.zakatPricePerKg).round())]),
                           style: const TextStyle(fontWeight: FontWeight.w700)),
                   ],
                 ),
               ),
               const SizedBox(height: 8),
-              Text('إخراجها نقدًا محل خلاف بين العلماء؛ ومن أخذ بجوازه فليرجع إلى القيمة التي تعلنها جهة الفتوى في بلده.',
+              Text(tr('ramadan_58'),
                   style: TextStyle(fontSize: 12, height: 1.6, color: cs.onSurface.withValues(alpha: 0.65))),
             ],
           ),
@@ -565,10 +564,11 @@ class _ZakatSheet extends StatelessWidget {
 }
 
 class _DuaCard extends StatelessWidget {
-  const _DuaCard({required this.title, required this.text, required this.source});
+  const _DuaCard({required this.title, required this.text, required this.source, this.meaning});
   final String title;
   final String text;
   final String source;
+  final String? meaning;
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
@@ -580,21 +580,29 @@ class _DuaCard extends StatelessWidget {
           children: [
             Text(title, style: TextStyle(fontWeight: FontWeight.w800, color: cs.primary)),
             const SizedBox(height: 6),
-            Text(text, style: const TextStyle(fontFamily: 'Amiri', fontSize: 20, height: 1.8)),
+            Text(text,
+                textDirection: TextDirection.rtl,
+                style: const TextStyle(fontFamily: 'Amiri', fontSize: 20, height: 1.8)),
+            if (meaning != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 4, bottom: 2),
+                child: Text(meaning!, style: const TextStyle(fontSize: 14, height: 1.5)),
+              ),
             Row(
               children: [
                 Expanded(
                     child: Text(source, style: TextStyle(fontSize: 12, color: cs.onSurface.withValues(alpha: 0.65)))),
                 IconButton(
-                  tooltip: 'نسخ',
+                  tooltip: tr('mushaf_reader_10'),
                   icon: const Icon(Icons.copy_rounded, size: 20),
                   onPressed: () async {
-                    await Clipboard.setData(ClipboardData(text: '$text\n($source)'));
-                    if (context.mounted) showSnack(context, 'تم النسخ');
+                    await Clipboard.setData(ClipboardData(
+                        text: meaning == null ? '$text\n($source)' : '$text\n$meaning\n($source)'));
+                    if (context.mounted) showSnack(context, tr('ramadan_59'));
                   },
                 ),
                 IconButton(
-                  tooltip: 'مشاركة كصورة',
+                  tooltip: tr('home_14'),
                   icon: const Icon(Icons.image_rounded, size: 20),
                   onPressed: () => Navigator.push(
                     context,

@@ -6,6 +6,7 @@ import '../state/app_state.dart';
 import '../widgets/common.dart';
 import '../widgets/zekr_tile.dart';
 import 'reader_screen.dart';
+import '../l10n/lang.dart';
 
 class FavoritesScreen extends StatefulWidget {
   const FavoritesScreen({super.key});
@@ -33,7 +34,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
     final items = _items?.where((z) => state.isFavorite(z.id)).toList();
     return Scaffold(
       appBar: AppBar(
-        title: const Text('المفضلة'),
+        title: Text(tr('categories_2')),
         actions: [
           if (items != null && items.isNotEmpty)
             TextButton.icon(
@@ -41,20 +42,20 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                 context,
                 MaterialPageRoute(
                   builder: (_) => ReaderScreen.list(
-                      title: 'المفضلة', azkar: items, counterKey: 'favorites'),
+                      title: tr('categories_2'), azkar: items, counterKey: 'favorites'),
                 ),
               ),
               icon: const Icon(Icons.play_arrow_rounded),
-              label: const Text('قراءة الكل'),
+              label: Text(tr('custom_azkar_14')),
             ),
         ],
       ),
       body: items == null
           ? const Center(child: CircularProgressIndicator())
           : items.isEmpty
-              ? const EmptyState(
+              ? EmptyState(
                   icon: Icons.favorite_border_rounded,
-                  text: 'لم تُضف أي ذكر للمفضلة بعد.\nاضغط على ♡ أثناء القراءة لإضافته هنا.')
+                  text: tr('favorites_1'))
               : ListView.separated(
                   padding: const EdgeInsets.all(16),
                   itemCount: items.length,
@@ -62,7 +63,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                   itemBuilder: (_, i) => ZekrTile(
                     zekr: items[i],
                     trailing: IconButton(
-                      tooltip: 'حذف من المفضلة',
+                      tooltip: tr('favorites_2'),
                       icon: const Icon(Icons.favorite_rounded, color: Colors.redAccent),
                       onPressed: () =>
                           context.read<AppState>().toggleFavorite(items[i].id),

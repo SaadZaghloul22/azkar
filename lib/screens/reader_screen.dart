@@ -10,17 +10,18 @@ import '../state/app_state.dart';
 import '../state/settings.dart';
 import '../widgets/common.dart';
 import 'share_screen.dart';
+import '../l10n/lang.dart';
 
 /// Shows azkar one per page with a large counter. Swipe or auto-advance.
 class ReaderScreen extends StatefulWidget {
   ReaderScreen({super.key, required Category this.category})
-      : title = category.name,
+      : title = category.title,
         initialAzkar = null,
         counterKey = category.key;
 
   ReaderScreen.single({super.key, required Zekr zekr})
       : category = null,
-        title = zekr.title,
+        title = zekr.displayTitle,
         initialAzkar = [zekr],
         counterKey = zekr.isCustom ? 'custom_${zekr.id}' : 'z_${zekr.id}';
 
@@ -180,10 +181,10 @@ class _ReaderScreenState extends State<ReaderScreen> {
             children: [
               Icon(Icons.verified_rounded, size: 64, color: cs.secondary),
               const SizedBox(height: 12),
-              Text('أتممت ${widget.title}',
+              Text(tr('reader_1', [widget.title]),
                   style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
               const SizedBox(height: 6),
-              Text('تقبّل الله منك وجعلها في ميزان حسناتك',
+              Text(tr('reader_2'),
                   textAlign: TextAlign.center,
                   style: TextStyle(color: cs.onSurface.withValues(alpha: 0.7))),
               const SizedBox(height: 20),
@@ -195,7 +196,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                         Navigator.pop(ctx);
                         _resetAll();
                       },
-                      child: const Text('البدء من جديد'),
+                      child: Text(tr('reader_3')),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -205,7 +206,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                         Navigator.pop(ctx);
                         Navigator.pop(context);
                       },
-                      child: const Text('رجوع'),
+                      child: Text(tr('mushaf_reader_3')),
                     ),
                   ),
                 ],
@@ -230,7 +231,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
     if (_azkar.isEmpty) {
       return Scaffold(
           appBar: AppBar(title: Text(widget.title)),
-          body: const EmptyState(icon: Icons.menu_book_rounded, text: 'لا توجد أذكار هنا'));
+          body: EmptyState(icon: Icons.menu_book_rounded, text: tr('reader_4')));
     }
     final total = _azkar.length;
     return Scaffold(
@@ -239,9 +240,9 @@ class _ReaderScreenState extends State<ReaderScreen> {
         actions: [
           PopupMenuButton<String>(
             onSelected: (v) => v == 'reset' ? _resetAll() : _resetCurrent(),
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'one', child: Text('تصفير هذا الذكر')),
-              PopupMenuItem(value: 'reset', child: Text('البدء من جديد')),
+            itemBuilder: (_) => [
+              PopupMenuItem(value: 'one', child: Text(tr('reader_5'))),
+              PopupMenuItem(value: 'reset', child: Text(tr('reader_3'))),
             ],
           ),
         ],
@@ -252,7 +253,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
                   child: Row(
                     children: [
-                      Text('${arNum(_index + 1)} من ${arNum(total)}',
+                      Text(tr('reader_6', [arNum(_index + 1), arNum(total)]),
                           style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
@@ -320,6 +321,10 @@ class _ZekrPage extends StatelessWidget {
     final state = context.watch<AppState>();
     final done = count >= zekr.repeatCount;
     final fav = !zekr.isCustom && state.isFavorite(zekr.id);
+    final translit = ContentTr.translit(zekr);
+    final meaning = ContentTr.meaning(zekr);
+    final virtue = ContentTr.virtue(zekr);
+    final source = ContentTr.source(zekr);
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
       child: Column(
@@ -349,7 +354,7 @@ class _ZekrPage extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: Text(zekr.title,
+                        child: Text(ContentTr.title(zekr),
                             style: TextStyle(
                                 color: cs.primary,
                                 fontWeight: FontWeight.w800,
@@ -375,14 +380,33 @@ class _ZekrPage extends StatelessWidget {
                   Text(
                     zekr.content,
                     textAlign: TextAlign.center,
+                    textDirection: TextDirection.rtl,
                     style: azkarTextStyle(context),
                   ),
+                  if (settings.showTranslit && translit != null) ...[
+                    const SizedBox(height: 12),
+                    Text(translit,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            fontSize: 15,
+                            height: 1.6,
+                            fontStyle: FontStyle.italic,
+                            color: cs.onSurface.withValues(alpha: 0.75))),
+                  ],
+                  if (settings.showMeaning && meaning != null) ...[
+                    const SizedBox(height: 12),
+                    Divider(color: cs.outlineVariant.withValues(alpha: 0.6)),
+                    const SizedBox(height: 6),
+                    Text(meaning,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 16, height: 1.6)),
+                  ],
                   if (zekr.isCustom) ...[
                     const SizedBox(height: 10),
                     Center(
                       child: Chip(
                         avatar: Icon(Icons.edit_note_rounded, size: 18, color: cs.primary),
-                        label: const Text('ذكر أضفته بنفسك'),
+                        label: Text(tr('reader_7')),
                       ),
                     ),
                   ],
@@ -390,7 +414,7 @@ class _ZekrPage extends StatelessWidget {
               ),
             ),
           ),
-          if (settings.showVirtue && zekr.virtue != null) ...[
+          if (settings.showVirtue && virtue != null) ...[
             const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.all(14),
@@ -408,10 +432,10 @@ class _ZekrPage extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('فضل الذكر',
+                        Text(tr('reader_8'),
                             style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
                         const SizedBox(height: 2),
-                        Text(zekr.virtue!, style: const TextStyle(fontSize: 14, height: 1.7)),
+                        Text(virtue, style: const TextStyle(fontSize: 14, height: 1.7)),
                       ],
                     ),
                   ),
@@ -419,7 +443,7 @@ class _ZekrPage extends StatelessWidget {
               ),
             ),
           ],
-          if (zekr.source != null && zekr.source!.isNotEmpty) ...[
+          if (source != null && source.isNotEmpty) ...[
             const SizedBox(height: 10),
             Row(
               children: [
@@ -427,7 +451,7 @@ class _ZekrPage extends StatelessWidget {
                     size: 16, color: cs.onSurface.withValues(alpha: 0.5)),
                 const SizedBox(width: 6),
                 Expanded(
-                  child: Text(zekr.source!,
+                  child: Text(source,
                       style: TextStyle(
                           fontSize: 13, color: cs.onSurface.withValues(alpha: 0.6))),
                 ),
@@ -440,21 +464,22 @@ class _ZekrPage extends StatelessWidget {
             children: [
               if (!zekr.isCustom)
                 IconButton(
-                  tooltip: fav ? 'إزالة من المفضلة' : 'إضافة للمفضلة',
+                  tooltip: fav ? tr('home_12') : tr('home_13'),
                   onPressed: () => state.toggleFavorite(zekr.id),
                   icon: Icon(fav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
                       color: fav ? Colors.redAccent : cs.primary),
                 ),
               IconButton(
-                tooltip: 'نسخ',
+                tooltip: tr('mushaf_reader_10'),
                 onPressed: () async {
-                  await Clipboard.setData(ClipboardData(text: zekr.content));
-                  if (context.mounted) showSnack(context, 'تم نسخ الذكر');
+                  await Clipboard.setData(ClipboardData(
+                      text: meaning == null ? zekr.content : '${zekr.content}\n\n$meaning'));
+                  if (context.mounted) showSnack(context, tr('reader_9'));
                 },
                 icon: Icon(Icons.copy_rounded, color: cs.primary),
               ),
               IconButton(
-                tooltip: 'مشاركة كصورة',
+                tooltip: tr('home_14'),
                 onPressed: () => Navigator.push(context,
                     MaterialPageRoute(builder: (_) => ShareScreen(zekr: zekr))),
                 icon: Icon(Icons.ios_share_rounded, color: cs.primary),
@@ -500,7 +525,7 @@ class _CounterBar extends StatelessWidget {
       child: Row(
         children: [
           IconButton.filledTonal(
-            tooltip: 'السابق',
+            tooltip: tr('reader_10'),
             onPressed: canPrev ? onPrev : null,
             icon: const Icon(Icons.chevron_left_rounded),
           ),
@@ -539,7 +564,7 @@ class _CounterBar extends StatelessWidget {
                                         fontSize: 28,
                                         fontWeight: FontWeight.w800,
                                         height: 1.1)),
-                                const Text('اضغط',
+                                Text(tr('reader_11'),
                                     style: TextStyle(color: Colors.white70, fontSize: 11)),
                               ],
                             ),
@@ -550,7 +575,7 @@ class _CounterBar extends StatelessWidget {
             ),
           ),
           IconButton.filledTonal(
-            tooltip: 'التالي',
+            tooltip: tr('onboarding_21'),
             onPressed: canNext ? onNext : null,
             icon: const Icon(Icons.chevron_right_rounded),
           ),

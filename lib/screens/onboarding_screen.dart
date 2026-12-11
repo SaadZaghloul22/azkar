@@ -10,6 +10,8 @@ import '../services/notifications.dart';
 import '../state/app_state.dart';
 import '../state/settings.dart';
 import '../widgets/common.dart';
+import '../widgets/language_picker.dart';
+import '../l10n/lang.dart';
 
 /// First-run setup: asks for each permission only with a clear reason,
 /// and turns on the reminders the user picks. Every step can be skipped.
@@ -92,7 +94,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> with WidgetsBinding
       _notifGranted = granted;
     });
     if (!granted) {
-      showSnack(context, 'لم يُمنح إذن الإشعارات، يمكنك تفعيله لاحقًا من الإعدادات');
+      showSnack(context, tr('onboarding_1'));
     }
     _next();
   }
@@ -253,11 +255,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> with WidgetsBinding
           ),
         ),
         const SizedBox(height: 18),
-        const Text('أهلًا بك في أذكار المسلم',
+        Text(tr('onboarding_2'),
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
         const SizedBox(height: 6),
-        Text('خطوات قليلة لتجهيز التطبيق لك',
+        Text(tr('onboarding_3'),
             textAlign: TextAlign.center,
             style: TextStyle(color: cs.onSurface.withValues(alpha: 0.7))),
         const SizedBox(height: 22),
@@ -266,32 +268,31 @@ class _OnboardingScreenState extends State<OnboardingScreen> with WidgetsBinding
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
             child: Column(
               children: [
-                feature(Icons.menu_book_rounded, 'أذكار موثّقة بالتشكيل مع مصادرها'),
-                feature(Icons.notifications_active_rounded, 'تذكير بأذكار الصباح والمساء والنوم'),
-                feature(Icons.access_time_filled_rounded, 'مواقيت الصلاة واتجاه القبلة'),
-                feature(Icons.picture_in_picture_alt_rounded, 'ذكر يظهر تلقائيًا أثناء استخدام الهاتف'),
-                feature(Icons.wifi_off_rounded, 'يعمل بدون إنترنت، بلا إعلانات'),
+                feature(Icons.menu_book_rounded, tr('onboarding_4')),
+                feature(Icons.notifications_active_rounded, tr('onboarding_5')),
+                feature(Icons.access_time_filled_rounded, tr('onboarding_6')),
+                feature(Icons.picture_in_picture_alt_rounded, tr('onboarding_7')),
+                feature(Icons.wifi_off_rounded, tr('onboarding_8')),
               ],
             ),
           ),
         ),
-        const SizedBox(height: 24),
-        FilledButton(onPressed: _next, child: const Text('ابدأ')),
+        const SizedBox(height: 12),
+        const Card(child: LanguageTile()),
+        const SizedBox(height: 20),
+        FilledButton(onPressed: _next, child: Text(tr('onboarding_9'))),
       ],
     );
   }
 
   Widget _reminders(ColorScheme cs) {
     final s = context.watch<SettingsController>();
-    String fmt(ReminderConfig r) {
-      final h = r.hour % 12 == 0 ? 12 : r.hour % 12;
-      return arNum('$h:${r.minute.toString().padLeft(2, '0')} ${r.hour < 12 ? 'ص' : 'م'}');
-    }
+    String fmt(ReminderConfig r) => timeText(DateTime(2000, 1, 1, r.hour, r.minute));
 
     return _stepLayout(
       icon: Icons.notifications_active_rounded,
-      title: 'التذكيرات',
-      body: 'اختر الأذكار التي تريد أن نذكّرك بها. يمكنك تغيير الأوقات بالضغط عليها.',
+      title: tr('more_2'),
+      body: tr('onboarding_10'),
       content: Card(
         child: Column(
           children: [
@@ -323,62 +324,62 @@ class _OnboardingScreenState extends State<OnboardingScreen> with WidgetsBinding
           ],
         ),
       ),
-      primary: 'تفعيل التذكيرات',
+      primary: tr('onboarding_11'),
       onPrimary: _picked.values.any((v) => v) ? _enableReminders : null,
-      secondary: 'لاحقًا',
+      secondary: tr('app_4'),
       onSecondary: _next,
     );
   }
 
   Widget _location(ColorScheme cs) => _stepLayout(
         icon: Icons.location_on_rounded,
-        title: 'مواقيت الصلاة والقبلة',
+        title: tr('onboarding_12'),
         body:
-            'نحتاج موقعك لحساب مواقيت الصلاة واتجاه القبلة وتنبيهك عند دخول وقت كل صلاة.\nيُحفظ الموقع على جهازك فقط ولا يُرسل لأي جهة.',
+            tr('onboarding_13'),
         content: _locationDone
             ? Center(
                 child: Chip(
                   avatar: Icon(Icons.check_circle_rounded, color: cs.primary),
-                  label: const Text('تم تحديد الموقع'),
+                  label: Text(tr('onboarding_14')),
                 ),
               )
             : null,
-        primary: 'تحديد موقعي',
+        primary: tr('onboarding_15'),
         onPrimary: _enableLocation,
-        secondary: 'لاحقًا',
+        secondary: tr('app_4'),
         onSecondary: _next,
       );
 
   Widget _overlay(ColorScheme cs) => _stepLayout(
         icon: Icons.picture_in_picture_alt_rounded,
-        title: 'الأذكار التلقائية',
+        title: tr('auto_azkar_5'),
         body:
-            'ذكر قصير يظهر فوق التطبيقات كل ١٥ دقيقة ليذكّرك بالله. لا يظهر أثناء المكالمات أو في وضع عدم الإزعاج، ويمكنك إيقافه في أي وقت.\n\nيتطلب إذن «الظهور فوق التطبيقات».',
+            tr('onboarding_16'),
         content: _overlayGranted
             ? Column(
                 children: [
                   Chip(
                     avatar: Icon(Icons.check_circle_rounded, color: cs.primary),
-                    label: const Text('تم التفعيل'),
+                    label: Text(tr('onboarding_17')),
                   ),
                   const SizedBox(height: 8),
-                  Text('في هواتف ريلمي وأوبو وشاومي وفيفو: فعّل «التشغيل التلقائي» حتى لا يوقف الهاتف الأذكار.',
+                  Text(tr('onboarding_18'),
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 13, color: cs.onSurface.withValues(alpha: 0.7))),
                   TextButton.icon(
                     onPressed: NativeBridge.openAutostartSettings,
                     icon: const Icon(Icons.rocket_launch_rounded, size: 18),
-                    label: const Text('فتح التشغيل التلقائي'),
+                    label: Text(tr('onboarding_19')),
                   ),
                 ],
               )
             : (_overlayRequested
-                ? Text('فعّل الإذن لتطبيق «أذكار المسلم» ثم ارجع هنا.',
+                ? Text(tr('onboarding_20'),
                     textAlign: TextAlign.center, style: TextStyle(color: cs.secondary))
                 : null),
-        primary: _overlayGranted ? 'التالي' : 'تفعيل الأذكار التلقائية',
+        primary: _overlayGranted ? tr('onboarding_21') : tr('onboarding_22'),
         onPrimary: _overlayGranted ? _next : _enableOverlay,
-        secondary: _overlayGranted ? null : 'لاحقًا',
+        secondary: _overlayGranted ? null : tr('app_4'),
         onSecondary: _next,
       );
 
@@ -394,25 +395,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> with WidgetsBinding
       children: [
         const Icon(Icons.verified_rounded, size: 84, color: AppColors.gold),
         const SizedBox(height: 14),
-        const Text('كل شيء جاهز',
+        Text(tr('onboarding_23'),
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
         const SizedBox(height: 6),
-        Text('يمكنك تعديل كل هذه الإعدادات لاحقًا من «المزيد».',
+        Text(tr('onboarding_24'),
             textAlign: TextAlign.center,
             style: TextStyle(color: cs.onSurface.withValues(alpha: 0.7))),
         const SizedBox(height: 18),
         Card(
           child: Column(
             children: [
-              row(_notifGranted, 'التذكيرات'),
-              row(_locationDone, 'مواقيت الصلاة والقبلة'),
-              row(_overlayGranted, 'الأذكار التلقائية'),
+              row(_notifGranted, tr('more_2')),
+              row(_locationDone, tr('onboarding_12')),
+              row(_overlayGranted, tr('auto_azkar_5')),
             ],
           ),
         ),
         const SizedBox(height: 24),
-        FilledButton(onPressed: _finish, child: const Text('ابدأ الآن')),
+        FilledButton(onPressed: _finish, child: Text(tr('onboarding_25'))),
       ],
     );
   }

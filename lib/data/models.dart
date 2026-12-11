@@ -1,3 +1,5 @@
+import '../l10n/content.dart';
+
 class Category {
   final int id;
   final String key;
@@ -5,6 +7,9 @@ class Category {
   final String icon;
   final int sortOrder;
   final int count;
+
+  /// Section name in the app language.
+  String get title => ContentTr.category(key, name);
 
   const Category({
     required this.id,
@@ -38,6 +43,9 @@ class Zekr {
 
   /// true for azkar the user added themselves (custom_azkar table).
   final bool isCustom;
+
+  /// Title in the app language (the user's own title for custom azkar).
+  String get displayTitle => ContentTr.title(this);
 
   const Zekr({
     required this.id,

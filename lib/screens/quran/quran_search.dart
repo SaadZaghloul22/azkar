@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../core/arabic.dart';
 import '../../data/quran.dart';
 import 'quran_screen.dart';
+import '../../l10n/lang.dart';
 
 /// Search the Quran by words, typed in ordinary spelling and without diacritics.
 class QuranSearchScreen extends StatefulWidget {
@@ -57,8 +58,8 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
         title: TextField(
           autofocus: true,
           textInputAction: TextInputAction.search,
-          decoration: const InputDecoration(
-            hintText: 'ابحث في القرآن… مثل: الصبر',
+          decoration: InputDecoration(
+            hintText: tr('quran_search_1'),
             border: InputBorder.none,
             filled: false,
           ),
@@ -76,10 +77,10 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
                 alignment: AlignmentDirectional.centerStart,
                 child: Text(
                   r.isEmpty
-                      ? 'لا توجد نتائج'
+                      ? tr('quran_search_2')
                       : r.length > _maxShown
-                          ? 'عدد النتائج ${arNum(r.length)} • يظهر أول ${arNum(_maxShown)}'
-                          : 'عدد النتائج ${arNum(r.length)}',
+                          ? tr('quran_search_3', [arNum(r.length), arNum(_maxShown)])
+                          : tr('quran_search_4', [arNum(r.length)]),
                   style: TextStyle(color: cs.onSurface.withValues(alpha: 0.7)),
                 ),
               ),
@@ -89,7 +90,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
                 ? Padding(
                     padding: const EdgeInsets.all(32),
                     child: Text(
-                      'اكتب كلمة أو جزءًا من آية بدون تشكيل، ويمكنك الكتابة بالإملاء المعتاد (مثل: العالمين، الصلاة).',
+                      tr('quran_search_5'),
                       textAlign: TextAlign.center,
                       style: TextStyle(color: cs.onSurface.withValues(alpha: 0.6), height: 1.7),
                     ),
@@ -107,7 +108,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
                           textDirection: TextDirection.rtl,
                           style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 18, height: 1.8),
                         ),
-                        subtitle: Text('سورة ${q.reference(id)} • ص ${arNum(q.pageOf(id))}'),
+                        subtitle: Text(tr('mushaf_reader_4', [q.reference(id), arNum(q.pageOf(id))])),
                         onTap: () => openMushaf(context, q.pageOf(id), highlightAyah: id),
                       );
                     },

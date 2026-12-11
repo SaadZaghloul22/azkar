@@ -126,8 +126,8 @@ class OverlayService : Service() {
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             nm.createNotificationChannel(
-                NotificationChannel(CHANNEL, "تشغيل الأذكار التلقائية", NotificationManager.IMPORTANCE_MIN).apply {
-                    description = "إشعار ثابت يبقي الأذكار التلقائية تعمل"
+                NotificationChannel(CHANNEL, L10n.t(this, "svc_channel"), NotificationManager.IMPORTANCE_MIN).apply {
+                    description = L10n.t(this@OverlayService, "svc_channel_desc")
                     setShowBadge(false)
                 }
             )
@@ -144,12 +144,12 @@ class OverlayService : Service() {
         val b = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
             Notification.Builder(this, CHANNEL) else Notification.Builder(this)
         val n = b.setSmallIcon(R.drawable.ic_stat_azkar)
-            .setContentTitle("الأذكار التلقائية تعمل")
-            .setContentText("سيظهر لك ذكر كل فترة بإذن الله")
+            .setContentTitle(L10n.t(this, "svc_title"))
+            .setContentText(L10n.t(this, "svc_text"))
             .setColor(Color.parseColor("#0E6B4E"))
             .setOngoing(true)
             .setContentIntent(open)
-            .addAction(Notification.Action.Builder(null, "إيقاف", stop).build())
+            .addAction(Notification.Action.Builder(null, L10n.t(this, "stop"), stop).build())
             .build()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             startForeground(FG_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)

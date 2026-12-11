@@ -1,4 +1,5 @@
 import 'package:geolocator/geolocator.dart';
+import '../l10n/lang.dart';
 
 enum LocationResult { ok, serviceOff, denied, deniedForever, error }
 
@@ -49,13 +50,13 @@ class LocationService {
   static String message(LocationResult r) {
     switch (r) {
       case LocationResult.serviceOff:
-        return 'خدمة الموقع مغلقة. فعّلها من إعدادات الهاتف ثم حاول مرة أخرى.';
+        return tr('location_service_1');
       case LocationResult.denied:
-        return 'لم يتم منح إذن الموقع. يمكنك المحاولة مرة أخرى.';
+        return tr('location_service_2');
       case LocationResult.deniedForever:
-        return 'إذن الموقع مرفوض دائمًا. افتح إعدادات التطبيق وامنح الإذن.';
+        return tr('location_service_3');
       case LocationResult.error:
-        return 'تعذّر تحديد الموقع. تأكد من تفعيل GPS وحاول في مكان مفتوح.';
+        return tr('location_service_4');
       case LocationResult.ok:
         return '';
     }

@@ -12,6 +12,7 @@ import '../state/app_state.dart';
 import '../state/settings.dart';
 import '../widgets/common.dart';
 import 'tasbih_history_screen.dart';
+import '../l10n/lang.dart';
 
 const defaultTasbihat = [
   'سُبْحَانَ اللَّهِ',
@@ -120,7 +121,7 @@ class _TasbihScreenState extends State<TasbihScreen> with WidgetsBindingObserver
         _startedAt = DateTime.now();
       });
       _flush();
-      showSnack(context, 'أتممت ${arNum(_target)} — بارك الله فيك');
+      showSnack(context, tr('tasbih_1', [arNum(_target)]));
     } else if (_pendingProgress >= 10) {
       _flush();
     }
@@ -156,21 +157,21 @@ class _TasbihScreenState extends State<TasbihScreen> with WidgetsBindingObserver
     final v = await showDialog<int>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('هدف مخصص'),
+        title: Text(tr('tasbih_2')),
         content: TextField(
           controller: ctrl,
           autofocus: true,
           keyboardType: TextInputType.number,
-          decoration: const InputDecoration(hintText: 'مثال: ٧٠'),
+          decoration: InputDecoration(hintText: tr('tasbih_3')),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('custom_azkar_9'))),
           FilledButton(
             onPressed: () {
               final n = int.tryParse(ctrl.text.trim());
               if (n != null && n > 0 && n <= 100000) Navigator.pop(ctx, n);
             },
-            child: const Text('تم'),
+            child: Text(tr('quran_10')),
           ),
         ],
       ),
@@ -183,20 +184,20 @@ class _TasbihScreenState extends State<TasbihScreen> with WidgetsBindingObserver
     final v = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('تسبيحة جديدة'),
+        title: Text(tr('tasbih_4')),
         content: TextField(
           controller: ctrl,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'اكتب التسبيحة'),
+          decoration: InputDecoration(hintText: tr('tasbih_5')),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('custom_azkar_9'))),
           FilledButton(
             onPressed: () {
               final t = ctrl.text.trim();
               if (t.isNotEmpty) Navigator.pop(ctx, t);
             },
-            child: const Text('إضافة'),
+            child: Text(tr('tasbih_6')),
           ),
         ],
       ),
@@ -225,20 +226,20 @@ class _TasbihScreenState extends State<TasbihScreen> with WidgetsBindingObserver
     final all = [...defaultTasbihat, ..._custom];
     return Scaffold(
       appBar: AppBar(
-        title: const Text('المسبحة الإلكترونية'),
+        title: Text(tr('tasbih_7')),
         actions: [
           IconButton(
-            tooltip: s.vibration ? 'إيقاف الاهتزاز' : 'تشغيل الاهتزاز',
+            tooltip: s.vibration ? tr('tasbih_8') : tr('tasbih_9'),
             onPressed: () => s.setVibration(!s.vibration),
             icon: Icon(s.vibration ? Icons.vibration_rounded : Icons.phone_android_rounded),
           ),
           IconButton(
-            tooltip: s.sound ? 'إيقاف الصوت' : 'تشغيل الصوت',
+            tooltip: s.sound ? tr('tasbih_10') : tr('tasbih_11'),
             onPressed: () => s.setSound(!s.sound),
             icon: Icon(s.sound ? Icons.volume_up_rounded : Icons.volume_off_rounded),
           ),
           IconButton(
-            tooltip: 'السجل',
+            tooltip: tr('tasbih_12'),
             onPressed: () async {
               await _flush();
               if (!context.mounted) return;
@@ -264,6 +265,7 @@ class _TasbihScreenState extends State<TasbihScreen> with WidgetsBindingObserver
                       onLongPress: _custom.contains(t) ? () => _removeCustom(t) : null,
                       child: ChoiceChip(
                         label: Text(t,
+                            textDirection: TextDirection.rtl,
                             style: TextStyle(
                                 fontFamily: 'Amiri',
                                 fontSize: 16,
@@ -277,7 +279,7 @@ class _TasbihScreenState extends State<TasbihScreen> with WidgetsBindingObserver
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: ActionChip(
                     avatar: const Icon(Icons.add_rounded, size: 18),
-                    label: const Text('تسبيحة'),
+                    label: Text(tr('tasbih_13')),
                     onPressed: _addCustom,
                   ),
                 ),
@@ -297,13 +299,13 @@ class _TasbihScreenState extends State<TasbihScreen> with WidgetsBindingObserver
                 ),
               ChoiceChip(
                 label: Text(![0, 33, 100, 500, 1000].contains(_target)
-                    ? 'مخصص (${arNum(_target)})'
-                    : 'مخصص'),
+                    ? tr('tasbih_14', [arNum(_target)])
+                    : tr('tasbih_15')),
                 selected: ![0, 33, 100, 500, 1000].contains(_target),
                 onSelected: (_) => _customTarget(),
               ),
               ChoiceChip(
-                label: const Text('مفتوح'),
+                label: Text(tr('tasbih_16')),
                 selected: _target == 0,
                 onSelected: (_) => _setTarget(0),
               ),
@@ -321,12 +323,21 @@ class _TasbihScreenState extends State<TasbihScreen> with WidgetsBindingObserver
                         padding: const EdgeInsets.symmetric(horizontal: 24),
                         child: Text(_dhikr,
                             textAlign: TextAlign.center,
+                            textDirection: TextDirection.rtl,
                             style: TextStyle(
                                 fontFamily: 'Amiri',
                                 fontSize: 28,
                                 fontWeight: FontWeight.w700,
                                 color: cs.primary)),
                       ),
+                      if (tasbihGloss(_dhikr) case final gloss?)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(24, 4, 24, 0),
+                          child: Text(gloss,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                  fontSize: 13, color: cs.onSurface.withValues(alpha: 0.7))),
+                        ),
                       const SizedBox(height: 14),
                       GestureDetector(
                         onTapDown: (_) => setState(() => _pressed = true),
@@ -372,7 +383,7 @@ class _TasbihScreenState extends State<TasbihScreen> with WidgetsBindingObserver
                                             height: 1.1)),
                                   ),
                                   Text(
-                                      _target == 0 ? 'عدّ مفتوح' : 'من ${arNum(_target)}',
+                                      _target == 0 ? tr('tasbih_17') : tr('tasbih_18', [arNum(_target)]),
                                       style: const TextStyle(
                                           color: AppColors.goldSoft, fontSize: 16)),
                                 ],
@@ -383,10 +394,10 @@ class _TasbihScreenState extends State<TasbihScreen> with WidgetsBindingObserver
                       ),
                       const SizedBox(height: 16),
                       if (_rounds > 0)
-                        Text('الجولات المكتملة: ${arNum(_rounds)}',
+                        Text(tr('tasbih_19', [arNum(_rounds)]),
                             style: TextStyle(
                                 fontWeight: FontWeight.w700, color: cs.secondary)),
-                      Text('اضغط على الدائرة للتسبيح',
+                      Text(tr('tasbih_20'),
                           style: TextStyle(
                               fontSize: 13, color: cs.onSurface.withValues(alpha: 0.55))),
                     ],
@@ -400,7 +411,7 @@ class _TasbihScreenState extends State<TasbihScreen> with WidgetsBindingObserver
             child: OutlinedButton.icon(
               onPressed: (_count == 0 && _rounds == 0) ? null : _reset,
               icon: const Icon(Icons.restart_alt_rounded),
-              label: const Text('تصفير وحفظ الجلسة'),
+              label: Text(tr('tasbih_21')),
             ),
           ),
         ],

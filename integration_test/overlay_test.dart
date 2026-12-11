@@ -11,7 +11,9 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('floating zekr window can be shown', (tester) async {
-    (await SharedPreferences.getInstance()).setBool('onboarded', true);
+    final p = await SharedPreferences.getInstance();
+    await p.setBool('onboarded', true);
+    await p.setString('app_lang', 'ar');
     app.main();
     for (var i = 0; i < 40; i++) {
       await tester.pump(const Duration(milliseconds: 100));

@@ -13,15 +13,21 @@ import 'state/app_state.dart';
 import 'state/quran_wird.dart';
 import 'state/ramadan.dart';
 import 'state/settings.dart';
+import 'l10n/lang.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await initializeDateFormatting('ar');
+  await initializeDateFormatting();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   final prefs = await SharedPreferences.getInstance();
   await StorePrompts.init(prefs);
-  final settings = SettingsController(prefs);
+  final settings = SettingsController(prefs); // also sets Lang.current
+  try {
+    ContentTr.loadJson(await rootBundle.loadString(ContentTr.asset));
+  } catch (e) {
+    debugPrint('content translations unavailable: $e');
+  }
   final db = await AppDatabase.open();
   final state = AppState(db, settings);
   final quranWird = QuranWirdController(prefs);

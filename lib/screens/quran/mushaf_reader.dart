@@ -15,6 +15,7 @@ import '../../services/notifications.dart';
 import '../../state/quran_wird.dart';
 import '../../widgets/common.dart';
 import '../share_screen.dart';
+import '../../l10n/lang.dart';
 
 const _quranFont = 'AmiriQuran';
 
@@ -85,8 +86,8 @@ class _MushafReaderState extends State<MushafReader> {
       showSnack(
           context,
           t != null && t.done
-              ? 'أتممت ورد اليوم، تقبّل الله منك'
-              : 'تم تسجيل وصولك إلى صفحة ${arNum(page)}');
+              ? tr('mushaf_reader_1')
+              : tr('mushaf_reader_2', [arNum(page)]));
     }
   }
 
@@ -132,9 +133,13 @@ class _MushafReaderState extends State<MushafReader> {
             }),
             child: PageView.builder(
               controller: _pc,
+              // Mushaf pages always turn right-to-left, whatever the app language.
+              reverse: !Lang.isRtl,
               itemCount: Quran.pageCount,
               onPageChanged: _onPage,
-              itemBuilder: (context, i) => MushafPage(
+              itemBuilder: (context, i) => Directionality(
+                textDirection: TextDirection.rtl,
+                child: MushafPage(
                 quran: q,
                 page: i + 1,
                 fontSize: w.fontSize,
@@ -142,6 +147,7 @@ class _MushafReaderState extends State<MushafReader> {
                 marked: w.ayahMarks,
                 selected: _selected,
                 onAyahLongPress: _ayahSheet,
+                ),
               ),
             ),
           ),
@@ -159,21 +165,21 @@ class _MushafReaderState extends State<MushafReader> {
                 child: Row(
                   children: [
                     IconButton(
-                        tooltip: 'رجوع',
-                        icon: const Icon(Icons.arrow_forward_rounded),
+                        tooltip: tr('mushaf_reader_3'),
+                        icon: const Icon(Icons.arrow_back_rounded),
                         onPressed: () => Navigator.pop(context)),
                     Expanded(
-                      child: Text('سورة ${surah.name} • ص ${arNum(_page)}',
+                      child: Text(tr('mushaf_reader_4', [surah.title, arNum(_page)]),
                           style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
                           overflow: TextOverflow.ellipsis),
                     ),
                     IconButton(
-                      tooltip: 'حجم الخط',
+                      tooltip: tr('mushaf_reader_5'),
                       icon: const Icon(Icons.format_size_rounded),
                       onPressed: () => _fontSheet(context),
                     ),
                     IconButton(
-                      tooltip: w.bookmarks.contains(_page) ? 'إزالة العلامة' : 'وضع علامة',
+                      tooltip: w.bookmarks.contains(_page) ? tr('mushaf_reader_6') : tr('mushaf_reader_7'),
                       icon: Icon(w.bookmarks.contains(_page)
                           ? Icons.bookmark_rounded
                           : Icons.bookmark_add_outlined),
@@ -222,7 +228,7 @@ class _MushafReaderState extends State<MushafReader> {
                             child: TextButton.icon(
                               onPressed: () => _completeThrough(_page),
                               icon: const Icon(Icons.flag_rounded),
-                              label: Text('سجّل في الختمة أني قرأت حتى صفحة ${arNum(_page)}'),
+                              label: Text(tr('mushaf_reader_8', [arNum(_page)])),
                             ),
                           ),
                       ],
@@ -273,7 +279,7 @@ class _MushafReaderState extends State<MushafReader> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('سورة ${surah.name} • الآية ${arNum(a.number)}',
+                  Text(tr('mushaf_reader_9', [surah.title, arNum(a.number)]),
                       style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                   const SizedBox(height: 8),
                   ConstrainedBox(
@@ -287,12 +293,12 @@ class _MushafReaderState extends State<MushafReader> {
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      action(Icons.copy_rounded, 'نسخ', () async {
+                      action(Icons.copy_rounded, tr('mushaf_reader_10'), () async {
                         await Clipboard.setData(ClipboardData(text: copyText));
                         if (ctx.mounted) Navigator.pop(ctx);
-                        if (mounted) showSnack(context, 'تم نسخ الآية');
+                        if (mounted) showSnack(context, tr('mushaf_reader_11'));
                       }),
-                      action(Icons.image_rounded, 'مشاركة كصورة', () {
+                      action(Icons.image_rounded, tr('home_14'), () {
                         Navigator.pop(ctx);
                         Navigator.push(
                           context,
@@ -301,7 +307,7 @@ class _MushafReaderState extends State<MushafReader> {
                               zekr: Zekr(
                                 id: -a.id,
                                 categoryId: 0,
-                                title: 'سورة ${surah.name}',
+                                title: tr('mushaf_reader_12', [surah.title]),
                                 content: '﴿$text﴾',
                                 repeatCount: 1,
                                 source: '[${q.reference(a.id)}]',
@@ -312,12 +318,12 @@ class _MushafReaderState extends State<MushafReader> {
                           ),
                         );
                       }),
-                      action(Icons.share_rounded, 'مشاركة نص', () {
+                      action(Icons.share_rounded, tr('mushaf_reader_13'), () {
                         Navigator.pop(ctx);
-                        SharePlus.instance.share(ShareParams(text: '$copyText\n\nمن تطبيق أذكار المسلم'));
+                        SharePlus.instance.share(ShareParams(text: tr('mushaf_reader_14', [copyText])));
                       }),
                       action(marked ? Icons.bookmark_rounded : Icons.bookmark_add_outlined,
-                          marked ? 'إزالة العلامة' : 'علامة على الآية', () {
+                          marked ? tr('mushaf_reader_6') : tr('mushaf_reader_15'), () {
                         w.toggleAyahMark(a.id);
                         Navigator.pop(ctx);
                       }),
@@ -344,13 +350,13 @@ class _MushafReaderState extends State<MushafReader> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text('حجم خط المصحف',
+              Text(tr('mushaf_reader_16'),
                   style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
               const SizedBox(height: 8),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('ملء الصفحة تلقائيًا'),
-                subtitle: const Text('يُضبط الخط لتظهر الصفحة كاملة بلا تمرير'),
+                title: Text(tr('mushaf_reader_17')),
+                subtitle: Text(tr('mushaf_reader_18')),
                 value: w.fontSize == 0,
                 onChanged: (v) => w.setFontSize(v ? 0 : 26),
               ),
@@ -394,7 +400,7 @@ class _WirdBar extends StatelessWidget {
         children: [
           Icon(Icons.check_circle_rounded, color: cs.primary),
           const SizedBox(width: 8),
-          const Expanded(child: Text('أتممت ورد اليوم، تقبّل الله منك')),
+          Expanded(child: Text(tr('mushaf_reader_1'))),
         ],
       );
     }
@@ -407,11 +413,11 @@ class _WirdBar extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                'ورد اليوم: ص ${arNum(today.from)} ← ${arNum(today.to)}',
+                tr('home_31', [arNum(today.from), arNum(today.to)]),
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
-            Text(left == 0 ? 'آخر صفحة' : 'تبقّى ${arNum(left)} ص',
+            Text(left == 0 ? tr('mushaf_reader_19') : tr('mushaf_reader_20', [arNum(left)]),
                 style: TextStyle(color: cs.onSurface.withValues(alpha: 0.7))),
           ],
         ),
@@ -427,7 +433,7 @@ class _WirdBar extends StatelessWidget {
             child: FilledButton.icon(
               onPressed: onComplete,
               icon: const Icon(Icons.check_rounded),
-              label: const Text('أتممت ورد اليوم'),
+              label: Text(tr('mushaf_reader_21')),
             ),
           ),
         ],
@@ -440,10 +446,10 @@ Future<void> showKhatmaDoneDialog(BuildContext context) => showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
         icon: const Icon(Icons.auto_awesome_rounded, size: 40, color: AppColors.gold),
-        title: const Text('ختمت القرآن الكريم'),
-        content: const Text('مبارك عليك الختمة، تقبّل الله منك وجعل القرآن ربيع قلبك.\n'
-            'يمكنك بدء ختمة جديدة من تبويب «ورد القرآن».'),
-        actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('الحمد لله'))],
+        title: Text(tr('mushaf_reader_22')),
+        content: Text(tr('mushaf_reader_23') +
+            tr('mushaf_reader_24')),
+        actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('mushaf_reader_25')))],
       ),
     );
 
@@ -522,7 +528,7 @@ class _MushafPageState extends State<MushafPage> {
                 const Spacer(),
                 if (bookmarked) Icon(Icons.bookmark_rounded, size: 16, color: AppColors.gold),
                 const SizedBox(width: 6),
-                Text('الجزء ${arNum(juz)}',
+                Text('الجزء ${arDigits(juz)}',
                     style: TextStyle(fontSize: 13, color: accent, fontWeight: FontWeight.w700)),
               ],
             ),
@@ -558,7 +564,7 @@ class _MushafPageState extends State<MushafPage> {
               ),
             ),
             Divider(height: 8, color: AppColors.gold.withValues(alpha: 0.5)),
-            Text(arNum(page), style: TextStyle(fontSize: 13, color: accent, fontWeight: FontWeight.w700)),
+            Text(arDigits(page), style: TextStyle(fontSize: 13, color: accent, fontWeight: FontWeight.w700)),
           ],
         ),
       ),
@@ -664,7 +670,7 @@ class _PageBody extends StatelessWidget {
             ),
             // End-of-ayah sign (U+06DD) followed by its number: Amiri Quran draws the
             // number inside the ornament.
-            TextSpan(text: '\u06DD${arNum(a.number)} ', style: TextStyle(color: accent)),
+            TextSpan(text: '\u06DD${arDigits(a.number)} ', style: TextStyle(color: accent)),
           ],
         ],
       );
@@ -749,7 +755,7 @@ class _SurahBanner extends StatelessWidget {
                 style: TextStyle(
                     fontFamily: _quranFont, fontSize: size * 0.95, height: 1.2, color: fg)),
           ),
-          Text('آياتها ${arNum(surah.ayahs)}',
+          Text('آياتها ${arDigits(surah.ayahs)}',
               style: TextStyle(fontSize: math.max(11, size * 0.45), color: fg)),
         ],
       ),

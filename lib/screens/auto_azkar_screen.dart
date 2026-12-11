@@ -8,6 +8,7 @@ import '../services/notifications.dart';
 import '../state/app_state.dart';
 import '../state/settings.dart';
 import '../widgets/common.dart';
+import '../l10n/lang.dart';
 
 /// Settings for the floating azkar shown over other apps (Android overlay).
 class AutoAzkarScreen extends StatefulWidget {
@@ -65,15 +66,15 @@ class _AutoAzkarScreenState extends State<AutoAzkarScreen> with WidgetsBindingOb
           context: context,
           builder: (ctx) => AlertDialog(
             icon: const Icon(Icons.picture_in_picture_alt_rounded),
-            title: const Text('إذن الظهور فوق التطبيقات'),
-            content: const Text(
-                'لعرض الذكر فوق التطبيقات الأخرى، فعّل إذن «الظهور فوق التطبيقات» لتطبيق أذكار المسلم في الصفحة التالية ثم ارجع.\n\nإن لم تمنح الإذن، ستصلك الأذكار كإشعارات بدلًا من ذلك.'),
+            title: Text(tr('auto_azkar_1')),
+            content: Text(
+                tr('auto_azkar_2')),
             actions: [
               TextButton(
                   onPressed: () => Navigator.pop(ctx, false),
-                  child: const Text('استخدام الإشعارات')),
+                  child: Text(tr('auto_azkar_3'))),
               FilledButton(
-                  onPressed: () => Navigator.pop(ctx, true), child: const Text('منح الإذن')),
+                  onPressed: () => Navigator.pop(ctx, true), child: Text(tr('auto_azkar_4'))),
             ],
           ),
         );
@@ -90,7 +91,7 @@ class _AutoAzkarScreenState extends State<AutoAzkarScreen> with WidgetsBindingOb
     final o = s.overlay;
     final cs = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('الأذكار التلقائية')),
+      appBar: AppBar(title: Text(tr('auto_azkar_5'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
@@ -103,10 +104,10 @@ class _AutoAzkarScreenState extends State<AutoAzkarScreen> with WidgetsBindingOb
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('ذكر يظهر تلقائيًا',
+                      Text(tr('auto_azkar_6'),
                           style: TextStyle(
                               color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
-                      Text('نافذة صغيرة فوق التطبيقات تذكّرك بالله كل فترة',
+                      Text(tr('auto_azkar_7'),
                           style: TextStyle(color: Colors.white.withValues(alpha: 0.8))),
                     ],
                   ),
@@ -127,10 +128,10 @@ class _AutoAzkarScreenState extends State<AutoAzkarScreen> with WidgetsBindingOb
                 color: Colors.orange.withValues(alpha: 0.12),
                 child: ListTile(
                   leading: const Icon(Icons.warning_amber_rounded, color: Colors.orange),
-                  title: const Text('تعمل الآن كإشعارات'),
-                  subtitle: const Text('امنح إذن الظهور فوق التطبيقات لعرض النافذة العائمة'),
+                  title: Text(tr('auto_azkar_8')),
+                  subtitle: Text(tr('auto_azkar_9')),
                   trailing: TextButton(
-                      onPressed: NativeBridge.openOverlaySettings, child: const Text('منح')),
+                      onPressed: NativeBridge.openOverlaySettings, child: Text(tr('auto_azkar_10'))),
                 ),
               ),
             ),
@@ -144,11 +145,11 @@ class _AutoAzkarScreenState extends State<AutoAzkarScreen> with WidgetsBindingOb
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Row(
+                      Row(
                         children: [
                           Icon(Icons.phone_android_rounded),
                           SizedBox(width: 8),
-                          Text('مهم لهاتفك حتى لا تتوقف الأذكار',
+                          Text(tr('auto_azkar_11'),
                               style: TextStyle(fontWeight: FontWeight.w800)),
                         ],
                       ),
@@ -160,12 +161,12 @@ class _AutoAzkarScreenState extends State<AutoAzkarScreen> with WidgetsBindingOb
                           TextButton.icon(
                             onPressed: NativeBridge.openAutostartSettings,
                             icon: const Icon(Icons.rocket_launch_rounded, size: 18),
-                            label: const Text('التشغيل التلقائي'),
+                            label: Text(tr('auto_azkar_12')),
                           ),
                           TextButton.icon(
                             onPressed: NativeBridge.openBatterySettings,
                             icon: const Icon(Icons.battery_charging_full_rounded, size: 18),
-                            label: const Text('البطارية'),
+                            label: Text(tr('auto_azkar_13')),
                           ),
                         ],
                       ),
@@ -181,69 +182,69 @@ class _AutoAzkarScreenState extends State<AutoAzkarScreen> with WidgetsBindingOb
                 color: Colors.red.withValues(alpha: 0.08),
                 child: ListTile(
                   leading: const Icon(Icons.error_outline_rounded, color: Colors.red),
-                  title: const Text('تعذّر عرض النافذة العائمة آخر مرة'),
+                  title: Text(tr('auto_azkar_14')),
                   subtitle: Text(
-                      'أُرسل الذكر كإشعار بدلًا منها.\nالسبب: ${(_status['status'] as String).substring(6)}'),
+                      tr('auto_azkar_15', [(_status['status'] as String).substring(6)])),
                 ),
               ),
             ),
-          const SectionTitle('كل كم دقيقة؟'),
+          SectionTitle(tr('auto_azkar_16')),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
               for (final m in [5, 10, 15, 30, 60])
                 ChoiceChip(
-                  label: Text(m == 60 ? 'كل ساعة' : '${arNum(m)} دقائق'),
+                  label: Text(m == 60 ? tr('auto_azkar_17') : tr('auto_azkar_18', [arNum(m)])),
                   selected: o.intervalMinutes == m,
                   onSelected: (_) => _save(o.copyWith(intervalMinutes: m)),
                 ),
             ],
           ),
-          const SectionTitle('ساعات التشغيل'),
+          SectionTitle(tr('auto_azkar_19')),
           Card(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: Column(
                 children: [
                   _HourRow(
-                      label: 'من الساعة',
+                      label: tr('auto_azkar_20'),
                       value: o.startHour,
                       onChanged: (v) => _save(o.copyWith(startHour: v))),
                   _HourRow(
-                      label: 'إلى الساعة',
+                      label: tr('auto_azkar_21'),
                       value: o.endHour,
                       onChanged: (v) => _save(o.copyWith(endHour: v))),
-                  Text('لن يظهر أي ذكر خارج هذه الساعات، ولا أثناء المكالمات، ولا في وضع عدم الإزعاج.',
+                  Text(tr('auto_azkar_22'),
                       style: TextStyle(
                           fontSize: 12, color: cs.onSurface.withValues(alpha: 0.6))),
                 ],
               ),
             ),
           ),
-          const SectionTitle('طريقة العرض'),
+          SectionTitle(tr('auto_azkar_23')),
           Card(
             child: Column(
               children: [
                 RadioGroup<bool>(
                   groupValue: o.random,
                   onChanged: (v) => _save(o.copyWith(random: v ?? true)),
-                  child: const Column(
+                  child: Column(
                     children: [
-                      RadioListTile<bool>(value: true, title: Text('ذكر عشوائي')),
-                      RadioListTile<bool>(value: false, title: Text('بالتسلسل')),
+                      RadioListTile<bool>(value: true, title: Text(tr('auto_azkar_24'))),
+                      RadioListTile<bool>(value: false, title: Text(tr('auto_azkar_25'))),
                     ],
                   ),
                 ),
                 const Divider(),
                 ListTile(
-                  title: const Text('مدة ظهور الذكر'),
+                  title: Text(tr('auto_azkar_26')),
                   trailing: DropdownButton<int>(
                     value: o.displaySeconds,
                     underline: const SizedBox(),
                     items: [
                       for (final sec in [5, 8, 10, 15, 20, 30])
-                        DropdownMenuItem(value: sec, child: Text('${arNum(sec)} ثانية')),
+                        DropdownMenuItem(value: sec, child: Text(tr('auto_azkar_27', [arNum(sec)]))),
                     ],
                     onChanged: (v) => v == null ? null : _save(o.copyWith(displaySeconds: v)),
                   ),
@@ -251,27 +252,27 @@ class _AutoAzkarScreenState extends State<AutoAzkarScreen> with WidgetsBindingOb
               ],
             ),
           ),
-          const SectionTitle('الأذكار التي تظهر'),
+          SectionTitle(tr('auto_azkar_28')),
           Card(
             child: Column(
               children: [
                 for (final c in state.categories)
                   CheckboxListTile(
-                    title: Text(c.name),
+                    title: Text(c.title),
                     value: o.categories.contains(c.key),
                     onChanged: (v) {
                       final list = [...o.categories];
                       v == true ? list.add(c.key) : list.remove(c.key);
                       if (list.isEmpty && !o.includeCustom) {
-                        showSnack(context, 'اختر قسمًا واحدًا على الأقل');
+                        showSnack(context, tr('auto_azkar_29'));
                         return;
                       }
                       _save(o.copyWith(categories: list));
                     },
                   ),
                 CheckboxListTile(
-                  title: const Text('أذكاري الخاصة'),
-                  subtitle: Text('${arNum(state.customAzkar.length)} ذكر'),
+                  title: Text(tr('auto_azkar_30')),
+                  subtitle: Text(tr('auto_azkar_31', [arNum(state.customAzkar.length)])),
                   value: o.includeCustom,
                   onChanged: (v) => _save(o.copyWith(includeCustom: v ?? false)),
                 ),
@@ -284,11 +285,11 @@ class _AutoAzkarScreenState extends State<AutoAzkarScreen> with WidgetsBindingOb
               await NativeBridge.previewOverlay(
                   o, state.customAzkar.map((e) => e.content).toList());
               if (!_canOverlay && context.mounted) {
-                showSnack(context, 'أُرسل كإشعار لأن إذن الظهور فوق التطبيقات غير ممنوح');
+                showSnack(context, tr('auto_azkar_32'));
               }
             },
             icon: const Icon(Icons.visibility_rounded),
-            label: const Text('معاينة الآن'),
+            label: Text(tr('auto_azkar_33')),
           ),
           const SizedBox(height: 16),
           Container(
@@ -300,22 +301,22 @@ class _AutoAzkarScreenState extends State<AutoAzkarScreen> with WidgetsBindingOb
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Row(
+                Row(
                   children: [
                     Icon(Icons.battery_saver_rounded, size: 20),
                     SizedBox(width: 8),
-                    Text('لماذا يتوقف أحيانًا؟',
+                    Text(tr('auto_azkar_34'),
                         style: TextStyle(fontWeight: FontWeight.w800)),
                   ],
                 ),
                 const SizedBox(height: 6),
-                const Text(
-                  'يشترط أندرويد إشعارًا ثابتًا لأي خدمة تعمل في الخلفية، وهو صامت. يمكنك إخفاؤه بالضغط عليه مطولًا ← إيقاف «تشغيل الأذكار التلقائية» دون أن تتوقف الأذكار.\n\nبعض الشركات (ريلمي، أوبو، شاومي، فيفو، هواوي) تغلق التطبيقات في الخلفية. التطبيق يعيد تشغيل الأذكار تلقائيًا، لكن لأفضل نتيجة فعّل التشغيل التلقائي واجعل البطارية «غير مقيّدة».',
+                Text(
+                  tr('auto_azkar_35'),
                   style: TextStyle(fontSize: 13, height: 1.7),
                 ),
                 TextButton(
                   onPressed: NativeBridge.openBatterySettings,
-                  child: const Text('فتح إعدادات البطارية'),
+                  child: Text(tr('auto_azkar_36')),
                 ),
               ],
             ),
@@ -332,10 +333,7 @@ class _HourRow extends StatelessWidget {
   final int value;
   final ValueChanged<int> onChanged;
 
-  String _fmt(int h) {
-    final hh = h % 12 == 0 ? 12 : h % 12;
-    return arNum('$hh ${h < 12 ? 'ص' : 'م'}');
-  }
+  String _fmt(int h) => timeText(DateTime(2000, 1, 1, h));
 
   @override
   Widget build(BuildContext context) {

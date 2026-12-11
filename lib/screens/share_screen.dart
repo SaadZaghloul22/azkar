@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 import '../core/theme.dart';
 import '../data/models.dart';
 import '../widgets/common.dart';
+import '../l10n/lang.dart';
 
 class _Bg {
   final String name;
@@ -18,12 +19,12 @@ class _Bg {
   const _Bg(this.name, this.colors, this.text, this.accent);
 }
 
-const _backgrounds = [
-  _Bg('زمردي', [AppColors.emerald, AppColors.emeraldDark], Colors.white, AppColors.goldSoft),
-  _Bg('ليلي', [Color(0xFF1C2E4A), Color(0xFF0D1626)], Colors.white, Color(0xFFE5C76B)),
-  _Bg('رملي', [Color(0xFFF6EBD3), Color(0xFFE8D3A8)], Color(0xFF3B2A12), Color(0xFF8A6A00)),
-  _Bg('عاجي', [Color(0xFFFFFDF7), Color(0xFFF1ECDF)], AppColors.ink, AppColors.emerald),
-  _Bg('عنابي', [Color(0xFF6B1F2E), Color(0xFF3F0F19)], Colors.white, Color(0xFFF0C66E)),
+List<_Bg> get _backgrounds => [
+  _Bg(tr('share_1'), [AppColors.emerald, AppColors.emeraldDark], Colors.white, AppColors.goldSoft),
+  _Bg(tr('share_2'), [Color(0xFF1C2E4A), Color(0xFF0D1626)], Colors.white, Color(0xFFE5C76B)),
+  _Bg(tr('share_3'), [Color(0xFFF6EBD3), Color(0xFFE8D3A8)], Color(0xFF3B2A12), Color(0xFF8A6A00)),
+  _Bg(tr('share_4'), [Color(0xFFFFFDF7), Color(0xFFF1ECDF)], AppColors.ink, AppColors.emerald),
+  _Bg(tr('share_5'), [Color(0xFF6B1F2E), Color(0xFF3F0F19)], Colors.white, Color(0xFFF0C66E)),
 ];
 
 /// Turns a zekr into a shareable image (WhatsApp and others) using the system share sheet.
@@ -56,10 +57,10 @@ class _ShareScreenState extends State<ShareScreen> {
       await file.writeAsBytes(bytes!.buffer.asUint8List());
       await SharePlus.instance.share(ShareParams(
         files: [XFile(file.path, mimeType: 'image/png')],
-        text: widget.zekr.isCustom ? null : '${widget.zekr.title} — من تطبيق أذكار المسلم',
+        text: widget.zekr.isCustom ? null : tr('share_6', [widget.zekr.displayTitle]),
       ));
     } catch (e) {
-      if (mounted) showSnack(context, 'تعذّرت المشاركة');
+      if (mounted) showSnack(context, tr('share_7'));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -70,7 +71,7 @@ class _ShareScreenState extends State<ShareScreen> {
     final bg = _backgrounds[_bg];
     final z = widget.zekr;
     return Scaffold(
-      appBar: AppBar(title: const Text('مشاركة كصورة')),
+      appBar: AppBar(title: Text(tr('home_14'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -103,7 +104,7 @@ class _ShareScreenState extends State<ShareScreen> {
                           children: [
                             Icon(Icons.auto_awesome_rounded, color: bg.accent, size: 22),
                             const SizedBox(height: 4),
-                            Text(z.title,
+                            Text(z.displayTitle,
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     color: bg.accent,
@@ -119,6 +120,7 @@ class _ShareScreenState extends State<ShareScreen> {
                                     child: Text(
                                       z.content,
                                       textAlign: TextAlign.center,
+                                      textDirection: TextDirection.rtl,
                                       style: TextStyle(
                                         fontFamily: widget.fontFamily,
                                         fontSize: _size,
@@ -130,13 +132,13 @@ class _ShareScreenState extends State<ShareScreen> {
                                 ),
                               ),
                             ),
-                            if (_showSource && z.source != null)
-                              Text(z.source!,
+                            if (_showSource && ContentTr.source(z) != null)
+                              Text(ContentTr.source(z)!,
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                       color: bg.text.withValues(alpha: 0.75), fontSize: 12)),
                             const SizedBox(height: 6),
-                            Text('أذكار المسلم',
+                            Text(tr('app_1'),
                                 style: TextStyle(
                                     color: bg.accent.withValues(alpha: 0.9),
                                     fontSize: 11,
@@ -150,7 +152,7 @@ class _ShareScreenState extends State<ShareScreen> {
               ),
             ),
           ),
-          const SectionTitle('الخلفية'),
+          SectionTitle(tr('share_8')),
           SizedBox(
             height: 64,
             child: ListView.separated(
@@ -181,7 +183,7 @@ class _ShareScreenState extends State<ShareScreen> {
               ),
             ),
           ),
-          const SectionTitle('حجم الخط'),
+          SectionTitle(tr('mushaf_reader_5')),
           Slider(
             value: _size,
             min: 16,
@@ -192,7 +194,7 @@ class _ShareScreenState extends State<ShareScreen> {
           if (z.source != null)
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('إظهار المصدر'),
+              title: Text(tr('share_9')),
               value: _showSource,
               onChanged: (v) => setState(() => _showSource = v),
             ),
@@ -203,7 +205,7 @@ class _ShareScreenState extends State<ShareScreen> {
                 ? const SizedBox(
                     width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
                 : const Icon(Icons.share_rounded),
-            label: const Text('مشاركة الصورة'),
+            label: Text(tr('share_10')),
           ),
         ],
       ),

@@ -2,28 +2,26 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../l10n/lang.dart';
 
 class ReminderConfig {
   final String key;
-  final String label;
   final bool enabled;
   final int hour;
   final int minute;
 
-  const ReminderConfig(this.key, this.label, this.enabled, this.hour, this.minute);
+  const ReminderConfig(this.key, this.enabled, this.hour, this.minute);
 
-  ReminderConfig copyWith({bool? enabled, int? hour, int? minute}) => ReminderConfig(
-      key, label, enabled ?? this.enabled, hour ?? this.hour, minute ?? this.minute);
+  /// Shown in the app's current language (not stored, so it follows language changes).
+  String get label => tr('rem_$key');
 
-  Map<String, Object> toJson() =>
-      {'key': key, 'label': label, 'enabled': enabled, 'hour': hour, 'minute': minute};
+  ReminderConfig copyWith({bool? enabled, int? hour, int? minute}) =>
+      ReminderConfig(key, enabled ?? this.enabled, hour ?? this.hour, minute ?? this.minute);
+
+  Map<String, Object> toJson() => {'key': key, 'enabled': enabled, 'hour': hour, 'minute': minute};
 
   factory ReminderConfig.fromJson(Map<String, dynamic> j) => ReminderConfig(
-      j['key'] as String,
-      j['label'] as String,
-      j['enabled'] as bool,
-      j['hour'] as int,
-      j['minute'] as int);
+      j['key'] as String, j['enabled'] as bool, j['hour'] as int, j['minute'] as int);
 }
 
 class OverlayConfig {
@@ -194,25 +192,25 @@ class AdhanVoice {
   const AdhanVoice(this.name, this.hint);
 }
 
-const adhanVoices = {
-  'adhan_1': AdhanVoice('الصوت الأول', 'هادئ • ٢:٣٣'),
-  'adhan_2': AdhanVoice('الصوت الثاني', 'مطوّل بمقام جميل • ٢:٣٦'),
-  'adhan_3': AdhanVoice('الصوت الثالث', 'سريع • ١:٢٤'),
+Map<String, AdhanVoice> get adhanVoices => {
+  'adhan_1': AdhanVoice(tr('settings_20'), tr('settings_21')),
+  'adhan_2': AdhanVoice(tr('settings_22'), tr('settings_23')),
+  'adhan_3': AdhanVoice(tr('settings_24'), tr('settings_25')),
 };
 
-const adhanCredits = [
-  'الصوت الأول: «Beautiful adhan» — Adam-synagda، ويكيميديا كومنز، رخصة CC0',
-  'الصوت الثاني: «Azan» — Andrewler، ويكيميديا كومنز، رخصة CC BY-SA 4.0',
-  'الصوت الثالث: «The Adhan» — Aaqib Azeez (رفع: Atcovi)، ويكيميديا كومنز، رخصة CC BY-SA 4.0',
+List<String> get adhanCredits => [
+  tr('settings_26'),
+  tr('settings_27'),
+  tr('settings_28'),
 ];
 
 const defaultReminders = [
-  ReminderConfig('morning', 'أذكار الصباح', false, 6, 30),
-  ReminderConfig('evening', 'أذكار المساء', false, 17, 0),
-  ReminderConfig('sleep', 'أذكار النوم', false, 22, 30),
-  ReminderConfig('random', 'ذكر عشوائي', false, 13, 0),
-  ReminderConfig('istighfar', 'تذكير بالاستغفار', false, 15, 30),
-  ReminderConfig('wird', 'تذكير بالورد اليومي', false, 20, 0),
+  ReminderConfig('morning', false, 6, 30),
+  ReminderConfig('evening', false, 17, 0),
+  ReminderConfig('sleep', false, 22, 30),
+  ReminderConfig('random', false, 13, 0),
+  ReminderConfig('istighfar', false, 15, 30),
+  ReminderConfig('wird', false, 20, 0),
 ];
 
 /// User preferences, persisted with SharedPreferences.
@@ -229,7 +227,12 @@ class SettingsController extends ChangeNotifier {
   bool sound = false;
   bool autoAdvance = true;
   bool showVirtue = true;
+  bool showMeaning = true;
+  bool showTranslit = true;
   bool onboarded = false;
+
+  /// App language code (see [Lang.codes]).
+  String lang = 'ar';
   PrayerConfig prayer = const PrayerConfig();
   OverlayConfig overlay = const OverlayConfig();
   List<ReminderConfig> reminders = defaultReminders;
@@ -243,6 +246,17 @@ class SettingsController extends ChangeNotifier {
     autoAdvance = _prefs.getBool('autoAdvance') ?? true;
     showVirtue = _prefs.getBool('showVirtue') ?? true;
     onboarded = _prefs.getBool('onboarded') ?? false;
+    showMeaning = _prefs.getBool('showMeaning') ?? true;
+    showTranslit = _prefs.getBool('showTranslit') ?? true;
+    final savedLang = _prefs.getString('app_lang');
+    if (savedLang != null) {
+      lang = Lang.normalize(savedLang);
+    } else {
+      // Users from before languages existed keep Arabic; new users get their phone's language.
+      lang = onboarded ? 'ar' : Lang.fromSystem();
+      _prefs.setString('app_lang', lang); // also read by the native overlay/widget
+    }
+    Lang.current = lang;
     final p = _prefs.getString('prayer');
     if (p != null) prayer = PrayerConfig.fromJson(jsonDecode(p) as Map<String, dynamic>);
     final o = _prefs.getString('overlay');
@@ -255,6 +269,27 @@ class SettingsController extends ChangeNotifier {
       };
       reminders = [for (final d in defaultReminders) saved[d.key] ?? d];
     }
+  }
+
+  Future<void> setLang(String code) async {
+    final c = Lang.normalize(code);
+    if (c == lang) return;
+    lang = c;
+    Lang.current = c;
+    await _prefs.setString('app_lang', c);
+    notifyListeners();
+  }
+
+  Future<void> setShowMeaning(bool v) async {
+    showMeaning = v;
+    await _prefs.setBool('showMeaning', v);
+    notifyListeners();
+  }
+
+  Future<void> setShowTranslit(bool v) async {
+    showTranslit = v;
+    await _prefs.setBool('showTranslit', v);
+    notifyListeners();
   }
 
   Future<void> setThemeMode(ThemeMode m) async {

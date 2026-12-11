@@ -10,7 +10,9 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('scheduled reminder is delivered', (tester) async {
-    (await SharedPreferences.getInstance()).setBool('onboarded', true);
+    final p = await SharedPreferences.getInstance();
+    await p.setBool('onboarded', true);
+    await p.setString('app_lang', 'ar');
     app.main();
     for (var i = 0; i < 30; i++) {
       await tester.pump(const Duration(milliseconds: 100));

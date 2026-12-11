@@ -8,6 +8,7 @@ import '../services/notifications.dart';
 import '../state/app_state.dart';
 import '../state/settings.dart';
 import '../widgets/common.dart';
+import '../l10n/lang.dart';
 
 class RemindersScreen extends StatefulWidget {
   const RemindersScreen({super.key});
@@ -65,7 +66,7 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
     if (r.enabled) {
       final ok = await NotificationService.instance.requestPermission();
       if (!ok && mounted) {
-        showSnack(context, 'اسمح بالإشعارات من إعدادات الهاتف لتصلك التذكيرات');
+        showSnack(context, tr('reminders_1'));
       }
     }
     if (!mounted) return;
@@ -77,7 +78,7 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
     await NotificationService.instance.requestPermission();
     await NotificationService.instance.scheduleTest(const Duration(minutes: 1));
     if (mounted) {
-      showSnack(context, 'سيصلك تذكير تجريبي بعد دقيقة. أغلق التطبيق الآن وانتظره.');
+      showSnack(context, tr('reminders_2'));
     }
   }
 
@@ -87,11 +88,11 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
     final cs = Theme.of(context).colorScheme;
     final tip = deviceTip(_maker);
     return Scaffold(
-      appBar: AppBar(title: const Text('التذكيرات')),
+      appBar: AppBar(title: Text(tr('more_2'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('اختر التذكيرات التي تريدها ووقت كل منها. تعمل دون إنترنت.',
+          Text(tr('reminders_3'),
               style: TextStyle(color: cs.onSurface.withValues(alpha: 0.7))),
           const SizedBox(height: 12),
           Card(
@@ -108,7 +109,7 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
               ],
             ),
           ),
-          const SectionTitle('حتى تصلك التذكيرات في وقتها'),
+          SectionTitle(tr('reminders_4')),
           Card(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
@@ -123,8 +124,8 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
                       Expanded(
                         child: Text(
                             _exact
-                                ? 'إذن «المنبّهات والتذكيرات» مفعّل'
-                                : 'إذن «المنبّهات والتذكيرات» غير مفعّل — قد تتأخر التذكيرات أو لا تصل',
+                                ? tr('reminders_5')
+                                : tr('reminders_6'),
                             style: const TextStyle(fontWeight: FontWeight.w700)),
                       ),
                     ],
@@ -133,7 +134,7 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
                     TextButton.icon(
                       onPressed: NotificationService.instance.requestExact,
                       icon: const Icon(Icons.alarm_on_rounded, size: 18),
-                      label: const Text('تفعيل الإذن'),
+                      label: Text(tr('reminders_7')),
                     ),
                   if (tip != null) ...[
                     const SizedBox(height: 8),
@@ -144,12 +145,12 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
                         TextButton.icon(
                           onPressed: NativeBridge.openAutostartSettings,
                           icon: const Icon(Icons.rocket_launch_rounded, size: 18),
-                          label: const Text('التشغيل التلقائي'),
+                          label: Text(tr('auto_azkar_12')),
                         ),
                         TextButton.icon(
                           onPressed: NativeBridge.openBatterySettings,
                           icon: const Icon(Icons.battery_charging_full_rounded, size: 18),
-                          label: const Text('البطارية'),
+                          label: Text(tr('auto_azkar_13')),
                         ),
                       ],
                     ),
@@ -158,9 +159,9 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.science_rounded),
-                    title: const Text('تجربة التذكير'),
-                    subtitle: const Text('يصلك تذكير بعد دقيقة، أغلق التطبيق وانتظره'),
-                    trailing: FilledButton.tonal(onPressed: _test, child: const Text('جرّب')),
+                    title: Text(tr('reminders_8')),
+                    subtitle: Text(tr('reminders_9')),
+                    trailing: FilledButton.tonal(onPressed: _test, child: Text(tr('reminders_10'))),
                   ),
                 ],
               ),
@@ -180,9 +181,7 @@ class _ReminderTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = TimeOfDay(hour: r.hour, minute: r.minute);
-    final label = arNum(
-        '${t.hourOfPeriod == 0 ? 12 : t.hourOfPeriod}:${t.minute.toString().padLeft(2, '0')} ${t.period == DayPeriod.am ? 'ص' : 'م'}');
+    final label = timeText(DateTime(2000, 1, 1, r.hour, r.minute));
     return ListTile(
       leading: Icon(icon),
       title: Text(r.label),
@@ -204,7 +203,7 @@ class _ReminderTile extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                       color: Theme.of(context).colorScheme.primary)),
               const SizedBox(width: 4),
-              const Text('(اضغط للتعديل)', style: TextStyle(fontSize: 11)),
+              Text(tr('reminders_11'), style: TextStyle(fontSize: 11)),
             ],
           ),
         ),

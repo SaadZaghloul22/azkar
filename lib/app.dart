@@ -10,31 +10,62 @@ import 'screens/more_screen.dart';
 import 'screens/prayer_screen.dart';
 import 'screens/quran/quran_screen.dart';
 import 'screens/ramadan_screen.dart';
+import 'screens/onboarding_screen.dart';
 import 'screens/reader_screen.dart';
+import 'screens/settings_screen.dart';
 import 'screens/splash_screen.dart';
 import 'screens/tasbih_screen.dart';
 import 'services/native_bridge.dart';
 import 'services/notifications.dart';
 import 'state/app_state.dart';
 import 'state/settings.dart';
+import 'l10n/lang.dart';
 
-final navigatorKey = GlobalKey<NavigatorState>();
+/// Replaced when the language changes, because the whole app is rebuilt then.
+var navigatorKey = GlobalKey<NavigatorState>();
 
-class AzkarApp extends StatelessWidget {
+class AzkarApp extends StatefulWidget {
   const AzkarApp({super.key});
+
+  @override
+  State<AzkarApp> createState() => _AzkarAppState();
+}
+
+class _AzkarAppState extends State<AzkarApp> {
+  late String _lang;
+  bool _langChanged = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _lang = context.read<SettingsController>().lang;
+  }
 
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsController>();
+    if (settings.lang != _lang) {
+      // Rebuild every screen in the new language: new app subtree, new navigator.
+      _lang = settings.lang;
+      _langChanged = true;
+      navigatorKey = GlobalKey<NavigatorState>();
+    }
+    Lang.current = _lang;
+    final Widget home = !_langChanged
+        ? const SplashScreen()
+        : settings.onboarded
+            ? const HomeShell(reopenSettings: true)
+            : const OnboardingScreen();
     return MaterialApp(
+      key: ValueKey(_lang),
       navigatorKey: navigatorKey,
-      title: 'أذكار المسلم',
+      title: tr('app_1'),
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: settings.themeMode,
-      locale: const Locale('ar'),
-      supportedLocales: const [Locale('ar')],
+      locale: Locale(_lang),
+      supportedLocales: [for (final c in Lang.codes) Locale(c)],
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
@@ -56,13 +87,16 @@ class AzkarApp extends StatelessWidget {
           ),
         );
       },
-      home: const SplashScreen(),
+      home: home,
     );
   }
 }
 
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key});
+  const HomeShell({super.key, this.reopenSettings = false});
+
+  /// Opens Settings again after the language was changed from there.
+  final bool reopenSettings;
 
   /// Lets other screens switch the bottom tab (e.g. "open tasbih").
   static final tab = ValueNotifier<int>(0);
@@ -78,6 +112,10 @@ class _HomeShellState extends State<HomeShell> {
     final n = NotificationService.instance.tappedPayload;
     n.addListener(_onPayload);
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (widget.reopenSettings) {
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
+        return;
+      }
       _onPayload();
       _checkUpdate();
     });
@@ -89,16 +127,16 @@ class _HomeShellState extends State<HomeShell> {
       context: context,
       builder: (ctx) => AlertDialog(
         icon: const Icon(Icons.system_update_rounded, size: 40),
-        title: const Text('تحديث جديد متاح'),
-        content: const Text('صدر إصدار جديد من أذكار المسلم بتحسينات ومميزات جديدة. حدّث الآن لتحصل عليها.'),
+        title: Text(tr('app_2')),
+        content: Text(tr('app_3')),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('لاحقًا')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('app_4'))),
           FilledButton(
             onPressed: () {
               Navigator.pop(ctx);
               NativeBridge.startUpdate();
             },
-            child: const Text('تحديث الآن'),
+            child: Text(tr('app_5')),
           ),
         ],
       ),
@@ -164,27 +202,27 @@ class _HomeShellState extends State<HomeShell> {
         bottomNavigationBar: NavigationBar(
           selectedIndex: index,
           onDestinationSelected: (i) => HomeShell.tab.value = i,
-          destinations: const [
+          destinations: [
             NavigationDestination(
                 icon: Icon(Icons.home_outlined),
                 selectedIcon: Icon(Icons.home_rounded),
-                label: 'الرئيسية'),
+                label: tr('app_6')),
             NavigationDestination(
                 icon: Icon(Icons.menu_book_outlined),
                 selectedIcon: Icon(Icons.menu_book_rounded),
-                label: 'الأذكار'),
+                label: tr('app_7')),
             NavigationDestination(
                 icon: Icon(Icons.radio_button_checked_outlined),
                 selectedIcon: Icon(Icons.radio_button_checked_rounded),
-                label: 'المسبحة'),
+                label: tr('app_8')),
             NavigationDestination(
                 icon: Icon(Icons.access_time_outlined),
                 selectedIcon: Icon(Icons.access_time_filled_rounded),
-                label: 'المواقيت'),
+                label: tr('app_9')),
             NavigationDestination(
                 icon: Icon(Icons.grid_view_outlined),
                 selectedIcon: Icon(Icons.grid_view_rounded),
-                label: 'المزيد'),
+                label: tr('app_10')),
           ],
         ),
       ),

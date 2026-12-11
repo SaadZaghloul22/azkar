@@ -9,6 +9,7 @@ import '../services/prayer_service.dart';
 import '../state/app_state.dart';
 import '../state/settings.dart';
 import '../widgets/common.dart';
+import '../l10n/lang.dart';
 
 /// Choose the adhan voice (and a separate one for Fajr), listen to each one,
 /// and pick per prayer whether to play the full adhan or a short notification.
@@ -39,7 +40,7 @@ class _AdhanScreenState extends State<AdhanScreen> {
     final ok = await NativeBridge.playAdhan(voice);
     if (!mounted) return;
     if (!ok) {
-      showSnack(context, 'تعذّر تشغيل الصوت');
+      showSnack(context, tr('adhan_1'));
       return;
     }
     setState(() => _playing = voice);
@@ -80,7 +81,7 @@ class _AdhanScreenState extends State<AdhanScreen> {
           title: Text(v.name, style: const TextStyle(fontWeight: FontWeight.w700)),
           subtitle: Text(v.hint),
           trailing: IconButton.filledTonal(
-            tooltip: isPlaying ? 'إيقاف' : 'استماع',
+            tooltip: isPlaying ? tr('adhan_2') : tr('adhan_3'),
             onPressed: () => _togglePreview(key),
             icon: Icon(isPlaying ? Icons.stop_rounded : Icons.play_arrow_rounded),
           ),
@@ -89,27 +90,27 @@ class _AdhanScreenState extends State<AdhanScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('الأذان')),
+      appBar: AppBar(title: Text(tr('adhan_4'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
           if (!c.hasLocation)
             Card(
               color: cs.secondaryContainer,
-              child: const Padding(
+              child: Padding(
                 padding: EdgeInsets.all(12),
-                child: Text('حدّد موقعك من شاشة المواقيت أولًا حتى يُرفع الأذان في أوقات الصلاة.'),
+                child: Text(tr('adhan_5')),
               ),
             ),
-          const SectionTitle('صوت الأذان'),
+          SectionTitle(tr('adhan_6')),
           for (final e in adhanVoices.entries)
             voiceTile(e.key, e.value, c.muezzin, (k) => _save(c.copyWith(muezzin: k))),
           const SizedBox(height: 12),
-          const SectionTitle('صوت أذان الفجر'),
+          SectionTitle(tr('adhan_7')),
           for (final e in adhanVoices.entries)
             voiceTile(e.key, e.value, c.fajrMuezzin, (k) => _save(c.copyWith(fajrMuezzin: k))),
           const SizedBox(height: 12),
-          const SectionTitle('طريقة التنبيه لكل صلاة'),
+          SectionTitle(tr('adhan_8')),
           Card(
             child: Column(
               children: [
@@ -134,22 +135,22 @@ class _AdhanScreenState extends State<AdhanScreen> {
               await NotificationService.instance.requestPermission();
               await NotificationService.instance.testAdhan(c.muezzin);
               if (context.mounted) {
-                showSnack(context, 'تم إرسال أذان تجريبي، اسحب الإشعار لإيقافه');
+                showSnack(context, tr('adhan_9'));
               }
             },
             icon: const Icon(Icons.notifications_active_rounded),
-            label: const Text('تجربة الأذان كإشعار'),
+            label: Text(tr('adhan_10')),
           ),
           const SizedBox(height: 8),
           Text(
-            'يُرفع الأذان من خلال إشعار بصوت المنبّه، ويمكنك إيقافه في أي وقت بزر «إيقاف الأذان» أو بسحب الإشعار. '
-            'إذا لم تسمع الأذان فتأكد أن صوت المنبّه في هاتفك غير صامت.',
+            tr('adhan_11') +
+            tr('adhan_12'),
             style: TextStyle(fontSize: 12.5, color: cs.onSurface.withValues(alpha: 0.65), height: 1.6),
           ),
           const SizedBox(height: 16),
           ExpansionTile(
             tilePadding: EdgeInsets.zero,
-            title: Text('مصادر الأصوات',
+            title: Text(tr('adhan_13'),
                 style: TextStyle(fontSize: 13, color: cs.onSurface.withValues(alpha: 0.7))),
             children: [
               for (final line in adhanCredits)
@@ -191,10 +192,10 @@ class _PrayerModeRow extends StatelessWidget {
           SegmentedButton<String>(
             showSelectedIcon: false,
             style: const ButtonStyle(visualDensity: VisualDensity.compact),
-            segments: const [
-              ButtonSegment(value: 'adhan', label: Text('أذان')),
-              ButtonSegment(value: 'notify', label: Text('إشعار')),
-              ButtonSegment(value: 'off', label: Text('إيقاف')),
+            segments: [
+              ButtonSegment(value: 'adhan', label: Text(tr('adhan_14'))),
+              ButtonSegment(value: 'notify', label: Text(tr('adhan_15'))),
+              ButtonSegment(value: 'off', label: Text(tr('adhan_mode_off'))),
             ],
             selected: {mode},
             onSelectionChanged: (sel) => onChanged(sel.first),

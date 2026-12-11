@@ -9,6 +9,7 @@ import '../core/theme.dart';
 import '../services/prayer_service.dart';
 import '../state/settings.dart';
 import '../widgets/common.dart';
+import '../l10n/lang.dart';
 
 class QiblaScreen extends StatelessWidget {
   const QiblaScreen({super.key});
@@ -17,11 +18,11 @@ class QiblaScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.watch<SettingsController>().prayer;
     return Scaffold(
-      appBar: AppBar(title: const Text('اتجاه القبلة')),
+      appBar: AppBar(title: Text(tr('more_8'))),
       body: !c.hasLocation
-          ? const EmptyState(
+          ? EmptyState(
               icon: Icons.location_searching_rounded,
-              text: 'حدّد موقعك أولًا من شاشة المواقيت لحساب اتجاه القبلة')
+              text: tr('qibla_1'))
           : _Compass(qibla: PrayerService.qibla(c.lat!, c.lng!)),
     );
   }
@@ -99,7 +100,7 @@ class _Compass extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              aligned ? 'أنت متّجه نحو القبلة' : (diff > 0 ? 'استدر نحو اليمين' : 'استدر نحو اليسار'),
+              aligned ? tr('qibla_2') : (diff > 0 ? tr('qibla_3') : tr('qibla_4')),
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontSize: 20,
@@ -107,9 +108,9 @@ class _Compass extends StatelessWidget {
                   color: aligned ? AppColors.gold : cs.onSurface),
             ),
             const SizedBox(height: 6),
-            Text('زاوية القبلة: ${arNum(qibla.toStringAsFixed(1))}° من الشمال',
+            Text(tr('qibla_5', [arNum(qibla.toStringAsFixed(1))]),
                 textAlign: TextAlign.center),
-            Text('اتجاه الهاتف الحالي: ${arNum(((heading + 360) % 360).toStringAsFixed(0))}°',
+            Text(tr('qibla_6', [arNum(((heading + 360) % 360).toStringAsFixed(0))]),
                 textAlign: TextAlign.center,
                 style: TextStyle(color: cs.onSurface.withValues(alpha: 0.6))),
             const SizedBox(height: 16),
@@ -129,8 +130,8 @@ class _Compass extends StatelessWidget {
                   Expanded(
                     child: Text(
                       (accuracy != null && accuracy > 30)
-                          ? 'دقة البوصلة منخفضة. حرّك الهاتف في الهواء على شكل رقم ٨ عدة مرات لمعايرتها.'
-                          : 'ضع الهاتف أفقيًا وبعيدًا عن المعادن والأجهزة. إذا كان الاتجاه غير مستقر، حرّك الهاتف على شكل رقم ٨ للمعايرة.',
+                          ? tr('qibla_7')
+                          : tr('qibla_8'),
                       style: const TextStyle(fontSize: 13, height: 1.6),
                     ),
                   ),
@@ -146,7 +147,7 @@ class _Compass extends StatelessWidget {
   Widget _noSensor(BuildContext context) => EmptyState(
         icon: Icons.explore_off_rounded,
         text:
-            'هاتفك لا يحتوي على مستشعر بوصلة مناسب.\nزاوية القبلة من موقعك: ${arNum(qibla.toStringAsFixed(1))}° من اتجاه الشمال',
+            tr('qibla_9', [arNum(qibla.toStringAsFixed(1))]),
       );
 }
 
@@ -175,7 +176,7 @@ class _DialPainter extends CustomPainter {
       canvas.drawLine(c + Offset(math.cos(a), math.sin(a)) * (r - len),
           c + Offset(math.cos(a), math.sin(a)) * r, tick);
     }
-    const labels = ['ش', 'شر', 'ج', 'غ'];
+    final labels = [tr('qibla_10'), tr('qibla_11'), tr('qibla_12'), tr('qibla_13')];
     for (var i = 0; i < 4; i++) {
       final a = i * math.pi / 2 - math.pi / 2;
       final tp = TextPainter(

@@ -5,6 +5,7 @@ import '../core/arabic.dart';
 import '../data/models.dart';
 import '../state/app_state.dart';
 import '../widgets/common.dart';
+import '../l10n/lang.dart';
 
 class TasbihHistoryScreen extends StatefulWidget {
   const TasbihHistoryScreen({super.key});
@@ -17,7 +18,7 @@ class _TasbihHistoryScreenState extends State<TasbihHistoryScreen> {
   List<DailyProgress> _week = [];
   bool _loading = true;
 
-  static const _days = ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
+  static List<String> get _days => [tr('tasbih_history_1'), tr('tasbih_history_2'), tr('tasbih_history_3'), tr('tasbih_history_4'), tr('tasbih_history_5'), tr('tasbih_history_6'), tr('tasbih_history_7')];
 
   @override
   void initState() {
@@ -45,7 +46,7 @@ class _TasbihHistoryScreenState extends State<TasbihHistoryScreen> {
     final cs = Theme.of(context).colorScheme;
     if (_loading) {
       return Scaffold(
-          appBar: AppBar(title: const Text('سجل التسبيح')),
+          appBar: AppBar(title: Text(tr('tasbih_history_8'))),
           body: const Center(child: CircularProgressIndicator()));
     }
     final now = DateTime.now();
@@ -57,24 +58,24 @@ class _TasbihHistoryScreenState extends State<TasbihHistoryScreen> {
     final weekTotal = values.fold<int>(0, (a, b) => a + b);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('سجل التسبيح'),
+        title: Text(tr('tasbih_history_8')),
         actions: [
           if (_sessions.isNotEmpty)
             IconButton(
-              tooltip: 'مسح الجلسات',
+              tooltip: tr('tasbih_history_9'),
               icon: const Icon(Icons.delete_sweep_rounded),
               onPressed: () async {
                 final ok = await showDialog<bool>(
                   context: context,
                   builder: (ctx) => AlertDialog(
-                    title: const Text('مسح سجل الجلسات؟'),
-                    content: const Text('لن يؤثر ذلك على إحصائيات الأيام.'),
+                    title: Text(tr('tasbih_history_10')),
+                    content: Text(tr('tasbih_history_11')),
                     actions: [
                       TextButton(
                           onPressed: () => Navigator.pop(ctx, false),
-                          child: const Text('إلغاء')),
+                          child: Text(tr('custom_azkar_9'))),
                       FilledButton(
-                          onPressed: () => Navigator.pop(ctx, true), child: const Text('مسح')),
+                          onPressed: () => Navigator.pop(ctx, true), child: Text(tr('tasbih_history_12'))),
                     ],
                   ),
                 );
@@ -91,12 +92,12 @@ class _TasbihHistoryScreenState extends State<TasbihHistoryScreen> {
         children: [
           Row(
             children: [
-              Expanded(child: _Stat(label: 'اليوم', value: today)),
+              Expanded(child: _Stat(label: tr('tasbih_history_13'), value: today)),
               const SizedBox(width: 12),
-              Expanded(child: _Stat(label: 'آخر ٧ أيام', value: weekTotal)),
+              Expanded(child: _Stat(label: tr('tasbih_history_14'), value: weekTotal)),
             ],
           ),
-          const SectionTitle('الأسبوع'),
+          SectionTitle(tr('tasbih_history_15')),
           Card(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12, 16, 12, 10),
@@ -135,11 +136,11 @@ class _TasbihHistoryScreenState extends State<TasbihHistoryScreen> {
               ),
             ),
           ),
-          const SectionTitle('الجلسات السابقة'),
+          SectionTitle(tr('tasbih_history_16')),
           if (_sessions.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.all(20),
-              child: Center(child: Text('لا توجد جلسات محفوظة بعد')),
+              child: Center(child: Text(tr('tasbih_history_17'))),
             )
           else
             Card(

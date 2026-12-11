@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../l10n/lang.dart';
 
 /// Where we are relative to Ramadan. Dates follow the Umm al-Qura calendar,
 /// shifted by the user's [offset] (-1/0/+1 day) for countries that start by sighting.
@@ -68,11 +69,11 @@ class RamadanController extends ChangeNotifier {
 
   final SharedPreferences _prefs;
   static const _k = 'ramadan_v1';
-  static const items = {
-    'fast': 'الصيام',
-    'tarawih': 'التراويح / القيام',
-    'quran': 'ورد القرآن',
-    'sadaqa': 'صدقة',
+  static Map<String, String> get items => {
+    'fast': tr('ramadan_60'),
+    'tarawih': tr('ramadan_61'),
+    'quran': tr('home_3'),
+    'sadaqa': tr('ramadan_62'),
   };
 
   int offset = 0; // start-of-month adjustment for the user's country

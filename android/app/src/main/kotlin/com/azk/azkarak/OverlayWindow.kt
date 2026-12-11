@@ -81,7 +81,7 @@ object OverlayWindow {
             layoutDirection = View.LAYOUT_DIRECTION_RTL
         }
         val title = TextView(context).apply {
-            text = "✦ ${zekr.title}"
+            text = "✦ ${zekr.displayTitle(context)}"
             setTextColor(Color.parseColor("#E9D79A"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
             typeface = cairo
@@ -94,7 +94,7 @@ object OverlayWindow {
             setTextColor(Color.WHITE)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
             setPadding(dp(context, 10f), dp(context, 2f), dp(context, 4f), dp(context, 2f))
-            contentDescription = "إغلاق"
+            contentDescription = L10n.t(context, "close")
             setOnClickListener { remove(context) }
         }
         header.addView(title)
@@ -113,7 +113,7 @@ object OverlayWindow {
         }
 
         val open = TextView(context).apply {
-            text = "فتح التطبيق"
+            text = L10n.t(context, "open_app")
             setTextColor(Color.parseColor("#E9D79A"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
             typeface = cairo
@@ -183,8 +183,8 @@ object OverlayWindow {
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             nm.createNotificationChannel(
-                NotificationChannel(MSG_CHANNEL, "الأذكار التلقائية", NotificationManager.IMPORTANCE_DEFAULT).apply {
-                    description = "ذكر يصلك كل فترة"
+                NotificationChannel(MSG_CHANNEL, L10n.t(context, "auto_channel"), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                    description = L10n.t(context, "auto_channel_desc")
                     setSound(null, null)
                 }
             )
@@ -198,7 +198,7 @@ object OverlayWindow {
         val b = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
             Notification.Builder(context, MSG_CHANNEL) else Notification.Builder(context)
         b.setSmallIcon(R.drawable.ic_stat_azkar)
-            .setContentTitle(zekr.title)
+            .setContentTitle(zekr.displayTitle(context))
             .setContentText(zekr.content)
             .setStyle(Notification.BigTextStyle().bigText(zekr.content))
             .setColor(Color.parseColor("#0E6B4E"))
@@ -211,7 +211,7 @@ object OverlayWindow {
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
             )
-            b.addAction(Notification.Action.Builder(null, "تفعيل النافذة العائمة", grant).build())
+            b.addAction(Notification.Action.Builder(null, L10n.t(context, "enable_floating"), grant).build())
         }
         val n = b.build()
         try { nm.notify(MSG_ID, n) } catch (_: SecurityException) { }

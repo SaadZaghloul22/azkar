@@ -6,6 +6,7 @@ import '../state/app_state.dart';
 import '../widgets/common.dart';
 import '../widgets/zekr_tile.dart';
 import 'reader_screen.dart';
+import '../l10n/lang.dart';
 
 /// The user's own azkar. Always labelled as user-added, separate from verified content.
 class CustomAzkarScreen extends StatelessWidget {
@@ -19,7 +20,7 @@ class CustomAzkarScreen extends StatelessWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(z == null ? 'إضافة ذكر خاص' : 'تعديل الذكر'),
+        title: Text(z == null ? tr('custom_azkar_1') : tr('custom_azkar_2')),
         content: Form(
           key: formKey,
           child: SingleChildScrollView(
@@ -28,25 +29,25 @@ class CustomAzkarScreen extends StatelessWidget {
               children: [
                 TextFormField(
                   controller: title,
-                  decoration: const InputDecoration(labelText: 'العنوان'),
-                  validator: (v) => (v ?? '').trim().isEmpty ? 'اكتب عنوانًا' : null,
+                  decoration: InputDecoration(labelText: tr('custom_azkar_3')),
+                  validator: (v) => (v ?? '').trim().isEmpty ? tr('custom_azkar_4') : null,
                 ),
                 const SizedBox(height: 8),
                 TextFormField(
                   controller: content,
                   minLines: 3,
                   maxLines: 8,
-                  decoration: const InputDecoration(labelText: 'نص الذكر أو الدعاء'),
-                  validator: (v) => (v ?? '').trim().isEmpty ? 'اكتب نص الذكر' : null,
+                  decoration: InputDecoration(labelText: tr('custom_azkar_5')),
+                  validator: (v) => (v ?? '').trim().isEmpty ? tr('custom_azkar_6') : null,
                 ),
                 const SizedBox(height: 8),
                 TextFormField(
                   controller: repeat,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(labelText: 'عدد مرات التكرار'),
+                  decoration: InputDecoration(labelText: tr('custom_azkar_7')),
                   validator: (v) {
                     final n = int.tryParse((v ?? '').trim());
-                    return (n == null || n < 1 || n > 10000) ? 'من ١ إلى ١٠٠٠٠' : null;
+                    return (n == null || n < 1 || n > 10000) ? tr('custom_azkar_8') : null;
                   },
                 ),
               ],
@@ -54,12 +55,12 @@ class CustomAzkarScreen extends StatelessWidget {
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('custom_azkar_9'))),
           FilledButton(
             onPressed: () {
               if (formKey.currentState!.validate()) Navigator.pop(ctx, true);
             },
-            child: const Text('حفظ'),
+            child: Text(tr('custom_azkar_10')),
           ),
         ],
       ),
@@ -79,11 +80,11 @@ class CustomAzkarScreen extends StatelessWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('حذف الذكر؟'),
-        content: Text('سيُحذف «${z.title}» من أذكارك.'),
+        title: Text(tr('custom_azkar_11')),
+        content: Text(tr('custom_azkar_12', [z.title])),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('حذف')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('custom_azkar_9'))),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr('custom_azkar_13'))),
         ],
       ),
     );
@@ -99,17 +100,17 @@ class CustomAzkarScreen extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('أذكاري'),
+        title: Text(tr('categories_4')),
         actions: [
           if (items.isNotEmpty)
             IconButton(
-              tooltip: 'قراءة الكل',
+              tooltip: tr('custom_azkar_14'),
               icon: const Icon(Icons.play_arrow_rounded),
               onPressed: () => Navigator.push(
                 context,
                 MaterialPageRoute(
                   builder: (_) =>
-                      ReaderScreen.list(title: 'أذكاري', azkar: items, counterKey: 'custom'),
+                      ReaderScreen.list(title: tr('categories_4'), azkar: items, counterKey: 'custom'),
                 ),
               ),
             ),
@@ -118,7 +119,7 @@ class CustomAzkarScreen extends StatelessWidget {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _edit(context),
         icon: const Icon(Icons.add_rounded),
-        label: const Text('إضافة ذكر'),
+        label: Text(tr('custom_azkar_15')),
       ),
       body: Column(
         children: [
@@ -129,13 +130,13 @@ class CustomAzkarScreen extends StatelessWidget {
               color: cs.secondary.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: const Row(
+            child: Row(
               children: [
                 Icon(Icons.info_outline_rounded, size: 20),
                 SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                      'الأذكار التي تضيفها هنا خاصة بك وتظهر بعلامة «ذكر خاص بك»، وهي منفصلة عن الأذكار الموثّقة.',
+                      tr('custom_azkar_16'),
                       style: TextStyle(fontSize: 13)),
                 ),
               ],
@@ -143,9 +144,9 @@ class CustomAzkarScreen extends StatelessWidget {
           ),
           Expanded(
             child: items.isEmpty
-                ? const EmptyState(
+                ? EmptyState(
                     icon: Icons.edit_note_rounded,
-                    text: 'أضف أدعيتك وأذكارك الخاصة لتقرأها وتظهر في الأذكار التلقائية')
+                    text: tr('custom_azkar_17'))
                 : ListView.separated(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
                     itemCount: items.length,
@@ -155,9 +156,9 @@ class CustomAzkarScreen extends StatelessWidget {
                       trailing: PopupMenuButton<String>(
                         onSelected: (v) =>
                             v == 'edit' ? _edit(context, items[i]) : _delete(context, items[i]),
-                        itemBuilder: (_) => const [
-                          PopupMenuItem(value: 'edit', child: Text('تعديل')),
-                          PopupMenuItem(value: 'delete', child: Text('حذف')),
+                        itemBuilder: (_) => [
+                          PopupMenuItem(value: 'edit', child: Text(tr('custom_azkar_18'))),
+                          PopupMenuItem(value: 'delete', child: Text(tr('custom_azkar_13'))),
                         ],
                       ),
                     ),

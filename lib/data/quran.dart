@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/arabic.dart';
+import '../l10n/lang.dart';
 
 /// The Quran text (Tanzil Uthmani 1.1, verbatim) laid out on the 604 pages of the
 /// Madinah mushaf. Built by tool/build_quran.py; loaded once, off the UI thread,
@@ -182,7 +183,7 @@ class Quran {
   }
 
   /// "سورة البقرة: ٢٥٥" style reference for an ayah.
-  String reference(int ayahId) => '${surahs[surahOf(ayahId) - 1].name}: ${arNum(ayahNumber(ayahId))}';
+  String reference(int ayahId) => '${surahs[surahOf(ayahId) - 1].title}: ${arNum(ayahNumber(ayahId))}';
 
   /// Verse text for copying/sharing: verse 1 without the basmala prefix.
   String shareText(int ayahId) {
@@ -237,6 +238,9 @@ class SurahInfo {
   final int ayahs;
   final bool meccan;
   final int firstAyahId;
+
+  /// Name in the app language (Arabic for Arabic-script languages, Latin otherwise).
+  String get title => surahTitle(number, name);
 }
 
 @immutable

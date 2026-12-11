@@ -11,6 +11,7 @@ import '../../state/quran_wird.dart';
 import '../../widgets/common.dart';
 import 'mushaf_reader.dart';
 import 'quran_search.dart';
+import '../../l10n/lang.dart';
 
 /// المصحف: three tabs — ورد القرآن (the khatma), الفهرس (surahs / juz), العلامات.
 class QuranScreen extends StatefulWidget {
@@ -31,10 +32,10 @@ class _QuranScreenState extends State<QuranScreen> {
       initialIndex: widget.initialTab,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('المصحف'),
+          title: Text(tr('more_5')),
           actions: [
             IconButton(
-              tooltip: 'البحث في القرآن',
+              tooltip: tr('quran_1'),
               icon: const Icon(Icons.search_rounded),
               onPressed: () async {
                 final q = await _quran;
@@ -43,17 +44,17 @@ class _QuranScreenState extends State<QuranScreen> {
               },
             ),
           ],
-          bottom: const TabBar(tabs: [
-            Tab(text: 'ورد القرآن'),
-            Tab(text: 'الفهرس'),
-            Tab(text: 'العلامات'),
+          bottom: TabBar(tabs: [
+            Tab(text: tr('home_3')),
+            Tab(text: tr('quran_2')),
+            Tab(text: tr('quran_3')),
           ]),
         ),
         body: FutureBuilder<Quran>(
           future: _quran,
           builder: (context, snap) {
             if (snap.hasError) {
-              return EmptyState(icon: Icons.error_outline_rounded, text: 'تعذّر تحميل المصحف');
+              return EmptyState(icon: Icons.error_outline_rounded, text: tr('quran_4'));
             }
             final q = snap.data;
             if (q == null) return const _Skeleton();
@@ -135,9 +136,9 @@ class _WirdSetupState extends State<_WirdSetup> {
     final pages = (KhatmaPlan.lastPage - startPage + 1) / days;
     if (startPage == 1 && 30 % days == 0) {
       final juz = 30 ~/ days;
-      return juz == 1 ? 'جزء واحد يوميًا' : '${arNum(juz)} أجزاء يوميًا';
+      return juz == 1 ? tr('quran_5') : tr('quran_6', [arNum(juz)]);
     }
-    return 'حوالي ${arNum(pages.ceil())} صفحة يوميًا';
+    return tr('quran_7', [arNum(pages.ceil())]);
   }
 
   Future<void> _customDays() async {
@@ -145,22 +146,22 @@ class _WirdSetupState extends State<_WirdSetup> {
     final v = await showDialog<int>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('عدد أيام الختمة'),
+        title: Text(tr('quran_8')),
         content: TextField(
           controller: ctrl,
           autofocus: true,
           keyboardType: TextInputType.number,
-          decoration: const InputDecoration(hintText: 'من ١ إلى ٣٦٥ يومًا'),
+          decoration: InputDecoration(hintText: tr('quran_9')),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('custom_azkar_9'))),
           FilledButton(
             onPressed: () {
               final n = int.tryParse(ctrl.text.trim().replaceAllMapped(
                   RegExp('[٠-٩]'), (m) => '${m[0]!.codeUnitAt(0) - 0x660}'));
               Navigator.pop(ctx, n);
             },
-            child: const Text('تم'),
+            child: Text(tr('quran_10')),
           ),
         ],
       ),
@@ -180,31 +181,31 @@ class _WirdSetupState extends State<_WirdSetup> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('ابدأ ختمة جديدة',
+              Text(tr('quran_11'),
                   style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800)),
               const SizedBox(height: 6),
               Text(
                 w.khatmas > 0
-                    ? 'أتممت ${arNum(w.khatmas)} ${w.khatmas == 1 ? 'ختمة' : 'ختمات'} بفضل الله. اختر مدة ختمتك القادمة.'
-                    : 'اختر في كم يومًا تريد أن تختم القرآن، ونقسّم لك وردًا يوميًا ونذكّرك به.',
+                    ? tr('quran_12', [arNum(w.khatmas), w.khatmas == 1 ? tr('quran_13') : tr('quran_14')])
+                    : tr('quran_15'),
                 style: const TextStyle(color: Colors.white70, height: 1.6),
               ),
             ],
           ),
         ),
-        const SectionTitle('مدة الختمة'),
+        SectionTitle(tr('quran_16')),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
             for (final d in _choices)
               ChoiceChip(
-                label: Text('${arNum(d)} يومًا'),
+                label: Text(tr('quran_17', [arNum(d)])),
                 selected: _days == d,
                 onSelected: (_) => setState(() => _days = d),
               ),
             ChoiceChip(
-              label: Text(_choices.contains(_days) ? 'مدة أخرى' : '${arNum(_days)} يومًا'),
+              label: Text(_choices.contains(_days) ? tr('quran_18') : tr('quran_17', [arNum(_days)])),
               selected: !_choices.contains(_days),
               onSelected: (_) => _customDays(),
             ),
@@ -215,32 +216,32 @@ class _WirdSetupState extends State<_WirdSetup> {
           child: ListTile(
             leading: Icon(Icons.menu_book_rounded, color: cs.primary),
             title: Text(_perDay(_days, startPage), style: const TextStyle(fontWeight: FontWeight.w700)),
-            subtitle: Text('تنتهي الختمة يوم ${gregorianDateText(DateTime.now().add(Duration(days: _days - 1)))}'),
+            subtitle: Text(tr('quran_19', [gregorianDateText(DateTime.now().add(Duration(days: _days - 1)))])),
           ),
         ),
         if (w.lastPage > 1) ...[
-          const SectionTitle('من أين تبدأ؟'),
+          SectionTitle(tr('quran_20')),
           Card(
             child: RadioGroup<bool>(
               groupValue: _fromCurrent,
               onChanged: (v) => setState(() => _fromCurrent = v ?? false),
               child: Column(
                 children: [
-                  const RadioListTile<bool>(
+                  RadioListTile<bool>(
                     value: false,
-                    title: Text('من أول المصحف (الفاتحة)'),
+                    title: Text(tr('quran_21')),
                   ),
                   RadioListTile<bool>(
                     value: true,
-                    title: Text('من حيث توقفت: صفحة ${arNum(w.lastPage)}'),
-                    subtitle: Text('سورة ${widget.quran.surahOfPage(w.lastPage).name}'),
+                    title: Text(tr('quran_22', [arNum(w.lastPage)])),
+                    subtitle: Text(tr('mushaf_reader_12', [widget.quran.surahOfPage(w.lastPage).title])),
                   ),
                 ],
               ),
             ),
           ),
         ],
-        const SectionTitle('التذكيرات'),
+        SectionTitle(tr('more_2')),
         _ReminderCard(),
         const SizedBox(height: 20),
         FilledButton.icon(
@@ -251,7 +252,7 @@ class _WirdSetupState extends State<_WirdSetup> {
             unawaited(NotificationService.instance.scheduleQuranWird(w));
           },
           icon: const Icon(Icons.play_arrow_rounded),
-          label: const Text('ابدأ الختمة', style: TextStyle(fontSize: 17)),
+          label: Text(tr('quran_23'), style: TextStyle(fontSize: 17)),
         ),
       ],
     );
@@ -268,7 +269,7 @@ class _ReminderCard extends StatelessWidget {
         children: [
           SwitchListTile(
             secondary: const Icon(Icons.notifications_active_rounded),
-            title: const Text('ذكّرني بورد القرآن'),
+            title: Text(tr('quran_24')),
             value: w.remind,
             onChanged: (v) async {
               await w.setReminder(on: v);
@@ -279,7 +280,7 @@ class _ReminderCard extends StatelessWidget {
           if (w.remind)
             ListTile(
               leading: const Icon(Icons.schedule_rounded),
-              title: const Text('وقت التذكير'),
+              title: Text(tr('quran_25')),
               trailing: Text(timeText(t), style: const TextStyle(fontWeight: FontWeight.w700)),
               onTap: () async {
                 final picked = await showTimePicker(
@@ -294,10 +295,10 @@ class _ReminderCard extends StatelessWidget {
           const Divider(height: 1),
           SwitchListTile(
             secondary: const Icon(Icons.wb_sunny_outlined),
-            title: const Text('سورة الكهف يوم الجمعة'),
+            title: Text(tr('quran_26')),
             subtitle: Text(w.kahf
-                ? 'كل جمعة الساعة ${timeText(DateTime(2000, 1, 1, w.kahfHour, w.kahfMinute))}'
-                : 'تذكير أسبوعي يفتح السورة مباشرة'),
+                ? tr('quran_27', [timeText(DateTime(2000, 1, 1, w.kahfHour, w.kahfMinute))])
+                : tr('quran_28')),
             value: w.kahf,
             onChanged: (v) async {
               await w.setKahf(on: v);
@@ -308,7 +309,7 @@ class _ReminderCard extends StatelessWidget {
           if (w.kahf)
             ListTile(
               leading: const Icon(Icons.schedule_rounded),
-              title: const Text('وقت تذكير الكهف'),
+              title: Text(tr('quran_29')),
               trailing: Text(timeText(DateTime(2000, 1, 1, w.kahfHour, w.kahfMinute)),
                   style: const TextStyle(fontWeight: FontWeight.w700)),
               onTap: () async {
@@ -337,8 +338,8 @@ class _ActiveWird extends StatelessWidget {
     final plan = w.plan!;
     final t = w.today()!;
     final cs = Theme.of(context).colorScheme;
-    final fromSurah = quran.surahOfPage(t.from).name;
-    final toSurah = quran.surahs[quran.surahOf(quran.pageLastAyah(t.to)) - 1].name;
+    final fromSurah = quran.surahOfPage(t.from).title;
+    final toSurah = quran.surahs[quran.surahOf(quran.pageLastAyah(t.to)) - 1].title;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
@@ -351,7 +352,7 @@ class _ActiveWird extends StatelessWidget {
                 size: 92,
                 color: AppColors.goldSoft,
                 track: Colors.white24,
-                child: Text('${arNum((t.khatmaRatio * 100).floor())}٪',
+                child: Text(tr('home_15', [arNum((t.khatmaRatio * 100).floor())]),
                     style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 18)),
               ),
               const SizedBox(width: 16),
@@ -359,12 +360,12 @@ class _ActiveWird extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('اليوم ${arNum(t.day)} من ${arNum(t.days)}',
+                    Text(tr('home_33', [arNum(t.day), arNum(t.days)]),
                         style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800)),
                     const SizedBox(height: 4),
-                    Text('قرأت ${arNum(t.progress)} من ${arNum(KhatmaPlan.lastPage)} صفحة',
+                    Text(tr('quran_30', [arNum(t.progress), arNum(KhatmaPlan.lastPage)]),
                         style: const TextStyle(color: Colors.white70)),
-                    Text('تنتهي ${gregorianDateText(plan.endDate)}',
+                    Text(tr('quran_31', [gregorianDateText(plan.endDate)]),
                         style: const TextStyle(color: Colors.white70)),
                   ],
                 ),
@@ -372,7 +373,7 @@ class _ActiveWird extends StatelessWidget {
             ],
           ),
         ),
-        const SectionTitle('ورد اليوم'),
+        SectionTitle(tr('quran_32')),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -385,9 +386,9 @@ class _ActiveWird extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('أتممت ورد اليوم',
+                            Text(tr('mushaf_reader_21'),
                                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
-                            Text('تقبّل الله منك. وردك القادم يبدأ من صفحة ${arNum(t.progress + 1)}'),
+                            Text(tr('quran_33', [arNum(t.progress + 1)])),
                           ],
                         ),
                       ),
@@ -396,13 +397,13 @@ class _ActiveWird extends StatelessWidget {
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text('من صفحة ${arNum(t.from)} إلى صفحة ${arNum(t.to)}',
+                      Text(tr('quran_34', [arNum(t.from), arNum(t.to)]),
                           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                       const SizedBox(height: 4),
                       Text(
                         fromSurah == toSurah
-                            ? 'سورة $fromSurah • ${arNum(t.pages)} صفحة'
-                            : 'من سورة $fromSurah إلى سورة $toSurah • ${arNum(t.pages)} صفحة',
+                            ? tr('quran_35', [fromSurah, arNum(t.pages)])
+                            : tr('quran_36', [fromSurah, toSurah, arNum(t.pages)]),
                         style: TextStyle(color: cs.onSurface.withValues(alpha: 0.7)),
                       ),
                       const SizedBox(height: 14),
@@ -413,7 +414,7 @@ class _ActiveWird extends StatelessWidget {
                           openMushaf(context, resume, wird: true);
                         },
                         icon: const Icon(Icons.auto_stories_rounded),
-                        label: Text(w.lastPage > t.from && w.lastPage <= t.to ? 'تابع ورد اليوم' : 'ابدأ ورد اليوم'),
+                        label: Text(w.lastPage > t.from && w.lastPage <= t.to ? tr('quran_37') : tr('quran_38')),
                       ),
                     ],
                   ),
@@ -428,10 +429,10 @@ class _ActiveWird extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('عليك ${arNum(t.behind)} صفحة من الأيام الماضية',
+                  Text(tr('quran_39', [arNum(t.behind)]),
                       style: const TextStyle(fontWeight: FontWeight.w800)),
                   const SizedBox(height: 4),
-                  const Text('يمكنك قراءتها مع ورد اليوم، أو توزيع الباقي على الأيام المتبقية مع الحفاظ على موعد الختم.'),
+                  Text(tr('quran_40')),
                   const SizedBox(height: 8),
                   Align(
                     alignment: AlignmentDirectional.centerStart,
@@ -439,10 +440,10 @@ class _ActiveWird extends StatelessWidget {
                       onPressed: () async {
                         await w.reschedule();
                         unawaited(NotificationService.instance.scheduleQuranWird(w));
-                        if (context.mounted) showSnack(context, 'تم توزيع الباقي على الأيام المتبقية');
+                        if (context.mounted) showSnack(context, tr('quran_41'));
                       },
                       icon: const Icon(Icons.event_repeat_rounded),
-                      label: const Text('إعادة توزيع الباقي'),
+                      label: Text(tr('quran_42')),
                     ),
                   ),
                 ],
@@ -453,14 +454,14 @@ class _ActiveWird extends StatelessWidget {
         const SizedBox(height: 8),
         Row(
           children: [
-            Expanded(child: _Stat(icon: Icons.local_fire_department_rounded, value: arNum(w.streak), label: 'أيام متتالية')),
+            Expanded(child: _Stat(icon: Icons.local_fire_department_rounded, value: arNum(w.streak), label: tr('quran_43'))),
             const SizedBox(width: 10),
-            Expanded(child: _Stat(icon: Icons.menu_book_rounded, value: arNum(w.pagesToday), label: 'صفحة اليوم')),
+            Expanded(child: _Stat(icon: Icons.menu_book_rounded, value: arNum(w.pagesToday), label: tr('quran_44'))),
             const SizedBox(width: 10),
-            Expanded(child: _Stat(icon: Icons.workspace_premium_rounded, value: arNum(w.khatmas), label: 'ختمات')),
+            Expanded(child: _Stat(icon: Icons.workspace_premium_rounded, value: arNum(w.khatmas), label: tr('quran_14'))),
           ],
         ),
-        const SectionTitle('التذكيرات'),
+        SectionTitle(tr('more_2')),
         _ReminderCard(),
         const SizedBox(height: 12),
         TextButton.icon(
@@ -468,11 +469,11 @@ class _ActiveWird extends StatelessWidget {
             final ok = await showDialog<bool>(
               context: context,
               builder: (ctx) => AlertDialog(
-                title: const Text('إنهاء الختمة الحالية؟'),
-                content: const Text('سيتم إيقاف الورد والتذكير. يبقى مكان قراءتك وعلاماتك كما هي.'),
+                title: Text(tr('quran_45')),
+                content: Text(tr('quran_46')),
                 actions: [
-                  TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('تراجع')),
-                  FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('إنهاء')),
+                  TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('quran_47'))),
+                  FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr('quran_48'))),
                 ],
               ),
             );
@@ -481,7 +482,7 @@ class _ActiveWird extends StatelessWidget {
             unawaited(NotificationService.instance.scheduleQuranWird(w));
           },
           icon: const Icon(Icons.stop_circle_outlined),
-          label: const Text('إنهاء الختمة'),
+          label: Text(tr('quran_49')),
         ),
       ],
     );
@@ -524,15 +525,16 @@ class _IndexTab extends StatefulWidget {
 class _IndexTabState extends State<_IndexTab> {
   bool _juz = false;
   String _query = '';
-  late final List<String> _normNames =
-      widget.quran.surahs.map((s) => normalizeArabic(s.name)).toList(growable: false);
+  late final List<String> _normNames = widget.quran.surahs
+      .map((s) => '${normalizeArabic(s.name)} ${surahLatin[s.number - 1].toLowerCase()}')
+      .toList(growable: false);
 
   @override
   Widget build(BuildContext context) {
     final q = widget.quran;
     final w = context.watch<QuranWirdController>();
     final cs = Theme.of(context).colorScheme;
-    final nq = normalizeArabic(_query);
+    final nq = normalizeArabic(_query).toLowerCase();
     final surahs = [
       for (var i = 0; i < q.surahs.length; i++)
         if (nq.isEmpty || _normNames[i].contains(nq) || '${i + 1}' == _query.trim()) q.surahs[i],
@@ -547,17 +549,17 @@ class _IndexTabState extends State<_IndexTab> {
               color: cs.primaryContainer,
               child: ListTile(
                 leading: Icon(Icons.auto_stories_rounded, color: cs.onPrimaryContainer),
-                title: const Text('متابعة القراءة', style: TextStyle(fontWeight: FontWeight.w800)),
-                subtitle: Text('صفحة ${arNum(w.lastPage)} • سورة ${q.surahOfPage(w.lastPage).name}'),
-                trailing: const Icon(Icons.chevron_left_rounded),
+                title: Text(tr('quran_50'), style: TextStyle(fontWeight: FontWeight.w800)),
+                subtitle: Text(tr('quran_51', [arNum(w.lastPage), q.surahOfPage(w.lastPage).title])),
+                trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () => openMushaf(context, w.lastPage),
               ),
             ),
             const SizedBox(height: 8),
             SegmentedButton<bool>(
-              segments: const [
-                ButtonSegment(value: false, label: Text('السور'), icon: Icon(Icons.list_rounded)),
-                ButtonSegment(value: true, label: Text('الأجزاء'), icon: Icon(Icons.layers_rounded)),
+              segments: [
+                ButtonSegment(value: false, label: Text(tr('quran_52')), icon: Icon(Icons.list_rounded)),
+                ButtonSegment(value: true, label: Text(tr('quran_53')), icon: Icon(Icons.layers_rounded)),
               ],
               selected: {_juz},
               onSelectionChanged: (s) => setState(() => _juz = s.first),
@@ -565,9 +567,9 @@ class _IndexTabState extends State<_IndexTab> {
             if (!_juz) ...[
               const SizedBox(height: 8),
               TextField(
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   prefixIcon: Icon(Icons.search_rounded),
-                  hintText: 'ابحث باسم السورة أو رقمها',
+                  hintText: tr('quran_54'),
                 ),
                 onChanged: (v) => setState(() => _query = v),
               ),
@@ -583,18 +585,18 @@ class _IndexTabState extends State<_IndexTab> {
               final s = q.surahOfPage(page);
               return ListTile(
                 leading: _Num(i + 1),
-                title: Text('الجزء ${arNum(i + 1)}', style: const TextStyle(fontWeight: FontWeight.w700)),
-                subtitle: Text('يبدأ من سورة ${s.name}'),
-                trailing: Text('ص ${arNum(page)}'),
+                title: Text(tr('mushaf_reader_26', [arNum(i + 1)]), style: const TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text(tr('quran_55', [s.title])),
+                trailing: Text(tr('quran_56', [arNum(page)])),
                 onTap: () => openMushaf(context, page),
               );
             },
           )
         else if (surahs.isEmpty)
-          const SliverToBoxAdapter(
+          SliverToBoxAdapter(
               child: Padding(
             padding: EdgeInsets.all(32),
-            child: Center(child: Text('لا توجد سورة بهذا الاسم')),
+            child: Center(child: Text(tr('quran_57'))),
           ))
         else
           SliverList.builder(
@@ -604,9 +606,9 @@ class _IndexTabState extends State<_IndexTab> {
               final page = q.surahStartPage(s.number);
               return ListTile(
                 leading: _Num(s.number),
-                title: Text('سورة ${s.name}', style: const TextStyle(fontWeight: FontWeight.w700)),
-                subtitle: Text('${s.meccan ? 'مكية' : 'مدنية'} • آياتها ${arNum(s.ayahs)}'),
-                trailing: Text('ص ${arNum(page)}'),
+                title: Text(tr('mushaf_reader_12', [s.title]), style: const TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text(tr('quran_58', [s.meccan ? tr('mushaf_reader_27') : tr('mushaf_reader_28'), arNum(s.ayahs)])),
+                trailing: Text(tr('quran_56', [arNum(page)])),
                 onTap: () => openMushaf(context, page),
               );
             },
@@ -648,16 +650,16 @@ class _BookmarksTab extends StatelessWidget {
     final pages = w.bookmarks.toList()..sort();
     final ayat = w.ayahMarks.toList()..sort();
     if (pages.isEmpty && ayat.isEmpty) {
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.bookmark_border_rounded,
-        text: 'لا توجد علامات بعد.\nاضغط مطوّلًا على أي آية لوضع علامة عليها، أو اضغط على الصفحة ثم أيقونة العلامة.',
+        text: tr('quran_59'),
       );
     }
     return ListView(
       padding: const EdgeInsets.symmetric(vertical: 8),
       children: [
         if (ayat.isNotEmpty) ...[
-          const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: SectionTitle('الآيات')),
+          Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: SectionTitle(tr('quran_60'))),
           for (final id in ayat)
             ListTile(
               leading: const Icon(Icons.format_quote_rounded, color: AppColors.gold),
@@ -665,9 +667,9 @@ class _BookmarksTab extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 17, height: 1.8)),
-              subtitle: Text('سورة ${quran.reference(id)} • ص ${arNum(quran.pageOf(id))}'),
+              subtitle: Text(tr('mushaf_reader_4', [quran.reference(id), arNum(quran.pageOf(id))])),
               trailing: IconButton(
-                tooltip: 'حذف العلامة',
+                tooltip: tr('quran_61'),
                 icon: const Icon(Icons.delete_outline_rounded),
                 onPressed: () => w.toggleAyahMark(id),
               ),
@@ -675,14 +677,14 @@ class _BookmarksTab extends StatelessWidget {
             ),
         ],
         if (pages.isNotEmpty) ...[
-          const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: SectionTitle('الصفحات')),
+          Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: SectionTitle(tr('quran_62'))),
           for (final p in pages)
             ListTile(
               leading: const Icon(Icons.bookmark_rounded, color: AppColors.gold),
-              title: Text('صفحة ${arNum(p)}', style: const TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: Text('سورة ${quran.surahOfPage(p).name} • الجزء ${arNum(quran.juzOfPage(p))}'),
+              title: Text(tr('quran_63', [arNum(p)]), style: const TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: Text(tr('quran_64', [quran.surahOfPage(p).title, arNum(quran.juzOfPage(p))])),
               trailing: IconButton(
-                tooltip: 'حذف العلامة',
+                tooltip: tr('quran_61'),
                 icon: const Icon(Icons.delete_outline_rounded),
                 onPressed: () => w.toggleBookmark(p),
               ),

@@ -1,29 +1,30 @@
 import 'package:adhan/adhan.dart';
 
 import '../state/settings.dart';
+import '../l10n/lang.dart';
 
-const prayerNames = {
-  'fajr': 'الفجر',
-  'sunrise': 'الشروق',
-  'dhuhr': 'الظهر',
-  'asr': 'العصر',
-  'maghrib': 'المغرب',
-  'isha': 'العشاء',
+Map<String, String> get prayerNames => {
+  'fajr': tr('ramadan_34'),
+  'sunrise': tr('prayer_service_1'),
+  'dhuhr': tr('prayer_service_2'),
+  'asr': tr('prayer_service_3'),
+  'maghrib': tr('ramadan_47'),
+  'isha': tr('ramadan_36'),
 };
 
-const calcMethods = {
-  'umm_al_qura': 'أم القرى (مكة المكرمة)',
-  'egyptian': 'الهيئة المصرية العامة للمساحة',
-  'muslim_world_league': 'رابطة العالم الإسلامي',
-  'karachi': 'جامعة العلوم الإسلامية بكراتشي',
-  'dubai': 'دبي',
-  'kuwait': 'الكويت',
-  'qatar': 'قطر',
-  'moon_sighting_committee': 'لجنة رؤية الهلال',
-  'north_america': 'أمريكا الشمالية (ISNA)',
-  'singapore': 'سنغافورة',
-  'turkey': 'تركيا',
-  'tehran': 'طهران',
+Map<String, String> get calcMethods => {
+  'umm_al_qura': tr('prayer_service_4'),
+  'egyptian': tr('prayer_service_5'),
+  'muslim_world_league': tr('prayer_service_6'),
+  'karachi': tr('prayer_service_7'),
+  'dubai': tr('prayer_service_8'),
+  'kuwait': tr('prayer_service_9'),
+  'qatar': tr('prayer_service_10'),
+  'moon_sighting_committee': tr('prayer_service_11'),
+  'north_america': tr('prayer_service_12'),
+  'singapore': tr('prayer_service_13'),
+  'turkey': tr('prayer_service_14'),
+  'tehran': tr('prayer_service_15'),
 };
 
 class PrayerSlot {

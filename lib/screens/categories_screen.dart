@@ -10,6 +10,7 @@ import 'favorites_screen.dart';
 import 'reader_screen.dart';
 import 'recents_screen.dart';
 import 'search_screen.dart';
+import '../l10n/lang.dart';
 
 class CategoriesScreen extends StatelessWidget {
   const CategoriesScreen({super.key});
@@ -21,7 +22,7 @@ class CategoriesScreen extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final counters = settings.countersFor(dayKey(DateTime.now()));
     return Scaffold(
-      appBar: AppBar(title: const Text('الأذكار')),
+      appBar: AppBar(title: Text(tr('app_7'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
@@ -40,7 +41,7 @@ class CategoriesScreen extends StatelessWidget {
                 children: [
                   Icon(Icons.search_rounded, color: cs.primary),
                   const SizedBox(width: 10),
-                  Text('ابحث في الأذكار والأدعية',
+                  Text(tr('categories_1'),
                       style: TextStyle(color: cs.onSurface.withValues(alpha: 0.55))),
                 ],
               ),
@@ -52,7 +53,7 @@ class CategoriesScreen extends StatelessWidget {
               Expanded(
                 child: _Pill(
                   icon: Icons.favorite_rounded,
-                  label: 'المفضلة',
+                  label: tr('categories_2'),
                   onTap: () => Navigator.push(context,
                       MaterialPageRoute(builder: (_) => const FavoritesScreen())),
                 ),
@@ -61,7 +62,7 @@ class CategoriesScreen extends StatelessWidget {
               Expanded(
                 child: _Pill(
                   icon: Icons.history_rounded,
-                  label: 'آخر ما قرأت',
+                  label: tr('categories_3'),
                   onTap: () => Navigator.push(context,
                       MaterialPageRoute(builder: (_) => const RecentsScreen())),
                 ),
@@ -70,14 +71,14 @@ class CategoriesScreen extends StatelessWidget {
               Expanded(
                 child: _Pill(
                   icon: Icons.edit_note_rounded,
-                  label: 'أذكاري',
+                  label: tr('categories_4'),
                   onTap: () => Navigator.push(context,
                       MaterialPageRoute(builder: (_) => const CustomAzkarScreen())),
                 ),
               ),
             ],
           ),
-          const SectionTitle('الأقسام'),
+          SectionTitle(tr('categories_5')),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
@@ -118,10 +119,10 @@ class CategoriesScreen extends StatelessWidget {
                           ],
                         ),
                         const Spacer(),
-                        Text(c.name,
+                        Text(c.title,
                             style: const TextStyle(
                                 fontSize: 15.5, fontWeight: FontWeight.w800)),
-                        Text('${arNum(c.count)} ذكر',
+                        Text(tr('auto_azkar_31', [arNum(c.count)]),
                             style: TextStyle(
                                 fontSize: 12,
                                 color: cs.onSurface.withValues(alpha: 0.6))),

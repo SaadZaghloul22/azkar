@@ -12,6 +12,7 @@ import '../state/quran_wird.dart';
 import '../state/ramadan.dart';
 import '../state/settings.dart';
 import 'prayer_service.dart';
+import '../l10n/lang.dart';
 
 /// Local notifications: daily reminders and prayer alerts. Works fully offline.
 class NotificationService {
@@ -24,19 +25,19 @@ class NotificationService {
   /// Payload of the notification that was tapped (e.g. "cat:morning").
   final ValueNotifier<String?> tappedPayload = ValueNotifier(null);
 
-  static const _reminderChannel = AndroidNotificationDetails(
+  static AndroidNotificationDetails get _reminderChannel => AndroidNotificationDetails(
     'reminders',
-    'تذكيرات الأذكار',
-    channelDescription: 'تذكير بأذكار الصباح والمساء والنوم والورد اليومي',
+    tr('notifications_1'),
+    channelDescription: tr('notifications_2'),
     importance: Importance.high,
     priority: Priority.high,
     color: Color(0xFF0E6B4E),
   );
 
-  static const _prayerChannel = AndroidNotificationDetails(
+  static AndroidNotificationDetails get _prayerChannel => AndroidNotificationDetails(
     'prayer_times',
-    'تنبيهات الصلاة',
-    channelDescription: 'تنبيه عند دخول وقت الصلاة',
+    tr('notifications_3'),
+    channelDescription: tr('notifications_4'),
     importance: Importance.high,
     priority: Priority.high,
     color: Color(0xFF0E6B4E),
@@ -48,8 +49,8 @@ class NotificationService {
   /// whole recording; swiping it away or "إيقاف الأذان" stops it.
   static AndroidNotificationDetails adhanDetails(String voice) => AndroidNotificationDetails(
         'adhan_${voice}_v1',
-        'الأذان - ${adhanVoices[voice]?.name ?? voice}',
-        channelDescription: 'رفع الأذان بصوت كامل عند دخول وقت الصلاة',
+        tr('notifications_5', [adhanVoices[voice]?.name ?? voice]),
+        channelDescription: tr('notifications_6'),
         importance: Importance.max,
         priority: Priority.max,
         color: const Color(0xFF0E6B4E),
@@ -60,8 +61,8 @@ class NotificationService {
         enableVibration: true,
         visibility: NotificationVisibility.public,
         timeoutAfter: 4 * 60 * 1000,
-        actions: const [
-          AndroidNotificationAction('stop_adhan', 'إيقاف الأذان', cancelNotification: true),
+        actions: [
+          AndroidNotificationAction('stop_adhan', tr('notifications_7'), cancelNotification: true),
         ],
       );
 
@@ -88,20 +89,20 @@ class NotificationService {
       String body;
       if (i == 0 && today != null) {
         if (today.done) continue;
-        body = 'وردك اليوم: من صفحة ${arNum(today.from)} إلى ${arNum(today.to)}';
+        body = tr('notifications_8', [arNum(today.from), arNum(today.to)]);
       } else {
-        body = 'وردك اليوم: من صفحة ${arNum(plan.dayStart(day))} إلى ${arNum(plan.dayEnd(day))}';
+        body = tr('notifications_8', [arNum(plan.dayStart(day)), arNum(plan.dayEnd(day))]);
       }
       await plugin.zonedSchedule(
         id: 4000 + i,
-        title: 'ورد القرآن • اليوم ${arNum(day + 1)} من ${arNum(plan.days)}',
+        title: tr('notifications_9', [arNum(day + 1), arNum(plan.days)]),
         body: body,
         scheduledDate: at,
-        notificationDetails: const NotificationDetails(
+        notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             'quran_wird',
-            'ورد القرآن',
-            channelDescription: 'تذكير يومي بورد القرآن',
+            tr('home_3'),
+            channelDescription: tr('notifications_10'),
             importance: Importance.high,
             priority: Priority.high,
             color: Color(0xFF0E6B4E),
@@ -126,14 +127,14 @@ class NotificationService {
     }
     await plugin.zonedSchedule(
       id: 4100,
-      title: 'يوم الجمعة: سورة الكهف',
-      body: '«من قرأ سورة الكهف يوم الجمعة أضاء له من النور ما بين الجمعتين». وأكثروا من الصلاة على النبي ﷺ',
+      title: tr('notifications_11'),
+      body: tr('notifications_12'),
       scheduledDate: at,
-      notificationDetails: const NotificationDetails(
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           'quran_kahf',
-          'سورة الكهف يوم الجمعة',
-          channelDescription: 'تذكير أسبوعي بقراءة سورة الكهف يوم الجمعة',
+          tr('quran_26'),
+          channelDescription: tr('notifications_13'),
           importance: Importance.high,
           priority: Priority.high,
           color: Color(0xFF0E6B4E),
@@ -161,11 +162,11 @@ class NotificationService {
     final info = r.info(now);
     final exact = await canExact();
     final mode = exact ? AndroidScheduleMode.exactAllowWhileIdle : AndroidScheduleMode.inexactAllowWhileIdle;
-    const details = NotificationDetails(
+    final details = NotificationDetails(
       android: AndroidNotificationDetails(
         'ramadan',
-        'رمضان',
-        channelDescription: 'تذكير السحور والإفطار في رمضان',
+        tr('arabic_9'),
+        channelDescription: tr('notifications_14'),
         importance: Importance.high,
         priority: Priority.high,
         color: Color(0xFF0E6B4E),
@@ -190,8 +191,8 @@ class NotificationService {
       final eve = info.start.subtract(const Duration(days: 1));
       final maghrib = PrayerService.timesFor(prayer, eve)?.firstWhere((s) => s.key == 'maghrib').time;
       if (maghrib != null) {
-        await at(4220, maghrib, 'الليلة أول ليالي رمضان',
-            'اللهم أهلّه علينا باليُمن والإيمان، والسلامة والإسلام، ربي وربك الله. مبارك عليكم الشهر');
+        await at(4220, maghrib, tr('notifications_15'),
+            tr('notifications_16'));
       }
     }
     // Next 8 days of Ramadan (re-scheduled each time the app starts).
@@ -205,12 +206,12 @@ class NotificationService {
       final maghrib = times.firstWhere((s) => s.key == 'maghrib').time;
       if (r.suhoor) {
         await at(4200 + i * 2, fajr.subtract(Duration(minutes: r.suhoorMinutes)),
-            'السحور • ${arNum(n)} رمضان',
-            'باقي ${arNum(r.suhoorMinutes)} دقيقة على أذان الفجر (${timeText(fajr)}). «تسحّروا فإن في السحور بركة»');
+            tr('notifications_17', [arNum(n)]),
+            tr('notifications_18', [arNum(r.suhoorMinutes), timeText(fajr)]));
       }
       if (r.iftar) {
-        await at(4201 + i * 2, maghrib, 'حان موعد الإفطار • ${arNum(n)} رمضان',
-            'ذهب الظمأ، وابتلّت العروق، وثبت الأجر إن شاء الله');
+        await at(4201 + i * 2, maghrib, tr('notifications_19', [arNum(n)]),
+            tr('notifications_20'));
       }
     }
   }
@@ -220,8 +221,8 @@ class NotificationService {
     await init();
     await plugin.show(
       id: 97,
-      title: 'تجربة الأذان',
-      body: 'هكذا سيُرفع الأذان عند دخول وقت الصلاة',
+      title: tr('notifications_21'),
+      body: tr('notifications_22'),
       notificationDetails: NotificationDetails(android: adhanDetails(voice)),
       payload: 'prayer',
     );
@@ -293,19 +294,19 @@ class NotificationService {
       String payload;
       switch (r.key) {
         case 'morning':
-          body = 'حان وقت أذكار الصباح، حصّن يومك بذكر الله';
+          body = tr('notifications_23');
           payload = 'cat:morning';
         case 'evening':
-          body = 'حان وقت أذكار المساء';
+          body = tr('notifications_24');
           payload = 'cat:evening';
         case 'sleep':
-          body = 'لا تنسَ أذكار النوم قبل أن تنام';
+          body = tr('notifications_25');
           payload = 'cat:sleep';
         case 'istighfar':
           body = 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ';
           payload = 'tasbih';
         case 'wird':
-          body = 'أكمل وردك اليومي من الأذكار';
+          body = tr('notifications_26');
           payload = 'home';
         default:
           final pool = randomPool.where((z) => z.content.length < 220).toList();
@@ -359,10 +360,10 @@ class NotificationService {
         final useAdhan = c.adhanFor(s.key);
         await plugin.zonedSchedule(
           id: 1000 + d * 10 + p,
-          title: s.key == 'sunrise' ? 'وقت الشروق' : 'حان الآن وقت صلاة ${s.name}',
+          title: s.key == 'sunrise' ? tr('notifications_27') : tr('notifications_28', [s.name]),
           body: s.key == 'sunrise'
-              ? 'انتهى وقت صلاة الفجر'
-              : 'قال ﷺ: «أحب الأعمال إلى الله الصلاة على وقتها»',
+              ? tr('notifications_29')
+              : tr('notifications_30'),
           scheduledDate: tz.TZDateTime.from(s.time, tz.local),
           notificationDetails: NotificationDetails(
             android: useAdhan ? adhanDetails(c.voiceFor(s.key)) : _prayerChannel,
@@ -383,10 +384,10 @@ class NotificationService {
     final exact = await canExact();
     await plugin.zonedSchedule(
       id: 98,
-      title: 'تذكير تجريبي',
-      body: 'وصلك هذا التذكير، إذن التذكيرات تعمل على هاتفك بإذن الله',
+      title: tr('notifications_31'),
+      body: tr('notifications_32'),
       scheduledDate: tz.TZDateTime.now(tz.local).add(after),
-      notificationDetails: const NotificationDetails(android: _reminderChannel),
+      notificationDetails: NotificationDetails(android: _reminderChannel),
       androidScheduleMode:
           exact ? AndroidScheduleMode.exactAllowWhileIdle : AndroidScheduleMode.inexactAllowWhileIdle,
       payload: 'home',

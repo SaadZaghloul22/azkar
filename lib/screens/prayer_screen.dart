@@ -13,6 +13,7 @@ import '../state/settings.dart';
 import '../widgets/common.dart';
 import 'adhan_screen.dart';
 import 'qibla_screen.dart';
+import '../l10n/lang.dart';
 
 const _prayerIcons = {
   'fajr': Icons.wb_twilight_rounded,
@@ -53,12 +54,12 @@ class _PrayerScreenState extends State<PrayerScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         icon: const Icon(Icons.location_on_rounded),
-        title: const Text('استخدام موقعك'),
-        content: const Text(
-            'نحتاج موقعك التقريبي لحساب مواقيت الصلاة واتجاه القبلة بدقة.\n\nيُحفظ الموقع على جهازك فقط ولا يُرسل إلى أي جهة.'),
+        title: Text(tr('prayer_1')),
+        content: Text(
+            tr('prayer_2')),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('ليس الآن')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('موافق')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('prayer_3'))),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr('prayer_4'))),
         ],
       ),
     );
@@ -76,7 +77,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
     final s = context.read<SettingsController>();
     await s.setPrayer(s.prayer.copyWith(lat: fix.lat, lng: fix.lng));
     if (mounted) await context.read<AppState>().syncPrayerAlerts();
-    if (mounted) showSnack(context, 'تم تحديث الموقع');
+    if (mounted) showSnack(context, tr('prayer_5'));
   }
 
   Future<void> _toggleAlert(String key, bool v) async {
@@ -84,20 +85,20 @@ class _PrayerScreenState extends State<PrayerScreen> {
     if (v) {
       final granted = await NotificationService.instance.requestPermission();
       if (!granted && mounted) {
-        showSnack(context, 'اسمح بالإشعارات من إعدادات الهاتف لتصلك التنبيهات');
+        showSnack(context, tr('prayer_6'));
       }
       final exact = await NotificationService.instance.canExact();
       if (!exact && mounted) {
         final go = await showDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
-            title: const Text('تنبيه في الوقت بالضبط'),
-            content: const Text(
-                'لكي يصلك التنبيه عند دخول الوقت تمامًا، اسمح للتطبيق بـ«المنبّهات والتذكيرات» من الإعدادات. بدون ذلك قد يتأخر التنبيه بضع دقائق.'),
+            title: Text(tr('prayer_7')),
+            content: Text(
+                tr('prayer_8')),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('لاحقًا')),
+              TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('app_4'))),
               FilledButton(
-                  onPressed: () => Navigator.pop(ctx, true), child: const Text('فتح الإعدادات')),
+                  onPressed: () => Navigator.pop(ctx, true), child: Text(tr('prayer_9'))),
             ],
           ),
         );
@@ -117,17 +118,17 @@ class _PrayerScreenState extends State<PrayerScreen> {
     final next = PrayerService.next(c, _now);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('مواقيت الصلاة'),
+        title: Text(tr('prayer_10')),
         actions: [
           IconButton(
-            tooltip: 'اتجاه القبلة',
+            tooltip: tr('more_8'),
             icon: const Icon(Icons.explore_rounded),
             onPressed: () => Navigator.push(
                 context, MaterialPageRoute(builder: (_) => const QiblaScreen())),
           ),
           if (c.hasLocation)
             IconButton(
-              tooltip: 'إعدادات المواقيت',
+              tooltip: tr('prayer_11'),
               icon: const Icon(Icons.tune_rounded),
               onPressed: () => showModalBottomSheet<void>(
                 context: context,
@@ -141,7 +142,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
       body: slots == null
           ? EmptyState(
               icon: Icons.location_searching_rounded,
-              text: 'حدّد موقعك لحساب مواقيت الصلاة حسب مدينتك',
+              text: tr('prayer_12'),
               action: FilledButton.icon(
                 onPressed: _locating ? null : _locate,
                 icon: _locating
@@ -150,7 +151,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
                         height: 18,
                         child: CircularProgressIndicator(strokeWidth: 2))
                     : const Icon(Icons.my_location_rounded),
-                label: const Text('تحديد موقعي'),
+                label: Text(tr('onboarding_15')),
               ),
             )
           : ListView(
@@ -160,7 +161,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
                   HeroCard(
                     child: Column(
                       children: [
-                        Text('الصلاة القادمة',
+                        Text(tr('prayer_13'),
                             style: TextStyle(color: Colors.white.withValues(alpha: 0.8))),
                         Text(next.name,
                             style: const TextStyle(
@@ -208,29 +209,29 @@ class _PrayerScreenState extends State<PrayerScreen> {
                 Card(
                   child: ListTile(
                     leading: Icon(Icons.mosque_rounded, color: cs.primary),
-                    title: const Text('الأذان', style: TextStyle(fontWeight: FontWeight.w700)),
+                    title: Text(tr('adhan_4'), style: TextStyle(fontWeight: FontWeight.w700)),
                     subtitle: Text(
-                        '${adhanVoices[c.muezzin]?.name ?? ''} • الفجر: ${adhanVoices[c.fajrMuezzin]?.name ?? ''}'),
-                    trailing: const Icon(Icons.chevron_left_rounded),
+                        tr('prayer_14', [adhanVoices[c.muezzin]?.name ?? '', adhanVoices[c.fajrMuezzin]?.name ?? ''])),
+                    trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => Navigator.push(
                         context, MaterialPageRoute(builder: (_) => const AdhanScreen())),
                   ),
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'طريقة الحساب: ${calcMethods[c.method] ?? c.method}${c.hanafi ? ' • العصر: حنفي' : ''}',
+                  tr('prayer_15', [calcMethods[c.method] ?? c.method, c.hanafi ? tr('prayer_16') : '']),
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 12, color: cs.onSurface.withValues(alpha: 0.6)),
                 ),
                 Text(
-                  'الموقع: ${arNum(c.lat!.toStringAsFixed(3))}، ${arNum(c.lng!.toStringAsFixed(3))}',
+                  tr('prayer_17', [arNum(c.lat!.toStringAsFixed(3)), arNum(c.lng!.toStringAsFixed(3))]),
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 12, color: cs.onSurface.withValues(alpha: 0.6)),
                 ),
                 TextButton.icon(
                   onPressed: _locating ? null : _locate,
                   icon: const Icon(Icons.my_location_rounded, size: 18),
-                  label: const Text('تحديث الموقع'),
+                  label: Text(tr('prayer_18')),
                 ),
               ],
             ),
@@ -266,7 +267,7 @@ class _PrayerRow extends StatelessWidget {
             style: TextStyle(
                 fontWeight: isNext ? FontWeight.w800 : FontWeight.w600,
                 color: passed && !isNext ? cs.onSurface.withValues(alpha: 0.5) : null)),
-        subtitle: isNext ? const Text('القادمة') : null,
+        subtitle: isNext ? Text(tr('prayer_19')) : null,
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -276,7 +277,7 @@ class _PrayerRow extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     color: passed && !isNext ? cs.onSurface.withValues(alpha: 0.5) : null)),
             IconButton(
-              tooltip: alert ? 'إيقاف التنبيه' : 'تفعيل التنبيه',
+              tooltip: alert ? tr('prayer_20') : tr('prayer_21'),
               onPressed: () => onAlert(!alert),
               icon: Icon(
                 !alert
@@ -312,15 +313,15 @@ class _PrayerSettingsSheet extends StatelessWidget {
         controller: scroll,
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
         children: [
-          const Text('إعدادات المواقيت',
+          Text(tr('prayer_11'),
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
             initialValue: c.method,
             isExpanded: true,
-            decoration: const InputDecoration(
-                labelText: 'طريقة الحساب', border: OutlineInputBorder()),
+            decoration: InputDecoration(
+                labelText: tr('prayer_22'), border: OutlineInputBorder()),
             items: [
               for (final e in calcMethods.entries)
                 DropdownMenuItem(value: e.key, child: Text(e.value)),
@@ -329,15 +330,15 @@ class _PrayerSettingsSheet extends StatelessWidget {
           ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('حساب العصر على المذهب الحنفي'),
-            subtitle: const Text('الافتراضي: الجمهور (الشافعي والمالكي والحنبلي)'),
+            title: Text(tr('prayer_23')),
+            subtitle: Text(tr('prayer_24')),
             value: c.hanafi,
             onChanged: (v) => save(c.copyWith(hanafi: v)),
           ),
           const Divider(),
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(vertical: 8),
-            child: Text('تعديل يدوي بالدقائق',
+            child: Text(tr('prayer_25'),
                 style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
           ),
           for (final key in PrayerConfig.prayers)
@@ -365,7 +366,7 @@ class _PrayerSettingsSheet extends StatelessWidget {
             ),
           TextButton(
             onPressed: () => save(c.copyWith(offsets: {})),
-            child: const Text('إعادة الضبط'),
+            child: Text(tr('prayer_26')),
           ),
         ],
       ),

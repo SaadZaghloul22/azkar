@@ -9,6 +9,7 @@ import '../state/app_state.dart';
 import '../state/settings.dart';
 import '../widgets/common.dart';
 import 'onboarding_screen.dart';
+import '../l10n/lang.dart';
 
 /// Opening screen: logo, app name and a short zekr for two seconds.
 class SplashScreen extends StatefulWidget {
@@ -105,10 +106,10 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     ),
                   ),
                   const SizedBox(height: 22),
-                  const Text('أذكار المسلم',
+                  Text(tr('app_1'),
                       style: TextStyle(
                           color: Colors.white, fontSize: 30, fontWeight: FontWeight.w800)),
-                  const Text('حصّن يومك بذكر الله',
+                  Text(tr('splash_1'),
                       style: TextStyle(color: AppColors.goldSoft, fontSize: 15)),
                   const Spacer(flex: 2),
                   Padding(
@@ -124,6 +125,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                       child: Text(
                         _zekr,
                         textAlign: TextAlign.center,
+                        textDirection: TextDirection.rtl,
                         style: const TextStyle(
                             fontFamily: 'Amiri', fontSize: 22, height: 1.9, color: Colors.white),
                       ),

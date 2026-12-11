@@ -20,6 +20,7 @@ void main() {
   testWidgets('floating azkar demo', (tester) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.clear();
+    await prefs.setString('app_lang', 'ar'); // the walkthrough checks Arabic texts
     await prefs.setBool('onboarded', true);
     app.main();
     await wait(tester, 5000);

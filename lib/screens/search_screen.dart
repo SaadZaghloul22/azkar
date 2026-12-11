@@ -7,6 +7,7 @@ import '../data/models.dart';
 import '../state/app_state.dart';
 import '../widgets/common.dart';
 import '../widgets/zekr_tile.dart';
+import '../l10n/lang.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -42,7 +43,18 @@ class _SearchScreenState extends State<SearchScreen> {
       });
       return;
     }
-    final r = await context.read<AppState>().db.search(q, categoryId: _category);
+    final state = context.read<AppState>();
+    final r = await state.db.search(q, categoryId: _category);
+    // Readers of other languages can also search the meanings and transliterations.
+    if (!Lang.isAr && q.isNotEmpty) {
+      final lq = q.toLowerCase();
+      final seen = {for (final z in r) z.id};
+      for (final z in state.allAzkar) {
+        if (seen.contains(z.id)) continue;
+        if (_category != null && z.categoryId != _category) continue;
+        if (ContentTr.searchText(z).contains(lq)) r.add(z);
+      }
+    }
     if (mounted) {
       setState(() {
         _results = r;
@@ -62,8 +74,8 @@ class _SearchScreenState extends State<SearchScreen> {
           autofocus: true,
           onChanged: _onChanged,
           textInputAction: TextInputAction.search,
-          decoration: const InputDecoration(
-            hintText: 'اكتب كلمة من الذكر…',
+          decoration: InputDecoration(
+            hintText: tr('search_1'),
             border: InputBorder.none,
           ),
         ),
@@ -89,7 +101,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: ChoiceChip(
-                    label: const Text('الكل'),
+                    label: Text(tr('search_2')),
                     selected: _category == null,
                     onSelected: (_) {
                       setState(() => _category = null);
@@ -101,7 +113,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 4),
                     child: ChoiceChip(
-                      label: Text(c.name),
+                      label: Text(c.title),
                       selected: _category == c.id,
                       onSelected: (_) {
                         setState(() => _category = c.id);
@@ -114,11 +126,11 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
           Expanded(
             child: !_searched
-                ? const EmptyState(
+                ? EmptyState(
                     icon: Icons.search_rounded,
-                    text: 'ابحث بكلمة من الذكر أو اختر قسمًا.\nالبحث يتجاهل التشكيل.')
+                    text: tr('search_3'))
                 : _results.isEmpty
-                    ? const EmptyState(icon: Icons.search_off_rounded, text: 'لا توجد نتائج')
+                    ? EmptyState(icon: Icons.search_off_rounded, text: tr('quran_search_2'))
                     : ListView.separated(
                         padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
                         itemCount: _results.length,

@@ -19,6 +19,7 @@ import 'quran/quran_screen.dart';
 import 'ramadan_screen.dart';
 import 'reader_screen.dart';
 import 'share_screen.dart';
+import '../l10n/lang.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -34,15 +35,15 @@ class HomeScreen extends StatelessWidget {
         children: [
           const _Header(),
           if (zod != null) ...[
-            const SectionTitle('ذكر اليوم'),
+            SectionTitle(tr('home_1')),
             _ZekrOfDayCard(zekr: zod),
           ],
-          const SectionTitle('وردك اليومي'),
+          SectionTitle(tr('home_2')),
           _ProgressCard(progress: state.today),
           const _RamadanCard(),
-          const SectionTitle('ورد القرآن'),
+          SectionTitle(tr('home_3')),
           const _QuranWirdCard(),
-          const SectionTitle('وصول سريع'),
+          SectionTitle(tr('home_4')),
           const _QuickGrid(),
         ],
       ),
@@ -76,9 +77,9 @@ class _HeaderState extends State<_Header> {
 
   String get _greeting {
     final h = _now.hour;
-    if (h >= 4 && h < 12) return 'صباح الخير';
-    if (h >= 12 && h < 17) return 'طاب يومك';
-    return 'مساء الخير';
+    if (h >= 4 && h < 12) return tr('home_5');
+    if (h >= 12 && h < 17) return tr('home_6');
+    return tr('home_7');
   }
 
   @override
@@ -95,7 +96,7 @@ class _HeaderState extends State<_Header> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('السلام عليكم ورحمة الله',
+                    Text(tr('home_8'),
                         style: TextStyle(color: AppColors.goldSoft, fontSize: 13)),
                     Text(_greeting,
                         style: const TextStyle(
@@ -138,16 +139,16 @@ class _HeaderState extends State<_Header> {
                 borderRadius: BorderRadius.circular(16),
               ),
               child: next == null
-                  ? const Row(
+                  ? Row(
                       children: [
                         Icon(Icons.location_on_rounded, color: AppColors.goldSoft),
                         SizedBox(width: 10),
                         Expanded(
-                          child: Text('حدّد موقعك لعرض مواقيت الصلاة',
+                          child: Text(tr('home_9'),
                               style: TextStyle(
                                   color: Colors.white, fontWeight: FontWeight.w600)),
                         ),
-                        Icon(Icons.chevron_left_rounded, color: Colors.white70),
+                        Icon(Icons.chevron_right_rounded, color: Colors.white70),
                       ],
                     )
                   : Row(
@@ -159,7 +160,7 @@ class _HeaderState extends State<_Header> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('الصلاة القادمة: ${next.name}',
+                              Text(tr('home_10', [next.name]),
                                   style: const TextStyle(
                                       color: Colors.white,
                                       fontWeight: FontWeight.w700,
@@ -174,7 +175,7 @@ class _HeaderState extends State<_Header> {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            Text('متبقٍ',
+                            Text(tr('home_11'),
                                 style: TextStyle(
                                     color: Colors.white.withValues(alpha: 0.7),
                                     fontSize: 11)),
@@ -219,7 +220,7 @@ class _ZekrOfDayCard extends StatelessWidget {
                   Icon(Icons.format_quote_rounded, color: cs.secondary),
                   const SizedBox(width: 6),
                   Expanded(
-                    child: Text(zekr.title,
+                    child: Text(zekr.displayTitle,
                         style: TextStyle(
                             color: cs.primary,
                             fontWeight: FontWeight.w700,
@@ -230,11 +231,19 @@ class _ZekrOfDayCard extends StatelessWidget {
               const SizedBox(height: 6),
               Text(zekr.content,
                   textAlign: TextAlign.center,
+                  textDirection: TextDirection.rtl,
                   style: azkarTextStyle(context, size: 22)),
-              if (zekr.source != null)
+              if (ContentTr.meaning(zekr) != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
-                  child: Text(zekr.source!,
+                  child: Text(ContentTr.meaning(zekr)!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 14, height: 1.5)),
+                ),
+              if (ContentTr.source(zekr) != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(ContentTr.source(zekr)!,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                           fontSize: 12, color: cs.onSurface.withValues(alpha: 0.55))),
@@ -243,13 +252,13 @@ class _ZekrOfDayCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   IconButton(
-                    tooltip: fav ? 'إزالة من المفضلة' : 'إضافة للمفضلة',
+                    tooltip: fav ? tr('home_12') : tr('home_13'),
                     onPressed: () => state.toggleFavorite(zekr.id),
                     icon: Icon(fav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
                         color: fav ? Colors.redAccent : cs.primary),
                   ),
                   IconButton(
-                    tooltip: 'مشاركة كصورة',
+                    tooltip: tr('home_14'),
                     onPressed: () => Navigator.push(context,
                         MaterialPageRoute(builder: (_) => ShareScreen(zekr: zekr))),
                     icon: Icon(Icons.ios_share_rounded, color: cs.primary),
@@ -294,7 +303,7 @@ class _ProgressCard extends StatelessWidget {
               value: progress.ratio,
               size: 76,
               stroke: 8,
-              child: Text('${arNum(pct)}٪',
+              child: Text(tr('home_15', [arNum(pct)]),
                   style: TextStyle(
                       fontSize: 17, fontWeight: FontWeight.w800, color: cs.primary)),
             ),
@@ -304,11 +313,11 @@ class _ProgressCard extends StatelessWidget {
                 spacing: 12,
                 runSpacing: 8,
                 children: [
-                  item('الصباح', progress.morning),
-                  item('المساء', progress.evening),
-                  item('النوم', progress.sleep),
+                  item(tr('home_16'), progress.morning),
+                  item(tr('home_17'), progress.evening),
+                  item(tr('home_18'), progress.sleep),
                   item(
-                      'تسبيح ${arNum(progress.totalTasbeeh.clamp(0, DailyProgress.tasbeehGoal))}/${arNum(DailyProgress.tasbeehGoal)}',
+                      tr('home_19', [arNum(progress.totalTasbeeh.clamp(0, DailyProgress.tasbeehGoal)), arNum(DailyProgress.tasbeehGoal)]),
                       progress.totalTasbeeh >= DailyProgress.tasbeehGoal),
                 ],
               ),
@@ -339,8 +348,8 @@ class _QuickGrid extends StatelessWidget {
           children: [
             Expanded(
               child: _BigTile(
-                title: 'أذكار الصباح',
-                subtitle: state.today.morning ? 'تمّت اليوم ✓' : 'بعد الفجر حتى الشروق',
+                title: tr('home_20'),
+                subtitle: state.today.morning ? tr('home_21') : tr('home_22'),
                 icon: Icons.wb_sunny_rounded,
                 colors: const [Color(0xFFE9B949), Color(0xFFC98A1B)],
                 onTap: () => openCat('morning'),
@@ -349,8 +358,8 @@ class _QuickGrid extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: _BigTile(
-                title: 'أذكار المساء',
-                subtitle: state.today.evening ? 'تمّت اليوم ✓' : 'بعد العصر حتى المغرب',
+                title: tr('home_23'),
+                subtitle: state.today.evening ? tr('home_21') : tr('home_24'),
                 icon: Icons.nights_stay_rounded,
                 colors: const [Color(0xFF2F5E8C), Color(0xFF1C3A5E)],
                 onTap: () => openCat('evening'),
@@ -363,14 +372,14 @@ class _QuickGrid extends StatelessWidget {
           children: [
             Expanded(
               child: _SmallTile(
-                  label: 'المسبحة',
+                  label: tr('app_8'),
                   icon: Icons.radio_button_checked_rounded,
                   onTap: () => HomeShell.tab.value = 2),
             ),
             const SizedBox(width: 10),
             Expanded(
               child: _SmallTile(
-                  label: 'المفضلة',
+                  label: tr('categories_2'),
                   icon: Icons.favorite_rounded,
                   onTap: () => Navigator.push(context,
                       MaterialPageRoute(builder: (_) => const FavoritesScreen()))),
@@ -378,7 +387,7 @@ class _QuickGrid extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: _SmallTile(
-                  label: 'الأذكار التلقائية',
+                  label: tr('auto_azkar_5'),
                   icon: Icons.picture_in_picture_alt_rounded,
                   onTap: () => Navigator.push(context,
                       MaterialPageRoute(builder: (_) => const AutoAzkarScreen()))),
@@ -390,21 +399,21 @@ class _QuickGrid extends StatelessWidget {
           children: [
             Expanded(
               child: _SmallTile(
-                  label: 'أذكار النوم',
+                  label: tr('home_25'),
                   icon: Icons.bedtime_rounded,
                   onTap: () => openCat('sleep')),
             ),
             const SizedBox(width: 10),
             Expanded(
               child: _SmallTile(
-                  label: 'بعد الصلاة',
+                  label: tr('home_26'),
                   icon: Icons.mosque_rounded,
                   onTap: () => openCat('after_prayer')),
             ),
             const SizedBox(width: 10),
             Expanded(
               child: _SmallTile(
-                  label: 'جميع الأذكار',
+                  label: tr('home_27'),
                   icon: Icons.menu_book_rounded,
                   onTap: () => HomeShell.tab.value = 1),
             ),
@@ -523,9 +532,9 @@ class _QuranWirdCard extends StatelessWidget {
             backgroundColor: cs.primary.withValues(alpha: 0.1),
             child: Icon(Icons.auto_stories_rounded, color: cs.primary),
           ),
-          title: const Text('ابدأ ختمة القرآن', style: TextStyle(fontWeight: FontWeight.w800)),
-          subtitle: const Text('حدّد مدة الختمة ونقسّم لك وردًا يوميًا مع تذكير'),
-          trailing: const Icon(Icons.chevron_left_rounded),
+          title: Text(tr('home_28'), style: TextStyle(fontWeight: FontWeight.w800)),
+          subtitle: Text(tr('home_29')),
+          trailing: const Icon(Icons.chevron_right_rounded),
           onTap: openTab,
         ),
       );
@@ -541,7 +550,7 @@ class _QuranWirdCard extends StatelessWidget {
               ProgressRing(
                 value: t.khatmaRatio,
                 size: 58,
-                child: Text('${arNum((t.khatmaRatio * 100).floor())}٪',
+                child: Text(tr('home_15', [arNum((t.khatmaRatio * 100).floor())]),
                     style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
               ),
               const SizedBox(width: 14),
@@ -550,14 +559,14 @@ class _QuranWirdCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      t.done ? 'أتممت ورد اليوم ✓' : 'ورد اليوم: ص ${arNum(t.from)} ← ${arNum(t.to)}',
+                      t.done ? tr('home_30') : tr('home_31', [arNum(t.from), arNum(t.to)]),
                       style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       t.behind > 0
-                          ? 'اليوم ${arNum(t.day)} من ${arNum(t.days)} • عليك ${arNum(t.behind)} صفحة سابقة'
-                          : 'اليوم ${arNum(t.day)} من ${arNum(t.days)}',
+                          ? tr('home_32', [arNum(t.day), arNum(t.days), arNum(t.behind)])
+                          : tr('home_33', [arNum(t.day), arNum(t.days)]),
                       style: TextStyle(color: cs.onSurface.withValues(alpha: 0.7)),
                     ),
                   ],
@@ -565,7 +574,7 @@ class _QuranWirdCard extends StatelessWidget {
               ),
               if (!t.done)
                 IconButton.filled(
-                  tooltip: 'اقرأ الآن',
+                  tooltip: tr('home_34'),
                   onPressed: () => openMushaf(
                       context, w.lastPage >= t.from && w.lastPage <= t.to ? w.lastPage : t.from,
                       wird: true),
@@ -594,9 +603,9 @@ class _RamadanCard extends StatelessWidget {
     String sub;
     if (info.inRamadan) {
       final maghrib = PrayerService.timesFor(prayer, now)?.firstWhere((s) => s.key == 'maghrib').time;
-      sub = maghrib == null ? 'حدّد موقعك لمعرفة موعد الإفطار' : 'الإفطار ${timeText(maghrib)}';
+      sub = maghrib == null ? tr('home_35') : tr('home_36', [timeText(maghrib)]);
     } else {
-      sub = 'يبدأ ${gregorianDateText(info.start)}';
+      sub = tr('home_37', [gregorianDateText(info.start)]);
     }
     return Padding(
       padding: const EdgeInsets.only(top: 12),
@@ -607,12 +616,12 @@ class _RamadanCard extends StatelessWidget {
           leading: const Icon(Icons.brightness_3_rounded, color: AppColors.gold, size: 32),
           title: Text(
             info.inRamadan
-                ? 'اليوم ${arNum(info.day!)} من رمضان'
-                : (info.daysUntil == 1 ? 'رمضان غدًا' : 'باقي ${arNum(info.daysUntil)} يومًا على رمضان'),
+                ? tr('home_38', [arNum(info.day!)])
+                : (info.daysUntil == 1 ? tr('home_39') : tr('home_40', [arNum(info.daysUntil)])),
             style: const TextStyle(fontWeight: FontWeight.w800),
           ),
           subtitle: Text(sub),
-          trailing: const Icon(Icons.chevron_left_rounded),
+          trailing: const Icon(Icons.chevron_right_rounded),
           onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RamadanScreen())),
         ),
       ),
