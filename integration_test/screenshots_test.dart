@@ -21,6 +21,13 @@ void main() {
   }
 
   Future<void> tapText(WidgetTester t, String text) async {
+    // Items far down a list are not built until scrolled near; scroll the page to them.
+    if (find.text(text).evaluate().isEmpty) {
+      final vertical = find
+          .byWidgetPredicate((w) => w is Scrollable && axisDirectionToAxis(w.axisDirection) == Axis.vertical)
+          .hitTestable();
+      await t.scrollUntilVisible(find.text(text), 250, scrollable: vertical.first, maxScrolls: 60);
+    }
     final f = find.text(text).hitTestable().evaluate().isNotEmpty
         ? find.text(text).hitTestable().first
         : find.text(text).first;
