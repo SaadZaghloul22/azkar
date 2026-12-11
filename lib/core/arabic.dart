@@ -70,6 +70,8 @@ String timeText(DateTime d) {
   }
   final h = d.hour % 12 == 0 ? 12 : d.hour % 12;
   final suffix = d.hour < 12 ? tr('arabic_14') : tr('arabic_15');
+  // Urdu shows "5:43 AM" kept left-to-right inside its right-to-left text.
+  if (Lang.current == 'ur') return '\u2066$h:$m $suffix\u2069';
   return arNum('$h:$m $suffix');
 }
 

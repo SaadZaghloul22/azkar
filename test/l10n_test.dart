@@ -88,6 +88,8 @@ void main() {
       expect(timeText(t), '3:05 PM');
       Lang.current = 'tr';
       expect(timeText(t), '15:05');
+      Lang.current = 'ur';
+      expect(timeText(t), '\u20663:05 PM\u2069');
       Lang.current = 'ar';
       expect(timeText(t), '٣:٠٥ م');
     });
