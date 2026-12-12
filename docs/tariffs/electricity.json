@@ -286,7 +286,7 @@
      "from": "2027-01-01",
      "label_ar": "تعريفة المياه من 1 يناير 2027",
      "label_en": "Water tariff from 1 Jan 2027",
-     "source": "https://www.nwc.com.sa",
+     "source": "https://www.nwc.com.sa/AR/Pages/AdujstedWaterandWastewaterServicesRate.aspx",
      "note_ar": "الصرف الصحي نصف تعريفة المياه في كل شريحة وفي الرسم الثابت. يضاف 20 ريالاً للمياه و10 للصرف الصحي عن كل وحدة سكنية إضافية يخدمها العداد. تضاف ضريبة 15%.",
      "note_en": "Sewage is half the water rate in every band and in the fixed charge. Add SAR 20 (water) and 10 (sewage) for each extra home on the meter. 15% VAT is added.",
      "fixed_label_ar": "قطر عداد المياه",
