@@ -880,7 +880,7 @@
      "from": "2025-01-01",
      "label_ar": "التعريفة السكنية (حصة يومية)",
      "label_en": "Residential tariff (daily allowance)",
-     "source": "https://www.addc.ae/en-US/residential/Pages/HowToConnect.aspx",
+     "source": "https://www.addc.ae/en-US/residential/Pages/RatesAndTariffs2025.aspx",
      "note_ar": "الشريحة الخضراء حتى الحصة اليومية × عدد أيام الفاتورة، وما زاد بالشريحة الحمراء.",
      "note_en": "Green band up to the daily allowance × bill days; the rest at the red band.",
      "profiles": [
