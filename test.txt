@@ -1,0 +1,47 @@
+00:00 +0: loading /home/runner/work/azkar/azkar/test/l10n_test.dart
+00:00 +0: /home/runner/work/azkar/azkar/test/l10n_test.dart: (setUpAll)
+00:00 +0: /home/runner/work/azkar/azkar/test/l10n_test.dart: UI strings every language has every key with the same placeholders
+00:00 +1: /home/runner/work/azkar/azkar/test/l10n_test.dart: UI strings every key used in the code exists
+00:00 +2: /home/runner/work/azkar/azkar/test/l10n_test.dart: UI strings tr fills placeholders and follows the current language
+00:00 +3: /home/runner/work/azkar/azkar/test/l10n_test.dart: UI strings language codes
+00:00 +4: /home/runner/work/azkar/azkar/test/l10n_test.dart: formatting per language digits
+00:00 +5: /home/runner/work/azkar/azkar/test/l10n_test.dart: formatting per language time
+00:00 +6: /home/runner/work/azkar/azkar/test/l10n_test.dart: formatting per language dates in every language
+00:00 +7: /home/runner/work/azkar/azkar/test/l10n_test.dart: formatting per language repeat counts
+00:00 +8: /home/runner/work/azkar/azkar/test/l10n_test.dart: content translations every zekr has a title, meaning and source in every language
+00:00 +9: /home/runner/work/azkar/azkar/test/l10n_test.dart: content translations Arabic keeps the original text and shows no translation
+00:00 +10: /home/runner/work/azkar/azkar/test/l10n_test.dart: content translations transliteration only for Latin-script languages
+00:00 +11: /home/runner/work/azkar/azkar/test/l10n_test.dart: content translations custom azkar are never translated
+00:00 +12: /home/runner/work/azkar/azkar/test/l10n_test.dart: content translations section names
+00:00 +13: /home/runner/work/azkar/azkar/test/l10n_test.dart: content translations surah names
+00:00 +14: /home/runner/work/azkar/azkar/test/l10n_test.dart: (tearDownAll)
+00:00 +14: /home/runner/work/azkar/azkar/test/ramadan_test.dart: Ramadan 1448 per Umm al-Qura
+00:00 +15: /home/runner/work/azkar/azkar/test/ramadan_test.dart: inside Ramadan: day number, last ten, odd nights
+00:00 +16: /home/runner/work/azkar/azkar/test/ramadan_test.dart: after Eid it points to the next Ramadan
+00:00 +17: /home/runner/work/azkar/azkar/test/ramadan_test.dart: country offset shifts the start by a day
+00:00 +18: /home/runner/work/azkar/azkar/test/khatma_test.dart: 30 days = one juz a day
+00:00 +19: /home/runner/work/azkar/azkar/test/khatma_test.dart: 15 and 10 days = 2 and 3 juz a day
+00:00 +20: /home/runner/work/azkar/azkar/test/khatma_test.dart: any length covers the mushaf with no gaps
+00:00 +21: /home/runner/work/azkar/azkar/test/khatma_test.dart: targets, behind and reschedule keep the end date
+00:00 +22: /home/runner/work/azkar/azkar/test/khatma_test.dart: json round trip and bad input
+00:00 +23: /home/runner/work/azkar/azkar/test/adhan_config_test.dart: defaults: adhan on for the five prayers, never for sunrise
+00:00 +24: /home/runner/work/azkar/azkar/test/adhan_config_test.dart: json round trip keeps voices and per-prayer mode
+00:00 +25: /home/runner/work/azkar/azkar/test/adhan_config_test.dart: old saved settings (no adhan fields) load with valid defaults
+00:00 +26: /home/runner/work/azkar/azkar/test/adhan_config_test.dart: every voice has a bundled sound file
+00:01 +27: /home/runner/work/azkar/azkar/test/quran_test.dart: text and licence notice are intact
+00:01 +28: /home/runner/work/azkar/azkar/test/quran_test.dart: pages follow the Madinah mushaf
+00:01 +29: /home/runner/work/azkar/azkar/test/quran_test.dart: juz start pages constant matches the data
+00:01 +30: /home/runner/work/azkar/azkar/test/quran_test.dart: basmala is split off verse 1 of every surah except al-Fatiha and at-Tawba
+00:01 +31: /home/runner/work/azkar/azkar/test/quran_test.dart: search finds verses typed in ordinary spelling
+00:01 +32: /home/runner/work/azkar/azkar/test/content_test.dart: bundled azkar content has all required sections
+00:01 +33: /home/runner/work/azkar/azkar/test/content_test.dart: bundled azkar content every zekr has text, a positive repeat count and a source
+00:01 +34: /home/runner/work/azkar/azkar/test/content_test.dart: bundled azkar content ids stay stable and unique (category * 1000 + index)
+00:01 +35: /home/runner/work/azkar/azkar/test/content_test.dart: arabic helpers digits
+00:01 +36: /home/runner/work/azkar/azkar/test/content_test.dart: arabic helpers normalize strips tashkeel
+00:01 +37: /home/runner/work/azkar/azkar/test/content_test.dart: arabic helpers times text
+00:01 +38: /home/runner/work/azkar/azkar/test/content_test.dart: daily progress ratio counts azkar parts and tasbeeh
+00:01 +39: /home/runner/work/azkar/azkar/test/content_test.dart: prayer times are ordered through the day
+00:01 +40: /home/runner/work/azkar/azkar/test/content_test.dart: prayer times offsets shift a prayer
+00:02 +41: /home/runner/work/azkar/azkar/test/content_test.dart: prayer times no location gives no times
+00:02 +42: /home/runner/work/azkar/azkar/test/content_test.dart: prayer times qibla from Riyadh points west-south-west (~244°)
+00:02 +43: All tests passed!
