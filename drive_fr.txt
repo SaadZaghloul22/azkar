@@ -1,0 +1,397 @@
+Resolving dependencies...
+Downloading packages...
+  code_assets 1.2.1 (2.2.0 available)
+  cross_file 0.3.5+5 (0.4.1 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dbus 0.7.15 (0.8.1 available)
+  flutter_local_notifications 22.3.3 (23.2.0 available)
+  flutter_local_notifications_linux 8.0.2 (9.0.0 available)
+  flutter_local_notifications_platform_interface 12.2.0 (13.0.0 available)
+  flutter_local_notifications_web 1.0.0 (2.1.1 available)
+  flutter_local_notifications_windows 3.1.1 (4.1.0 available)
+  geolocator 14.1.2 (14.2.0 available)
+  geolocator_android 5.2.1 (5.3.1 available)
+  geolocator_apple 2.4.3 (2.5.0 available)
+  geolocator_linux 0.2.6 (0.3.0 available)
+  geolocator_platform_interface 4.4.1 (4.5.0 available)
+  geolocator_web 4.1.4 (4.2.0 available)
+  geolocator_windows 0.2.5 (0.3.1 available)
+  gsettings 0.2.8 (0.2.9 available)
+  hooks 2.0.2 (2.2.0 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+  in_app_update 4.2.5 (5.0.0 available)
+  jni 1.1.2 (1.3.0 available)
+  jni_flutter 1.0.4+1 (1.1.1 available)
+  jni_util 1.0.0 (1.0.1 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  objective_c 9.5.0 (9.6.4 available)
+  path_provider 2.1.6 (2.1.7 available)
+  path_provider_android 2.3.1 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.2 (2.2.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  petitparser 7.0.2 (7.3.0 available)
+  provider 6.1.5+1 (6.1.6 available)
+  record_use 0.6.0 (1.1.1 available)
+  shared_preferences_android 2.5.4 (2.5.5 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  sqflite 2.4.5 (2.4.8 available)
+  sqflite_android 2.4.5 (2.4.8 available)
+  sqflite_common 2.5.14 (2.5.19 available)
+  sqflite_darwin 2.4.4+1 (2.4.6 available)
+  sqflite_platform_interface 2.4.3 (2.4.4+1 available)
+  sync_http 0.3.1 (0.3.2 available)
+  synchronized 3.5.0 (3.6.1+3 available)
+  test_api 0.7.12 (0.7.16 available)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_math 2.4.0 (2.4.4 available)
+  xml 7.0.1 (7.2.0 available)
+Got dependencies!
+49 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): in_app_review, in_app_update, workmanager_android
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Running Gradle task 'assembleDebug'...                             17.4s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          691ms
+D/FlutterGeolocator( 7478): Creating service.
+D/FlutterGeolocator( 7478): Binding to location service.
+I/Choreographer( 7478): Skipped 49 frames!  The application may be doing too much work on its main thread.
+D/FlutterGeolocator( 7478): Geolocator foreground service connected
+D/FlutterGeolocator( 7478): Initializing Geolocator services
+D/FlutterGeolocator( 7478): Flutter engine connected. Connected engine count 1
+D/FlutterJNI( 7478): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:33931/pzpCdOkRQlQ=/
+VMServiceFlutterDriver: Isolate found with number: 7139021745826491
+VMServiceFlutterDriver: Isolate 7139021745826491 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 7478): 00:00 +0: store screenshots (fr)
+VMServiceFlutterDriver: Connected to Flutter application.
+D/FlutterJNI( 7478): Sending viewport metrics to the engine.
+D/FlutterJNI( 7478): Sending viewport metrics to the engine.
+D/FlutterJNI( 7478): Sending viewport metrics to the engine.
+D/FlutterJNI( 7478): Sending viewport metrics to the engine.
+D/EGL_emulation( 7478): app_time_stats: avg=660.67ms min=299.16ms max=1022.18ms count=2
+D/EGL_emulation( 7478): app_time_stats: avg=364.78ms min=157.88ms max=728.47ms count=4
+D/ProfileInstaller( 7478): Installing profile for com.azk.azkarak
+D/EGL_emulation( 7478): app_time_stats: avg=164.04ms min=56.99ms max=215.52ms count=7
+D/CompatibilityChangeReporter( 7478): Compat change id reported: 194532703; UID 10197; state: ENABLED
+D/CompatibilityChangeReporter( 7478): Compat change id reported: 253665015; UID 10197; state: ENABLED
+D/WM-SystemJobScheduler( 7478): Scheduling work ID 2896932f-7c10-4cd7-8bf7-879f43b69700Job ID 0
+D/WM-GreedyScheduler( 7478): Starting work for 2896932f-7c10-4cd7-8bf7-879f43b69700
+D/WM-Processor( 7478): Processor: processing WorkGenerationalId(workSpecId=2896932f-7c10-4cd7-8bf7-879f43b69700, generation=0)
+D/CompatibilityChangeReporter( 7478): Compat change id reported: 263076149; UID 10197; state: ENABLED
+D/WM-PackageManagerHelper( 7478): androidx.work.impl.background.systemalarm.RescheduleReceiver enabled
+D/WM-WorkerWrapper( 7478): Starting work for dev.fluttercommunity.workmanager.BackgroundWorker
+D/WM-SystemJobService( 7478): onStartJob for WorkGenerationalId(workSpecId=2896932f-7c10-4cd7-8bf7-879f43b69700, generation=0)
+D/WM-Processor( 7478): Work WorkGenerationalId(workSpecId=2896932f-7c10-4cd7-8bf7-879f43b69700, generation=0) is already enqueued for processing
+I/flutter ( 7478): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+I/PlayCore( 7478): UID: [10197]  PID: [7478] AppUpdateService : requestUpdateInfo(com.azk.azkarak)
+D/FlutterGeolocator( 7478): Geolocator foreground service connected
+D/FlutterGeolocator( 7478): Initializing Geolocator services
+D/FlutterGeolocator( 7478): Flutter engine connected. Connected engine count 2
+I/PlayCore( 7478): UID: [10197]  PID: [7478] AppUpdateService : Initiate binding to the service.
+I/PlayCore( 7478): UID: [10197]  PID: [7478] AppUpdateService : Failed to bind to the service.
+D/EGL_emulation( 7478): app_time_stats: avg=637.32ms min=635.17ms max=639.48ms count=2
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+D/EGL_emulation( 7478): app_time_stats: avg=195.50ms min=175.89ms max=242.88ms count=6
+D/EGL_emulation( 7478): app_time_stats: avg=148.27ms min=123.75ms max=169.62ms count=7
+D/FlutterGeolocator( 7478): Flutter engine disconnected. Connected engine count 1
+D/FlutterGeolocator( 7478): Disposing Geolocator services
+E/FlutterGeolocator( 7478): Geolocator position updates stopped
+E/FlutterGeolocator( 7478): There is still another flutter engine connected, not stopping location service
+I/WM-WorkerWrapper( 7478): Worker result SUCCESS for Work [ id=2896932f-7c10-4cd7-8bf7-879f43b69700, tags={ dev.fluttercommunity.workmanager.BackgroundWorker } ]
+D/WM-Processor( 7478): Processor 2896932f-7c10-4cd7-8bf7-879f43b69700 executed; reschedule = false
+D/WM-SystemJobService( 7478): 2896932f-7c10-4cd7-8bf7-879f43b69700 executed on JobScheduler
+D/WM-GreedyScheduler( 7478): Cancelling work ID 2896932f-7c10-4cd7-8bf7-879f43b69700
+D/WM-SystemJobScheduler( 7478): Scheduling work ID 2896932f-7c10-4cd7-8bf7-879f43b69700Job ID 0
+D/EGL_emulation( 7478): app_time_stats: avg=126.36ms min=112.18ms max=155.38ms count=8
+D/EGL_emulation( 7478): app_time_stats: avg=118.63ms min=111.62ms max=142.00ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=118.47ms min=107.51ms max=143.38ms count=9
+D/CompatibilityChangeReporter( 7478): Compat change id reported: 236825255; UID 10197; state: ENABLED
+D/EGL_emulation( 7478): app_time_stats: avg=9167.12ms min=9167.12ms max=9167.12ms count=1
+D/EGL_emulation( 7478): app_time_stats: avg=135.18ms min=19.10ms max=490.99ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=118.51ms min=108.14ms max=143.42ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=1279.56ms min=425.68ms max=2133.44ms count=2
+W/WindowOnBackDispatcher( 7478): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 7478): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 7478): app_time_stats: avg=261.65ms min=114.46ms max=516.96ms count=4
+D/EGL_emulation( 7478): app_time_stats: avg=100.17ms min=33.06ms max=145.25ms count=10
+D/EGL_emulation( 7478): app_time_stats: avg=118.13ms min=101.99ms max=155.12ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=95.01ms min=41.09ms max=146.44ms count=12
+D/EGL_emulation( 7478): app_time_stats: avg=119.06ms min=113.40ms max=143.21ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=5596.44ms min=5596.44ms max=5596.44ms count=1
+D/EGL_emulation( 7478): app_time_stats: avg=176.21ms min=88.14ms max=288.94ms count=6
+D/EGL_emulation( 7478): app_time_stats: avg=119.30ms min=114.15ms max=141.07ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=102.70ms min=30.63ms max=155.94ms count=10
+D/EGL_emulation( 7478): app_time_stats: avg=118.27ms min=110.21ms max=134.00ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=41.05ms min=28.38ms max=116.88ms count=25
+D/EGL_emulation( 7478): app_time_stats: avg=94.20ms min=31.38ms max=135.76ms count=11
+D/EGL_emulation( 7478): app_time_stats: avg=6749.79ms min=6749.79ms max=6749.79ms count=1
+D/EGL_emulation( 7478): app_time_stats: avg=135.67ms min=114.44ms max=227.56ms count=8
+D/EGL_emulation( 7478): app_time_stats: avg=93.24ms min=27.60ms max=139.02ms count=11
+D/EGL_emulation( 7478): app_time_stats: avg=118.82ms min=106.42ms max=135.82ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=3156.51ms min=3156.51ms max=3156.51ms count=1
+D/EGL_emulation( 7478): app_time_stats: avg=129.52ms min=114.69ms max=186.27ms count=8
+D/EGL_emulation( 7478): app_time_stats: avg=93.01ms min=21.63ms max=136.15ms count=11
+D/EGL_emulation( 7478): app_time_stats: avg=147.91ms min=108.29ms max=319.45ms count=7
+W/WindowOnBackDispatcher( 7478): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 7478): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 7478): app_time_stats: avg=111.85ms min=21.90ms max=193.01ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=118.41ms min=111.70ms max=138.33ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=120.64ms min=115.16ms max=146.36ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=102.75ms min=16.58ms max=310.67ms count=10
+D/EGL_emulation( 7478): app_time_stats: avg=118.53ms min=103.96ms max=143.67ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=8123.90ms min=8123.90ms max=8123.90ms count=1
+D/EGL_emulation( 7478): app_time_stats: avg=161.48ms min=111.29ms max=290.20ms count=7
+D/EGL_emulation( 7478): app_time_stats: avg=125.37ms min=112.30ms max=162.79ms count=9
+W/WindowOnBackDispatcher( 7478): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 7478): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 7478): app_time_stats: avg=169.19ms min=114.83ms max=319.08ms count=6
+E/AccessibilityBridge( 7478): transform has not been initialized for id = 239
+I/AccessibilityBridge( 7478): Semantics tree:SemanticsNode id=0 identifier=null label=null actions=0 flags=0
+I/AccessibilityBridge( 7478): Semantics tree:  +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:  +-- textDirection=UNKNOWN
+I/AccessibilityBridge( 7478): Semantics tree:  +-- rect.ltrb=(0.0, 0.0, 1080.0, 2400.0)
+I/AccessibilityBridge( 7478): Semantics tree:  +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:  SemanticsNode id=1 identifier=null label=null actions=0 flags=0
+I/AccessibilityBridge( 7478): Semantics tree:    +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:    +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:    +-- rect.ltrb=(0.0, 0.0, 411.42856, 914.2857)
+I/AccessibilityBridge( 7478): Semantics tree:    +-- transform=[2.625, 0.0, 0.0, 0.0, 0.0, 2.625, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:    SemanticsNode id=238 identifier=null label=null actions=0 flags=0
+I/AccessibilityBridge( 7478): Semantics tree:      +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:      +-- textDirection=UNKNOWN
+I/AccessibilityBridge( 7478): Semantics tree:      +-- rect.ltrb=(0.0, 0.0, 411.42856, 914.2857)
+I/AccessibilityBridge( 7478): Semantics tree:      +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:      SemanticsNode id=240 identifier=null label=null actions=0 flags=2048
+I/AccessibilityBridge( 7478): Semantics tree:        +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:        +-- textDirection=UNKNOWN
+I/AccessibilityBridge( 7478): Semantics tree:        +-- rect.ltrb=(0.0, 0.0, 411.42856, 914.2857)
+I/AccessibilityBridge( 7478): Semantics tree:        +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:        SemanticsNode id=281 identifier=null label=null actions=0 flags=0
+I/AccessibilityBridge( 7478): Semantics tree:          +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:          +-- textDirection=UNKNOWN
+I/AccessibilityBridge( 7478): Semantics tree:          +-- rect.ltrb=(0.0, 0.0, 411.42856, 104.7619)
+I/AccessibilityBridge( 7478): Semantics tree:          +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:          SemanticsNode id=282 identifier=null label=Retour actions=4194305 flags=2097352
+I/AccessibilityBridge( 7478): Semantics tree:            +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:            +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:            +-- rect.ltrb=(0.0, 0.0, 48.0, 48.0)
+I/AccessibilityBridge( 7478): Semantics tree:            +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 4.0, 52.761906, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:          SemanticsNode id=283 identifier=null label=Paramètres actions=0 flags=4608
+I/AccessibilityBridge( 7478): Semantics tree:            +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:            +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:            +-- rect.ltrb=(0.0, 0.0, 96.21629, 36.0)
+I/AccessibilityBridge( 7478): Semantics tree:            +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 157.60614, 58.761906, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:        SemanticsNode id=241 identifier=null label=null actions=0 flags=0
+I/AccessibilityBridge( 7478): Semantics tree:          +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:          +-- textDirection=UNKNOWN
+I/AccessibilityBridge( 7478): Semantics tree:          +-- rect.ltrb=(0.0, 0.0, 411.42856, 809.5238)
+I/AccessibilityBridge( 7478): Semantics tree:          +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 104.7619, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:          SemanticsNode id=280 identifier=null label=null actions=8388624 flags=262144
+I/AccessibilityBridge( 7478): Semantics tree:            +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:            +-- textDirection=UNKNOWN
+I/AccessibilityBridge( 7478): Semantics tree:            +-- rect.ltrb=(0.0, 0.0, 411.42856, 809.5238)
+I/AccessibilityBridge( 7478): Semantics tree:            +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:            SemanticsNode id=242 identifier=null label=Apparence actions=0 flags=0
+I/AccessibilityBridge( 7478): Semantics tree:              +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:              +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:              +-- rect.ltrb=(0.0, 0.0, 379.42856, 54.0)
+I/AccessibilityBridge( 7478): Semantics tree:              +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 16.0, 0.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:            SemanticsNode id=243 identifier=null label=null actions=0 flags=0
+I/AccessibilityBridge( 7478): Semantics tree:              +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:              +-- textDirection=UNKNOWN
+I/AccessibilityBridge( 7478): Semantics tree:              +-- rect.ltrb=(0.0, 0.0, 379.42856, 72.0)
+I/AccessibilityBridge( 7478): Semantics tree:              +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 16.0, 54.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:              SemanticsNode id=244 identifier=null label=null actions=0 flags=0
+I/AccessibilityBridge( 7478): Semantics tree:                +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                +-- textDirection=UNKNOWN
+I/AccessibilityBridge( 7478): Semantics tree:                +-- rect.ltrb=(0.0, 0.0, 379.42856, 72.0)
+I/AccessibilityBridge( 7478): Semantics tree:                +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:                SemanticsNode id=245 identifier=null label=Clair actions=4194305 flags=270533068
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- rect.ltrb=(0.0, 0.0, 118.47619, 48.0)
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 12.0, 12.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:                SemanticsNode id=247 identifier=null label=Sombre actions=4194305 flags=270533064
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- rect.ltrb=(0.0, 0.0, 118.47619, 48.0)
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 130.4762, 12.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:                SemanticsNode id=249 identifier=null label=Auto actions=4194305 flags=270533064
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- rect.ltrb=(0.0, 0.0, 118.47619, 48.0)
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 248.95238, 12.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:            SemanticsNode id=251 identifier=null label=Police des adhkar actions=0 flags=0
+I/AccessibilityBridge( 7478): Semantics tree:              +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:              +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:              +-- rect.ltrb=(0.0, 0.0, 379.42856, 54.0)
+I/AccessibilityBridge( 7478): Semantics tree:              +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 16.0, 126.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:            SemanticsNode id=252 identifier=null label=null actions=0 flags=0
+I/AccessibilityBridge( 7478): Semantics tree:              +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:              +-- textDirection=UNKNOWN
+I/AccessibilityBridge( 7478): Semantics tree:              +-- rect.ltrb=(0.0, 0.0, 379.42856, 212.0)
+I/AccessibilityBridge( 7478): Semantics tree:              +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 16.0, 180.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:              SemanticsNode id=253 identifier=null label=Taille
+I/AccessibilityBridge( 7478): سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ actions=0 flags=0
+I/AccessibilityBridge( 7478): Semantics tree:                +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:                +-- rect.ltrb=(0.0, 0.0, 379.42856, 212.0)
+I/AccessibilityBridge( 7478): Semantics tree:                +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:                SemanticsNode id=254 identifier=null label=Amiri (naskh) actions=4194305 flags=270533068
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- rect.ltrb=(0.0, 0.0, 173.71428, 48.0)
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 16.0, 16.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:                SemanticsNode id=258 identifier=null label=24 actions=4194496 flags=10485952
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- rect.ltrb=(80.91341, 0.0, 128.9134, 48.0)
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 48.383896, 76.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:                SemanticsNode id=256 identifier=null label=Cairo actions=4194305 flags=270533064
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- rect.ltrb=(0.0, 0.0, 173.71428, 48.0)
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 189.71428, 16.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:                SemanticsNode id=239 identifier=null label=null actions=0 flags=0
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- textDirection=null
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- rect.ltrb=(0.0, 0.0, 0.0, 0.0)
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- transform=null
+I/AccessibilityBridge( 7478): Semantics tree:            SemanticsNode id=259 identifier=null label=Lecture et tasbih actions=0 flags=0
+I/AccessibilityBridge( 7478): Semantics tree:              +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:              +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:              +-- rect.ltrb=(0.0, 0.0, 379.42856, 54.0)
+I/AccessibilityBridge( 7478): Semantics tree:              +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 16.0, 392.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:            SemanticsNode id=260 identifier=null label=null actions=0 flags=0
+I/AccessibilityBridge( 7478): Semantics tree:              +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:              +-- textDirection=UNKNOWN
+I/AccessibilityBridge( 7478): Semantics tree:              +-- rect.ltrb=(0.0, 0.0, 379.42856, 363.5238)
+I/AccessibilityBridge( 7478): Semantics tree:              +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 16.0, 446.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:              SemanticsNode id=261 identifier=null label=null actions=0 flags=0
+I/AccessibilityBridge( 7478): Semantics tree:                +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                +-- textDirection=UNKNOWN
+I/AccessibilityBridge( 7478): Semantics tree:                +-- rect.ltrb=(0.0, 0.0, 379.42856, 363.5238)
+I/AccessibilityBridge( 7478): Semantics tree:                +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:                SemanticsNode id=262 identifier=null label=Passer automatiquement au dhikr suivant
+I/AccessibilityBridge( 7478): Une fois les répétitions terminées actions=4194305 flags=270729408
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- rect.ltrb=(0.0, 0.0, 379.42856, 96.0)
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:                SemanticsNode id=264 identifier=null label=Afficher le mérite du dhikr actions=4194305 flags=270729408
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- rect.ltrb=(0.0, 0.0, 379.42856, 56.0)
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 97.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:                SemanticsNode id=266 identifier=null label=Afficher la traduction actions=4194305 flags=270729408
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- rect.ltrb=(0.0, 0.0, 379.42856, 56.0)
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 154.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:                SemanticsNode id=268 identifier=null label=Afficher la translittération actions=4194305 flags=270729408
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- rect.ltrb=(0.0, 0.0, 379.42856, 56.0)
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 211.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:                SemanticsNode id=270 identifier=null label=Vibration actions=4194305 flags=270729408
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- rect.ltrb=(0.0, 0.0, 379.42856, 56.0)
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 268.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:                SemanticsNode id=272 identifier=null label=Son au toucher
+I/AccessibilityBridge( 7478): Dépend des sons des touches du téléphone actions=4194305 flags=270598336
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- rect.ltrb=(0.0, 0.0, 379.42856, 38.52381)
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 325.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:            SemanticsNode id=274 identifier=null label=Alertes actions=0 flags=8192
+I/AccessibilityBridge( 7478): Semantics tree:              +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:              +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:              +-- rect.ltrb=(0.0, 0.0, 379.42856, 54.0)
+I/AccessibilityBridge( 7478): Semantics tree:              +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 16.0, 843.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:            SemanticsNode id=275 identifier=null label=null actions=0 flags=8192
+I/AccessibilityBridge( 7478): Semantics tree:              +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:              +-- textDirection=UNKNOWN
+I/AccessibilityBridge( 7478): Semantics tree:              +-- rect.ltrb=(0.0, 0.0, 379.42856, 113.0)
+I/AccessibilityBridge( 7478): Semantics tree:              +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 16.0, 897.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:              SemanticsNode id=276 identifier=null label=null actions=0 flags=8192
+I/AccessibilityBridge( 7478): Semantics tree:                +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                +-- textDirection=UNKNOWN
+I/AccessibilityBridge( 7478): Semantics tree:                +-- rect.ltrb=(0.0, 0.0, 379.42856, 113.0)
+I/AccessibilityBridge( 7478): Semantics tree:                +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:                SemanticsNode id=277 identifier=null label=Rappels actions=4194305 flags=270541000
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- rect.ltrb=(0.0, 0.0, 379.42856, 56.0)
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:                SemanticsNode id=278 identifier=null label=Adhkar automatiques actions=4194305 flags=270541000
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- rect.ltrb=(0.0, 0.0, 379.42856, 56.0)
+I/AccessibilityBridge( 7478): Semantics tree:                  +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 57.0, 0.0, 1.0]
+I/AccessibilityBridge( 7478): Semantics tree:            SemanticsNode id=279 identifier=null label=Général actions=0 flags=8192
+I/AccessibilityBridge( 7478): Semantics tree:              +-- headingLevel=0
+I/AccessibilityBridge( 7478): Semantics tree:              +-- textDirection=LTR
+I/AccessibilityBridge( 7478): Semantics tree:              +-- rect.ltrb=(0.0, 0.0, 379.42856, 49.52381)
+I/AccessibilityBridge( 7478): Semantics tree:              +-- transform=[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 16.0, 1010.0, 0.0, 1.0]
+D/EGL_emulation( 7478): app_time_stats: avg=102.18ms min=23.79ms max=144.46ms count=10
+D/EGL_emulation( 7478): app_time_stats: avg=91.51ms min=16.48ms max=344.89ms count=13
+D/EGL_emulation( 7478): app_time_stats: avg=97.72ms min=27.34ms max=140.70ms count=11
+D/EGL_emulation( 7478): app_time_stats: avg=6684.99ms min=6684.99ms max=6684.99ms count=1
+D/EGL_emulation( 7478): app_time_stats: avg=143.78ms min=112.25ms max=284.59ms count=7
+D/EGL_emulation( 7478): app_time_stats: avg=118.22ms min=108.94ms max=144.53ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=1973.73ms min=1973.73ms max=1973.73ms count=1
+D/EGL_emulation( 7478): app_time_stats: avg=206.11ms min=112.98ms max=627.09ms count=6
+D/EGL_emulation( 7478): app_time_stats: avg=98.17ms min=16.21ms max=135.09ms count=11
+D/EGL_emulation( 7478): app_time_stats: avg=2289.25ms min=2289.25ms max=2289.25ms count=1
+D/EGL_emulation( 7478): app_time_stats: avg=153.03ms min=104.66ms max=257.40ms count=7
+D/EGL_emulation( 7478): app_time_stats: avg=120.48ms min=112.51ms max=139.86ms count=9
+W/WindowOnBackDispatcher( 7478): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 7478): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 7478): app_time_stats: avg=140.95ms min=108.08ms max=247.54ms count=8
+D/EGL_emulation( 7478): app_time_stats: avg=120.41ms min=113.64ms max=150.64ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=117.16ms min=100.46ms max=134.30ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=5169.80ms min=5169.80ms max=5169.80ms count=1
+D/EGL_emulation( 7478): app_time_stats: avg=156.74ms min=112.05ms max=361.83ms count=7
+D/EGL_emulation( 7478): app_time_stats: avg=118.43ms min=113.92ms max=137.34ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=118.30ms min=105.95ms max=137.85ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=3233.57ms min=3233.57ms max=3233.57ms count=1
+D/EGL_emulation( 7478): app_time_stats: avg=168.18ms min=95.45ms max=363.89ms count=6
+D/EGL_emulation( 7478): app_time_stats: avg=118.10ms min=106.85ms max=135.01ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=118.41ms min=109.27ms max=140.29ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=3267.56ms min=3267.56ms max=3267.56ms count=1
+D/EGL_emulation( 7478): app_time_stats: avg=100.68ms min=16.87ms max=200.20ms count=11
+D/EGL_emulation( 7478): app_time_stats: avg=118.46ms min=111.39ms max=143.46ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=1932.34ms min=1932.34ms max=1932.34ms count=1
+D/FlutterJNI( 7478): Sending viewport metrics to the engine.
+D/FlutterJNI( 7478): Sending viewport metrics to the engine.
+D/FlutterJNI( 7478): Sending viewport metrics to the engine.
+E/BufferQueueProducer( 7478): [ImageReader-1080x2400f1m3-7478-0](id:1d3600000002,api:1,p:7478,c:7478) cancelBuffer: BufferQueue has been abandoned
+D/EGL_emulation( 7478): app_time_stats: avg=132.59ms min=78.28ms max=244.65ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=114.44ms min=78.30ms max=133.84ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=118.15ms min=112.07ms max=138.60ms count=9
+D/EGL_emulation( 7478): app_time_stats: avg=2137.19ms min=62.61ms max=4211.78ms count=2
+D/EGL_emulation( 7478): app_time_stats: avg=145.85ms min=113.84ms max=305.64ms count=7
+D/FlutterJNI( 7478): Sending viewport metrics to the engine.
+D/FlutterJNI( 7478): Sending viewport metrics to the engine.
+D/FlutterJNI( 7478): Sending viewport metrics to the engine.
+E/BufferQueueProducer( 7478): [ImageReader-1080x2272f1m3-7478-1](id:1d3600000003,api:1,p:7478,c:7478) cancelBuffer: BufferQueue has been abandoned
+D/EGL_emulation( 7478): app_time_stats: avg=113.33ms min=70.67ms max=146.16ms count=10
+I/flutter ( 7478): 01:08 +1: (tearDownAll)
+I/flutter ( 7478): 01:08 +2: All tests passed!
+D/EGL_emulation( 7478): app_time_stats: avg=885.37ms min=45.02ms max=1725.72ms count=2
+All tests passed.
