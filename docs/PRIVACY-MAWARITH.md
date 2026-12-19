@@ -1,27 +1,37 @@
 # سياسة الخصوصية — حاسبة المواريث / Privacy Policy — Inheritance Calculator
 
-آخر تحديث / Last updated: December 2026
+آخر تحديث / Last updated: ١٩ ديسمبر ٢٠٢٦ / 19 December 2026
 
 ## العربية
 
-تطبيق «حاسبة المواريث» (com.mawarith.calc) مجاني، يعمل بالكامل بدون إنترنت، ولا يطلب صلاحية الإنترنت.
+تطبيق «حاسبة المواريث» (com.mawarith.calc) مجاني، والحساب كله يتم على جهازك بدون إنترنت؛ يستخدم التطبيق الإنترنت فقط لعرض الإعلانات.
 
 **البيانات المحفوظة على جهازك فقط:** الورثة وقيمة التركة التي تُدخلها، والمسائل التي تحفظها، والإعدادات. لا تغادر هذه البيانات جهازك، ويمكنك حذفها بمسح بيانات التطبيق.
 
 **المشاركة والمراسلة:** زر «مشاركة» يرسل نص النتيجة عبر التطبيق الذي تختاره أنت، وزر «أبلغ عن نتيجة غير صحيحة» يفتح تطبيق البريد لديك لترسل رسالة بنفسك.
 
-**لا يوجد:** حساب، إعلانات، أدوات تحليلات أو تتبّع، جمع أو مشاركة لأي بيانات.
+**الإعلانات (Google AdMob):** يعرض التطبيق إعلانات من Google AdMob حتى يبقى مجانيًا، ويستخدم الإنترنت لعرضها. لعرض الإعلانات وقياسها ومنع الاحتيال، تجمع حزمة إعلانات Google داخل التطبيق تلقائيًا بعض البيانات وتعالجها Google، ومنها: معرّف الإعلانات (Advertising ID)، وعنوان IP (ومنه موقع تقريبي)، ونوع الجهاز ونظام التشغيل واللغة، ومعلومات عن تفاعلك مع الإعلانات وعن أداء التطبيق وأعطاله. نحن لا نستلم هذه البيانات ولا نربطها بهويتك.
+- يمكنك إيقاف الإعلانات المخصّصة أو حذف معرّف الإعلانات أو إعادة ضبطه من إعدادات هاتفك: الإعدادات ← Google ← الإعلانات (أو الإعدادات ← الخصوصية ← الإعلانات في بعض الهواتف).
+- قد تظهر لك رسالة تطلب موافقتك على الإعلانات المخصّصة حيث يشترط القانون ذلك (مثل المنطقة الاقتصادية الأوروبية والمملكة المتحدة).
+- كيف تستخدم Google البيانات في التطبيقات التي تعرض إعلاناتها: https://policies.google.com/technologies/partner-sites — وسياسة خصوصية Google: https://policies.google.com/privacy
+
+**لا يوجد من قِبلنا:** حساب، أدوات تحليلات أو تتبّع، بيع أو مشاركة لأي بيانات.
 
 **التواصل:** zmezo460@gmail.com
 
 ## English
 
-"Inheritance Calculator" (com.mawarith.calc) is free, works entirely offline and does not request internet access.
+"Inheritance Calculator" (com.mawarith.calc) is free, and every calculation runs on your device offline; the app uses the internet only to show ads.
 
 **Stored on your device only:** the heirs and estate values you enter, estates you save, and settings. This data never leaves your device; clear the app's data to delete it.
 
 **Sharing and email:** "Share" sends the result text through the app you choose, and "Report a wrong result" opens your email app so you can send a message yourself.
 
-**There is no** account, advertising, analytics or tracking, and no collection or sharing of any data.
+**Advertising (Google AdMob):** the app shows ads from Google AdMob to stay free, and uses the internet to show them. To serve and measure ads and to prevent fraud, Google's ads SDK inside the app automatically collects some data that Google processes, including: the Advertising ID, the IP address (and from it an approximate location), device type, operating system and language, and information about your interactions with ads and about app performance and crashes. We do not receive this data or link it to your identity.
+- You can turn off personalised ads or delete/reset your Advertising ID in your phone settings: Settings → Google → Ads (or Settings → Privacy → Ads on some phones).
+- Where the law requires it (for example in the EEA and the UK), you may be asked for consent to personalised ads.
+- How Google uses data from apps that show its ads: https://policies.google.com/technologies/partner-sites — Google's privacy policy: https://policies.google.com/privacy
+
+**We do not** use accounts or our own analytics or tracking, and we do not sell or share any data.
 
 **Contact:** zmezo460@gmail.com

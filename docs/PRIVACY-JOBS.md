@@ -1,6 +1,6 @@
 # سياسة الخصوصية — وظيفتي AI / Privacy Policy — Job Search AI
 
-آخر تحديث / Last updated: November 2026
+آخر تحديث / Last updated: ١٩ ديسمبر ٢٠٢٦ / 19 December 2026
 
 ## العربية
 
@@ -12,7 +12,12 @@
 
 **البحث عن الوظائف:** يجلب التطبيق الوظائف عن بُعد من Jobicy وRemote OK وArbeitnow، وتفتح أزرار مواقع التوظيف (LinkedIn وBayt وIndeed وNaukrigulf وGoogle وغيرها) صفحات تلك المواقع في المتصفح، وتخضع لسياساتها. كأي اتصال بالإنترنت، يصل عنوان IP إلى هذه الخدمات.
 
-**لا يوجد:** إعلانات، أدوات تحليلات أو تتبّع، بيع أو مشاركة للبيانات لأغراض تسويقية.
+**الإعلانات (Google AdMob):** يعرض التطبيق إعلانات من Google AdMob حتى يبقى مجانيًا، ويستخدم الإنترنت لعرضها. لعرض الإعلانات وقياسها ومنع الاحتيال، تجمع حزمة إعلانات Google داخل التطبيق تلقائيًا بعض البيانات وتعالجها Google، ومنها: معرّف الإعلانات (Advertising ID)، وعنوان IP (ومنه موقع تقريبي)، ونوع الجهاز ونظام التشغيل واللغة، ومعلومات عن تفاعلك مع الإعلانات وعن أداء التطبيق وأعطاله. نحن لا نستلم هذه البيانات ولا نربطها بهويتك.
+- يمكنك إيقاف الإعلانات المخصّصة أو حذف معرّف الإعلانات أو إعادة ضبطه من إعدادات هاتفك: الإعدادات ← Google ← الإعلانات (أو الإعدادات ← الخصوصية ← الإعلانات في بعض الهواتف).
+- قد تظهر لك رسالة تطلب موافقتك على الإعلانات المخصّصة حيث يشترط القانون ذلك (مثل المنطقة الاقتصادية الأوروبية والمملكة المتحدة).
+- كيف تستخدم Google البيانات في التطبيقات التي تعرض إعلاناتها: https://policies.google.com/technologies/partner-sites — وسياسة خصوصية Google: https://policies.google.com/privacy
+
+**لا يوجد من قِبلنا:** أدوات تحليلات أو تتبّع، بيع أو مشاركة للبيانات لأغراض تسويقية.
 
 **الفئة العمرية:** التطبيق موجّه للبالغين الباحثين عن عمل (18 سنة فأكثر).
 
@@ -30,7 +35,12 @@
 
 **Job search:** remote jobs are loaded from Jobicy, Remote OK and Arbeitnow; the job-site buttons (LinkedIn, Bayt, Indeed, Naukrigulf, Google and others) open those sites in your browser under their own policies. As with any internet request, your IP address reaches these services.
 
-**There is no** advertising, analytics or tracking, and no sale or sharing of data for marketing.
+**Advertising (Google AdMob):** the app shows ads from Google AdMob to stay free, and uses the internet to show them. To serve and measure ads and to prevent fraud, Google's ads SDK inside the app automatically collects some data that Google processes, including: the Advertising ID, the IP address (and from it an approximate location), device type, operating system and language, and information about your interactions with ads and about app performance and crashes. We do not receive this data or link it to your identity.
+- You can turn off personalised ads or delete/reset your Advertising ID in your phone settings: Settings → Google → Ads (or Settings → Privacy → Ads on some phones).
+- Where the law requires it (for example in the EEA and the UK), you may be asked for consent to personalised ads.
+- How Google uses data from apps that show its ads: https://policies.google.com/technologies/partner-sites — Google's privacy policy: https://policies.google.com/privacy
+
+**We do not** run our own analytics or tracking, and we do not sell or share data for marketing.
 
 **Audience:** the app is meant for adult job seekers (18+).
 

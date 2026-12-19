@@ -1,10 +1,10 @@
 # سياسة الخصوصية — دفتر الديون / Privacy Policy — Debt Book / رازداری کی پالیسی — ادھار کھاتہ
 
-آخر تحديث / Last updated: December 2026
+آخر تحديث / Last updated: ١٩ ديسمبر ٢٠٢٦ / 19 December 2026
 
 ## العربية
 
-تطبيق «دفتر الديون» (com.daftar.duyun) مجاني، بدون حساب وبدون إعلانات، ولا يطلب إذن الإنترنت.
+تطبيق «دفتر الديون» (com.daftar.duyun) مجاني وبدون حساب، وكل بياناتك تبقى على جهازك؛ يستخدم التطبيق الإنترنت فقط لعرض الإعلانات.
 
 **البيانات المحفوظة على جهازك فقط:** أسماء زبائنك وأرقام جوالاتهم وملاحظاتهم، والديون والدفعات التي تسجّلها، واسم محلك، والإعدادات. لا نستلم هذه البيانات ولا نراها، ولا تغادر جهازك إلا عندما تختار أنت ذلك.
 
@@ -14,13 +14,18 @@
 
 **قفل التطبيق:** إذا فعّلت الرمز يُحفظ على جهازك بصيغة مشفّرة (hash) فقط.
 
-**لا يوجد:** حساب، إعلانات، أدوات تحليلات أو تتبّع، بيع أو مشاركة لأي بيانات.
+**الإعلانات (Google AdMob):** يعرض التطبيق إعلانات من Google AdMob حتى يبقى مجانيًا، ويستخدم الإنترنت لعرضها. لعرض الإعلانات وقياسها ومنع الاحتيال، تجمع حزمة إعلانات Google داخل التطبيق تلقائيًا بعض البيانات وتعالجها Google، ومنها: معرّف الإعلانات (Advertising ID)، وعنوان IP (ومنه موقع تقريبي)، ونوع الجهاز ونظام التشغيل واللغة، ومعلومات عن تفاعلك مع الإعلانات وعن أداء التطبيق وأعطاله. نحن لا نستلم هذه البيانات ولا نربطها بهويتك.
+- يمكنك إيقاف الإعلانات المخصّصة أو حذف معرّف الإعلانات أو إعادة ضبطه من إعدادات هاتفك: الإعدادات ← Google ← الإعلانات (أو الإعدادات ← الخصوصية ← الإعلانات في بعض الهواتف).
+- قد تظهر لك رسالة تطلب موافقتك على الإعلانات المخصّصة حيث يشترط القانون ذلك (مثل المنطقة الاقتصادية الأوروبية والمملكة المتحدة).
+- كيف تستخدم Google البيانات في التطبيقات التي تعرض إعلاناتها: https://policies.google.com/technologies/partner-sites — وسياسة خصوصية Google: https://policies.google.com/privacy
+
+**لا يوجد من قِبلنا:** حساب، أدوات تحليلات أو تتبّع، بيع أو مشاركة لأي بيانات.
 
 **التواصل:** zmezo460@gmail.com
 
 ## English
 
-"Debt Book" (com.daftar.duyun) is free, with no account and no ads, and it does not request internet access.
+"Debt Book" (com.daftar.duyun) is free with no account, and all your data stays on your device; the app uses the internet only to show ads.
 
 **Stored on your device only:** your customers' names, phone numbers and notes, the credit and payments you record, your shop name and your settings. We never receive or see this data, and it leaves your device only when you choose to send it.
 
@@ -30,13 +35,18 @@
 
 **App lock:** if you set a PIN, only a hash of it is stored on your device.
 
-**None of:** accounts, ads, analytics or tracking tools, selling or sharing of any data.
+**Advertising (Google AdMob):** the app shows ads from Google AdMob to stay free, and uses the internet to show them. To serve and measure ads and to prevent fraud, Google's ads SDK inside the app automatically collects some data that Google processes, including: the Advertising ID, the IP address (and from it an approximate location), device type, operating system and language, and information about your interactions with ads and about app performance and crashes. We do not receive this data or link it to your identity.
+- You can turn off personalised ads or delete/reset your Advertising ID in your phone settings: Settings → Google → Ads (or Settings → Privacy → Ads on some phones).
+- Where the law requires it (for example in the EEA and the UK), you may be asked for consent to personalised ads.
+- How Google uses data from apps that show its ads: https://policies.google.com/technologies/partner-sites — Google's privacy policy: https://policies.google.com/privacy
+
+**We do not** use accounts or our own analytics or tracking tools, and we do not sell or share any data.
 
 **Contact:** zmezo460@gmail.com
 
 ## اردو
 
-«ادھار کھاتہ» (com.daftar.duyun) مفت ہے، نہ اکاؤنٹ، نہ اشتہار، اور یہ انٹرنیٹ کی اجازت نہیں مانگتا۔
+«ادھار کھاتہ» (com.daftar.duyun) مفت ہے اور اس میں کوئی اکاؤنٹ نہیں؛ آپ کا سارا ڈیٹا آپ کے فون پر رہتا ہے۔ ایپ انٹرنیٹ صرف اشتہارات دکھانے کے لیے استعمال کرتی ہے۔
 
 **صرف آپ کے فون پر محفوظ:** گاہکوں کے نام، فون نمبر اور نوٹس، آپ کے درج کردہ ادھار اور ادائیگیاں، دکان کا نام اور ترتیبات۔ ہم یہ ڈیٹا نہ وصول کرتے ہیں نہ دیکھتے ہیں؛ یہ آپ کے فون سے صرف تب جاتا ہے جب آپ خود بھیجیں۔
 
@@ -46,6 +56,10 @@
 
 **ایپ لاک:** اگر آپ پن لگائیں تو آپ کے فون پر صرف اس کا hash محفوظ ہوتا ہے۔
 
-**کچھ بھی نہیں:** اکاؤنٹ، اشتہار، اینالیٹکس یا ٹریکنگ، کسی ڈیٹا کی فروخت یا شیئرنگ۔
+**اشتہارات (Google AdMob):** یہ ایپ مفت رہنے کے لیے Google AdMob کے اشتہارات دکھاتی ہے اور انہیں دکھانے کے لیے انٹرنیٹ استعمال کرتی ہے۔ اشتہارات دکھانے، ان کی پیمائش اور دھوکہ دہی روکنے کے لیے ایپ میں موجود Google کا اشتہاری SDK خود بخود کچھ ڈیٹا جمع کرتا ہے جس پر Google عمل کرتا ہے، جیسے: اشتہاری شناخت (Advertising ID)، IP ایڈریس (اور اس سے تقریبی مقام)، آلے کی قسم، آپریٹنگ سسٹم اور زبان، اور اشتہارات کے ساتھ آپ کے تعامل اور ایپ کی کارکردگی اور خرابیوں کی معلومات۔ ہمیں یہ ڈیٹا نہیں ملتا اور ہم اسے آپ کی شناخت سے نہیں جوڑتے۔
+- آپ فون کی ترتیبات سے ذاتی نوعیت کے اشتہارات بند کر سکتے ہیں یا اشتہاری شناخت حذف/ری سیٹ کر سکتے ہیں: Settings ← Google ← Ads۔
+- مزید معلومات: https://policies.google.com/technologies/partner-sites
+
+**ہماری طرف سے کچھ نہیں:** اکاؤنٹ، اینالیٹکس یا ٹریکنگ، کسی ڈیٹا کی فروخت یا شیئرنگ۔
 
 **رابطہ:** zmezo460@gmail.com
