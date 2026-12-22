@@ -1,0 +1,221 @@
+Resolving dependencies...
+Downloading packages...
+  code_assets 1.2.1 (2.2.0 available)
+  cross_file 0.3.5+5 (0.4.1 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dbus 0.7.15 (0.8.1 available)
+  flutter_local_notifications 22.3.3 (23.2.0 available)
+  flutter_local_notifications_linux 8.0.2 (9.0.0 available)
+  flutter_local_notifications_platform_interface 12.2.0 (13.0.0 available)
+  flutter_local_notifications_web 1.0.0 (2.1.1 available)
+  flutter_local_notifications_windows 3.1.1 (4.1.0 available)
+  geolocator 14.1.2 (14.2.0 available)
+  geolocator_android 5.2.1 (5.3.1 available)
+  geolocator_apple 2.4.3 (2.5.0 available)
+  geolocator_linux 0.2.6 (0.3.0 available)
+  geolocator_platform_interface 4.4.1 (4.5.0 available)
+  geolocator_web 4.1.4 (4.2.0 available)
+  geolocator_windows 0.2.5 (0.3.1 available)
+  gsettings 0.2.8 (0.2.9 available)
+  hooks 2.0.2 (2.2.0 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+  in_app_update 4.2.5 (5.0.0 available)
+  jni 1.1.2 (1.3.0 available)
+  jni_flutter 1.0.4+1 (1.1.1 available)
+  jni_util 1.0.0 (1.0.1 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  objective_c 9.5.0 (9.6.4 available)
+  path_provider 2.1.6 (2.1.7 available)
+  path_provider_android 2.3.1 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.2 (2.2.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  petitparser 7.0.2 (7.3.0 available)
+  provider 6.1.5+1 (6.1.6 available)
+  record_use 0.6.0 (1.1.1 available)
+  shared_preferences_android 2.5.4 (2.5.5 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  sqflite 2.4.5 (2.4.8 available)
+  sqflite_android 2.4.5 (2.4.8 available)
+  sqflite_common 2.5.14 (2.5.19 available)
+  sqflite_darwin 2.4.4+1 (2.4.6 available)
+  sqflite_platform_interface 2.4.3 (2.4.4+1 available)
+  sync_http 0.3.1 (0.3.2 available)
+  synchronized 3.5.0 (3.6.1+3 available)
+  test_api 0.7.12 (0.7.16 available)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_math 2.4.0 (2.4.4 available)
+  xml 7.0.1 (7.2.0 available)
+Got dependencies!
+49 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): in_app_review, in_app_update, workmanager_android
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Running Gradle task 'assembleDebug'...                             20.1s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          558ms
+D/FlutterGeolocator( 9249): Creating service.
+D/FlutterGeolocator( 9249): Binding to location service.
+I/Choreographer( 9249): Skipped 37 frames!  The application may be doing too much work on its main thread.
+D/FlutterGeolocator( 9249): Geolocator foreground service connected
+D/FlutterGeolocator( 9249): Initializing Geolocator services
+D/FlutterGeolocator( 9249): Flutter engine connected. Connected engine count 1
+D/FlutterJNI( 9249): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:45823/FyoE68kywXM=/
+VMServiceFlutterDriver: Isolate found with number: 8450054794778411
+VMServiceFlutterDriver: Isolate 8450054794778411 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 9249): 00:00 +0: scheduled reminder is delivered
+VMServiceFlutterDriver: Connected to Flutter application.
+D/FlutterJNI( 9249): Sending viewport metrics to the engine.
+D/FlutterJNI( 9249): Sending viewport metrics to the engine.
+D/FlutterJNI( 9249): Sending viewport metrics to the engine.
+D/FlutterJNI( 9249): Sending viewport metrics to the engine.
+D/EGL_emulation( 9249): app_time_stats: avg=756.59ms min=313.00ms max=1200.17ms count=2
+D/EGL_emulation( 9249): app_time_stats: avg=313.78ms min=123.49ms max=839.31ms count=4
+D/CompatibilityChangeReporter( 9249): Compat change id reported: 194532703; UID 10195; state: ENABLED
+D/CompatibilityChangeReporter( 9249): Compat change id reported: 253665015; UID 10195; state: ENABLED
+D/WM-SystemJobScheduler( 9249): Scheduling work ID ee1a9fa7-0069-4d2b-880f-e9f6ee40372aJob ID 0
+D/WM-GreedyScheduler( 9249): Starting work for ee1a9fa7-0069-4d2b-880f-e9f6ee40372a
+D/WM-SystemJobService( 9249): onStartJob for WorkGenerationalId(workSpecId=ee1a9fa7-0069-4d2b-880f-e9f6ee40372a, generation=0)
+D/WM-Processor( 9249): Processor: processing WorkGenerationalId(workSpecId=ee1a9fa7-0069-4d2b-880f-e9f6ee40372a, generation=0)
+D/WM-Processor( 9249): Work WorkGenerationalId(workSpecId=ee1a9fa7-0069-4d2b-880f-e9f6ee40372a, generation=0) is already enqueued for processing
+D/CompatibilityChangeReporter( 9249): Compat change id reported: 263076149; UID 10195; state: ENABLED
+D/WM-PackageManagerHelper( 9249): androidx.work.impl.background.systemalarm.RescheduleReceiver enabled
+D/WM-WorkerWrapper( 9249): Starting work for dev.fluttercommunity.workmanager.BackgroundWorker
+I/flutter ( 9249): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+D/FlutterGeolocator( 9249): Geolocator foreground service connected
+D/FlutterGeolocator( 9249): Initializing Geolocator services
+D/FlutterGeolocator( 9249): Flutter engine connected. Connected engine count 2
+D/ProfileInstaller( 9249): Installing profile for com.azk.azkarak
+D/EGL_emulation( 9249): app_time_stats: avg=173.52ms min=78.59ms max=354.04ms count=6
+D/FlutterGeolocator( 9249): Flutter engine disconnected. Connected engine count 1
+D/FlutterGeolocator( 9249): Disposing Geolocator services
+E/FlutterGeolocator( 9249): Geolocator position updates stopped
+E/FlutterGeolocator( 9249): There is still another flutter engine connected, not stopping location service
+I/WM-WorkerWrapper( 9249): Worker result SUCCESS for Work [ id=ee1a9fa7-0069-4d2b-880f-e9f6ee40372a, tags={ dev.fluttercommunity.workmanager.BackgroundWorker } ]
+D/WM-Processor( 9249): Processor ee1a9fa7-0069-4d2b-880f-e9f6ee40372a executed; reschedule = false
+D/WM-SystemJobService( 9249): ee1a9fa7-0069-4d2b-880f-e9f6ee40372a executed on JobScheduler
+D/WM-GreedyScheduler( 9249): Cancelling work ID ee1a9fa7-0069-4d2b-880f-e9f6ee40372a
+D/WM-SystemJobScheduler( 9249): Scheduling work ID ee1a9fa7-0069-4d2b-880f-e9f6ee40372aJob ID 1
+I/PlayCore( 9249): UID: [10195]  PID: [9249] AppUpdateService : requestUpdateInfo(com.azk.azkarak)
+I/PlayCore( 9249): UID: [10195]  PID: [9249] AppUpdateService : Initiate binding to the service.
+I/PlayCore( 9249): UID: [10195]  PID: [9249] AppUpdateService : Failed to bind to the service.
+D/EGL_emulation( 9249): app_time_stats: avg=266.32ms min=121.97ms max=648.87ms count=4
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+D/EGL_emulation( 9249): app_time_stats: avg=129.09ms min=26.21ms max=305.69ms count=8
+D/EGL_emulation( 9249): app_time_stats: avg=126.80ms min=111.13ms max=167.90ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=144.97ms min=54.24ms max=189.31ms count=7
+D/EGL_emulation( 9249): app_time_stats: avg=110.16ms min=87.98ms max=123.05ms count=10
+D/EGL_emulation( 9249): app_time_stats: avg=116.77ms min=108.87ms max=128.06ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.37ms min=107.20ms max=129.02ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.75ms min=110.71ms max=126.26ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=152.32ms min=111.03ms max=226.26ms count=7
+D/EGL_emulation( 9249): app_time_stats: avg=102.50ms min=39.88ms max=122.50ms count=10
+D/EGL_emulation( 9249): app_time_stats: avg=117.04ms min=103.41ms max=126.53ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=117.43ms min=109.07ms max=131.61ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=115.18ms min=107.44ms max=122.36ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.38ms min=105.80ms max=129.95ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.30ms min=112.15ms max=125.02ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.54ms min=111.45ms max=122.61ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.54ms min=104.05ms max=131.57ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.60ms min=113.15ms max=122.88ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.77ms min=112.45ms max=121.46ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.72ms min=111.68ms max=123.56ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.59ms min=112.70ms max=123.29ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.59ms min=112.52ms max=125.17ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.67ms min=113.40ms max=122.44ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.41ms min=107.85ms max=124.57ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.89ms min=110.29ms max=126.51ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.48ms min=111.34ms max=126.84ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.67ms min=108.30ms max=121.92ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=122.32ms min=105.94ms max=169.29ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=155.80ms min=106.80ms max=222.13ms count=7
+D/EGL_emulation( 9249): app_time_stats: avg=161.89ms min=105.42ms max=210.38ms count=7
+D/EGL_emulation( 9249): app_time_stats: avg=112.01ms min=98.28ms max=125.83ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.47ms min=87.47ms max=150.54ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=131.68ms min=97.07ms max=215.37ms count=8
+D/EGL_emulation( 9249): app_time_stats: avg=164.63ms min=80.15ms max=290.07ms count=7
+D/EGL_emulation( 9249): app_time_stats: avg=109.14ms min=86.42ms max=121.57ms count=10
+D/EGL_emulation( 9249): app_time_stats: avg=116.57ms min=110.45ms max=126.17ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.85ms min=113.13ms max=121.37ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.50ms min=97.40ms max=130.65ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.52ms min=105.23ms max=122.15ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=117.02ms min=109.11ms max=122.19ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.80ms min=109.29ms max=122.92ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.32ms min=110.77ms max=124.72ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.43ms min=112.06ms max=121.81ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.81ms min=112.35ms max=124.43ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=117.19ms min=105.63ms max=126.73ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=117.15ms min=114.10ms max=127.34ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=115.77ms min=109.06ms max=125.20ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.93ms min=111.38ms max=124.49ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.38ms min=111.51ms max=120.04ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.52ms min=111.29ms max=121.97ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.45ms min=105.96ms max=125.30ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.41ms min=111.85ms max=122.88ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.81ms min=108.80ms max=120.99ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.60ms min=109.01ms max=121.50ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.68ms min=107.37ms max=131.60ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.50ms min=109.36ms max=121.23ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.63ms min=112.61ms max=126.40ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.70ms min=107.86ms max=124.50ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.62ms min=110.27ms max=122.23ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.59ms min=110.77ms max=126.09ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.83ms min=111.19ms max=124.52ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.64ms min=112.27ms max=124.22ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=117.08ms min=108.96ms max=123.94ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.87ms min=110.55ms max=124.56ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=117.26ms min=109.99ms max=128.13ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=115.72ms min=106.02ms max=124.09ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.19ms min=111.81ms max=122.25ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.67ms min=113.57ms max=122.58ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.26ms min=111.90ms max=122.55ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.84ms min=112.27ms max=124.13ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.51ms min=105.08ms max=127.97ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.59ms min=111.90ms max=120.88ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.67ms min=111.57ms max=122.99ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.74ms min=112.96ms max=121.55ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.38ms min=111.66ms max=118.87ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=117.25ms min=113.85ms max=122.71ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=115.97ms min=110.96ms max=122.74ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.72ms min=109.55ms max=120.44ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.98ms min=110.10ms max=128.18ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.22ms min=99.28ms max=137.97ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.73ms min=109.88ms max=124.48ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.51ms min=111.91ms max=123.84ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.86ms min=109.03ms max=124.78ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.65ms min=112.65ms max=120.73ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=117.33ms min=108.18ms max=124.67ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.50ms min=110.86ms max=122.96ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.14ms min=112.13ms max=124.71ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=117.00ms min=113.01ms max=123.36ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.01ms min=109.02ms max=126.83ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.72ms min=112.69ms max=122.17ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.64ms min=108.47ms max=125.36ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.61ms min=111.99ms max=125.48ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.45ms min=112.99ms max=121.92ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.62ms min=109.93ms max=123.41ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.75ms min=90.51ms max=131.43ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.88ms min=109.55ms max=122.72ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.41ms min=111.31ms max=122.83ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.74ms min=108.68ms max=123.84ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.17ms min=107.90ms max=124.40ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.80ms min=112.54ms max=123.63ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.51ms min=111.66ms max=125.22ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.75ms min=113.80ms max=121.89ms count=9
+D/EGL_emulation( 9249): app_time_stats: avg=116.92ms min=112.93ms max=121.58ms count=9
+I/flutter ( 9249): 01:52 +1: (tearDownAll)
+I/flutter ( 9249): 01:52 +2: All tests passed!
+All tests passed.
