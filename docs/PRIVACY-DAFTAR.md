@@ -1,6 +1,6 @@
 # سياسة الخصوصية — دفتر الديون / Privacy Policy — Debt Book / رازداری کی پالیسی — ادھار کھاتہ
 
-آخر تحديث / Last updated: ١٩ ديسمبر ٢٠٢٦ / 19 December 2026
+آخر تحديث / Last updated: ٢٢ ديسمبر ٢٠٢٦ / 22 December 2026
 
 ## العربية
 
@@ -11,6 +11,8 @@
 **النسخ الاحتياطي:** عند الضغط على «حفظ نسخة احتياطية» يُنشأ ملف على جهازك وتختار أنت أين ترسله (مثل Google Drive أو واتساب). وقد يحتفظ نظام Android بنسخة من بيانات التطبيق في حسابك على Google إذا كان النسخ الاحتياطي مفعّلًا في إعدادات هاتفك؛ هذه خدمة من Google لحسابك وليست لنا.
 
 **رسائل الزبائن:** أزرار «تذكير واتساب» و«كشف حساب» و«أرسل للزبون» تفتح واتساب أو تطبيق المشاركة الذي تختاره، وفيه النص جاهزًا لترسله أنت بنفسك. التطبيق لا يرسل أي رسالة تلقائيًا.
+
+**الاقتراحات:** إذا ضغطت «اكتب لنا بالبريد» يُفتح تطبيق البريد عندك برسالة جاهزة فيها ما اخترته أو كتبته، ورقم إصدار التطبيق، والبلد واللغة المختاران فيه. تراها كاملة قبل الإرسال، ولا يصلنا شيء إلا إذا أرسلتها أنت، ويصلنا معها عنوان بريدك كأي رسالة.
 
 **قفل التطبيق:** إذا فعّلت الرمز يُحفظ على جهازك بصيغة مشفّرة (hash) فقط.
 
@@ -33,6 +35,8 @@
 
 **Messages to customers:** "WhatsApp reminder", "Statement" and "Send to customer" open WhatsApp or the share app you pick with the text ready for you to send yourself. The app never sends a message on its own.
 
+**Suggestions:** "Write to us by email" opens your own email app with a ready message holding what you picked or wrote, the app version, and the country and language set in the app. You see all of it before sending; we receive nothing unless you send it, and then we see your email address as with any message.
+
 **App lock:** if you set a PIN, only a hash of it is stored on your device.
 
 **Advertising (Google AdMob):** the app shows ads from Google AdMob to stay free, and uses the internet to show them. To serve and measure ads and to prevent fraud, Google's ads SDK inside the app automatically collects some data that Google processes, including: the Advertising ID, the IP address (and from it an approximate location), device type, operating system and language, and information about your interactions with ads and about app performance and crashes. We do not receive this data or link it to your identity.
@@ -53,6 +57,8 @@
 **بیک اپ:** «بیک اپ محفوظ کریں» آپ کے فون پر ایک فائل بناتا ہے اور آپ خود چنتے ہیں کہ اسے کہاں بھیجنا ہے (جیسے Google Drive یا واٹس ایپ)۔ اگر فون کی ترتیبات میں بیک اپ آن ہو تو Android ایپ کے ڈیٹا کی ایک کاپی آپ کے Google اکاؤنٹ میں رکھ سکتا ہے؛ یہ Google کی سروس ہے، ہماری نہیں۔
 
 **گاہکوں کو پیغامات:** «واٹس ایپ یاد دہانی»، «کھاتے کی تفصیل» اور «گاہک کو بھیجیں» واٹس ایپ یا آپ کی چنی ہوئی ایپ کھولتے ہیں اور پیغام تیار ہوتا ہے جسے آپ خود بھیجتے ہیں۔ ایپ خود سے کوئی پیغام نہیں بھیجتی۔
+
+**تجاویز:** «ای میل لکھیں» آپ کی اپنی ای میل ایپ کھولتا ہے جس میں تیار پیغام ہوتا ہے: آپ کی چنی یا لکھی ہوئی بات، ایپ کا ورژن، اور ایپ میں چنا ہوا ملک اور زبان۔ بھیجنے سے پہلے آپ پورا پیغام دیکھتے ہیں؛ جب تک آپ نہ بھیجیں ہمیں کچھ نہیں ملتا، اور بھیجنے پر آپ کا ای میل پتہ نظر آتا ہے۔
 
 **ایپ لاک:** اگر آپ پن لگائیں تو آپ کے فون پر صرف اس کا hash محفوظ ہوتا ہے۔
 
