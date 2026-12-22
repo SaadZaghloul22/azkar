@@ -6,6 +6,10 @@
 
 الصورة اللي بتصورها أو تختارها بتتحلل على موبايلك نفسه، ومش بتترفع لأي سيرفر، والنسخة المؤقتة منها بتتمسح بعد القياس. نتيجة شكل الوش واختياراتك بتتحفظ على موبايلك بس.
 
+## التعرف على ملامح الوش
+
+القياس بتعمله مكتبة Google ML Kit على الموبايل، والصورة نفسها مش بتتبعت لجوجل. المكتبة ممكن تبعت لجوجل، مشفّرة، بيانات تشغيل عامة: نوع الموبايل وإصدار أندرويد، واسم التطبيق وإصداره، ومعرّف للتنزيل نفسه مش لشخصك، وأرقام أداء وأعطال. [تفاصيل بيانات ML Kit](https://developers.google.com/ml-kit/android-data-disclosure)
+
 ## الإعلانات
 
 التطبيق بيعرض إعلانات من Google AdMob. عشان الإعلانات تشتغل وتتقاس، مكتبة جوجل ممكن تجمع وتستعمل: معرّف الإعلانات، وعنوان الإنترنت (وبيتعرف منه المكان التقريبي)، ومعلومات عن الموبايل والتفاعل مع الإعلانات، وتقارير أعطال وأداء. البيانات دي بتتنقل مشفّرة.
@@ -36,6 +40,10 @@ zmezo460@gmail.com
 Last updated: 22 December 2026
 
 The photo you take or choose is analysed on your phone itself. It is never uploaded to any server, and the temporary copy is deleted after measuring. Your face shape result and choices are stored on your phone only.
+
+## Finding the face shape
+
+Measuring is done on the phone by Google ML Kit; the photo itself is not sent to Google. The library may send Google, encrypted, general technical data: phone model and Android version, app name and version, an identifier of the installation (not of you), performance figures and error codes. [ML Kit data disclosure](https://developers.google.com/ml-kit/android-data-disclosure)
 
 ## Ads
 
